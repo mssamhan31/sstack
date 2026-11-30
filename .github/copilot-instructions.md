@@ -1,11 +1,9 @@
-# Repository Copilot instructions
+# Repository instructions
 
-Use the canonical personal instructions in [1 - Operations/copilot-instructions.md](../1%20-%20Operations/copilot-instructions.md).
-
-For this repository:
+My personal rules load from `~/.copilot/instructions` after running `install.ps1`. This file adds rules for this repo only.
 
 - Keep Operations small and immediately useful.
 - Put uncertain, historical or infrequently used material in Reference.
-- Do not copy private Obsidian content, local paths, credentials or employer/university-sensitive data into the repository.
+- No private Obsidian content, local paths, credentials, or employer or university names. The pre-push hook enforces this.
 - Preserve original meaning when reorganising notes.
-- Maintain third-party attribution and licence notices.
+- Keep third-party attribution and licence notices.

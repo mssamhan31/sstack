@@ -14,14 +14,14 @@ Write `docs/<task-name>/plan.md`: the fastest safe route to the definition of do
 
 ## Rules
 
-1. **TDD.** Every step that changes behaviour starts with a failing test. Name the test.
+1. **TDD for code behaviour.** Every step that changes code behaviour starts with a failing test. Name the test and the definition-of-done item it covers. Docs, decks and config get a fitting check instead (link check, rendered view, source check).
 2. **AI review before mine.** A reviewer agent from a different model family reviews the finished build, up to 3 rounds, before I review.
 3. **Most efficient route.** Pick the path with the best return for the time.
    - Fastest relevant tests while building.
    - Slow or full suites once at the end, only if the change touches them.
    - No long waits, explorations or checks that would not change a decision.
    - Reuse existing code and patterns before writing new ones.
-4. **Parallel lanes.** Split independent work into lanes for subagents. Each lane owns its own files. No two lanes write the same file.
+4. **Parallel lanes for wide work only.** Independent modules, exploration and research become lanes for subagents, each owning its own files. Deep, chained work (debugging, dependent fixes) stays with the orchestrator. No two lanes write the same file.
 5. **Dependencies only when real.** A lane waits only if it needs another lane's output.
 6. **One orchestrator** integrates lanes, settles conflicts and runs final checks.
 7. **No new scope.** Nothing outside intent.md.
@@ -47,9 +47,11 @@ Write `docs/<task-name>/plan.md`: the fastest safe route to the definition of do
 - Proof to collect (test output, screenshots):
 
 ## Review
-- Cross-family reviewer, max 3 rounds; unresolved points go to report.md.
+- Cross-family reviewer, max 3 rounds (multi-agent-review for high-risk changes). Report is Incomplete if a blocking defect remains.
 
 ## Risks
 ```
 
-If the whole task is small and one continuous thread, say so and plan a single lane.
+If the change fits in one sentence and takes under an hour, say so: it takes the fast path, no plan file. If the task is bigger but one continuous thread, plan a single lane.
+
+Keep the plan's main body within 270 words; put detail in an `## Appendix` at the end.

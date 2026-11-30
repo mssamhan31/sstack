@@ -1,0 +1,36 @@
+#!/bin/sh
+# Blocks a push if tracked files contain private material or a README is too long.
+# Enabled by install.ps1, or once per clone: git config core.hooksPath .githooks
+
+fail=0
+
+hits=$(git grep -n -I -i -E \
+  -e '[a-z]:\\\\users\\\\' \
+  -e '[a-z]:\\\\my drive' \
+  -e 'BEGIN [A-Z ]*PRIVATE KEY' \
+  -e 'dapi[0-9a-f]{32}' \
+  -e 'gh[pousr]_[A-Za-z0-9]{30,}' \
+  -e '\bz[0-9]{7}\b' \
+  -e 'ausgrid' \
+  -e 'unsw' \
+  -e '[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}' \
+  -- ':!.githooks' | grep -v -i 'noreply')
+
+if [ -n "$hits" ]; then
+  echo "pre-push: blocked. Private or banned content found:"
+  echo "$hits"
+  fail=1
+fi
+
+long=$(git ls-files '*README.md' | while IFS= read -r f; do
+  w=$(wc -w < "$f")
+  [ "$w" -gt 270 ] && echo "$f: $w words (max 270)"
+done)
+
+if [ -n "$long" ]; then
+  echo "pre-push: blocked. README too long:"
+  echo "$long"
+  fail=1
+fi
+
+exit $fail

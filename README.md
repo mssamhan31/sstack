@@ -10,12 +10,14 @@ It keeps what I use every day in one place, above the notes I only need sometime
 
 ```powershell
 git clone https://github.com/mssamhan31/sstack.git
+cd sstack
+.\install.ps1
 ```
 
-No installation needed.
+`install.ps1` links the skills and personal instructions into the folders Copilot and Claude Code load from, and turns on the pre-push check. Edits in this repo are live everywhere.
 
-1. Follow the [AI Coding Workflow](./1%20-%20Operations/AI%20Coding%20Workflow.md): Design, Build, Review.
-2. Copy the [Copilot instructions](./1%20-%20Operations/copilot-instructions.md) into a project as `.github/copilot-instructions.md`.
+1. Follow the [AI Coding Workflow](./1%20-%20Operations/AI%20Coding%20Workflow.md): fast path, or Design, Build, Review.
+2. The [personal instructions](./1%20-%20Operations/instructions/personal.instructions.md) apply to every project.
 3. Use the [skills](./1%20-%20Operations/skills/README.md).
 
 ## Structure
@@ -32,11 +34,7 @@ Documentation only. No credentials, personal information, local paths, or confid
 
 ## Tests
 
-Before pushing, review the staged diff and run:
-
-```powershell
-git diff --cached --check
-```
+A pre-push hook (`.githooks/pre-push`) blocks a push if any tracked file has secrets, local paths, private email addresses or banned names, or if a README is over 270 words. `install.ps1` turns it on.
 
 ## Licence
 
