@@ -1,7 +1,18 @@
 ---
 name: html-deck
-description: Build a PhD progress deck as one self-contained HTML file, with the same navy, orange and grey look as phd-deck, a 16:9 slide stage, next/previous buttons and page numbers. Each click reveals the next chunk of a slide, like PowerPoint build animations, and diagrams and charts can draw, grow or count up. Use when asked for an HTML deck, HTML slides, a web or browser presentation, an animated deck, or a phd-deck in HTML instead of PowerPoint.
+description: Build a PhD progress deck as one self-contained HTML file, with the same navy, orange and grey look as phd-deck, a 16:9 slide stage, next/previous buttons and page numbers. Each click reveals the next chunk of a slide, like PowerPoint build animations, and diagrams and charts can draw, grow or count up. Use when asked for an HTML deck, HTML slides, /html-deck, a stand-up or progress-update deck, a web or browser presentation, an animated deck, or a phd-deck in HTML instead of PowerPoint.
 ---
+
+## Non-negotiable (check every deck against this)
+
+1. **Always copy [template.html](./template.html).** Never hand-write a deck or its CSS/JS from scratch, even for a quick stand-up.
+2. **Always open with a cover slide** (`<section class="slide cover">`) with kicker, one-line claim title, project line, label and date.
+3. **One small chunk per click.** Every content slide has 2–5 `data-step` chunks (max 6), each one idea. No slide shows everything at once.
+4. **Short text.** One-line headline (~45 characters); a card is a label, a title and one or two short lines.
+5. **Simple visuals on every content slide.** Give each card or flow step a small inline line icon (24×24 viewBox, orange `#F39A24` stroke, width 2, about 34 px, no fill) or a simple diagram. Keep icons plain, not decorative clip art. Use photographs only if the user supplies them, embedded as `data:` URIs; never hotlink.
+6. **Before handing over:** the `?check` banner says "no issues", and you have looked at a screenshot of every slide at its last step (nothing wraps, overlaps or overflows).
+7. **Present without `?check`.** `?check` is for testing only; it puts a banner on the slide. Give the user the plain file path or URL, and reload any shared browser tab without `?check` before handing over.
+8. **Keep the floating controls.** The previous, next and full-screen buttons float over the slide, appear on mouse move and hide after 2 s, so the slide fills the screen. Do not put a fixed control bar under the stage.
 
 # HTML deck
 
@@ -81,7 +92,7 @@ Use the phd-deck running order: Cover, Update, Body (one section per thread), Di
 
 ## Controls
 
-Right arrow, Space, Enter, Page Down or click: next chunk. Left arrow: back; going back from step 0 opens the previous slide fully built. Home and End jump to the first and last slide. F toggles full screen. Click a footer entry to jump to that section. The URL keeps `#slide.step`, so a refresh does not lose your place. Ctrl+P prints one slide per page with every chunk shown.
+Right arrow, Space, Enter, Page Down or click: next chunk. Left arrow: back; going back from step 0 opens the previous slide fully built. Home and End jump to the first and last slide. F toggles full screen. The previous, next and full-screen buttons sit in a floating bar at the bottom: it appears when the mouse moves, stays while the pointer is on it, and hides after 2 s, so the slide uses the whole screen. Click a footer entry to jump to that section. The URL keeps `#slide.step`, so a refresh does not lose your place. Ctrl+P prints one slide per page with every chunk shown.
 
 ## Checks before delivery
 

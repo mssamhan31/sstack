@@ -25,7 +25,8 @@ body {
 @keyframes slide-in { from { opacity: 0; } to { opacity: 1; } }
 
 /* ---- Controls under the stage ---- */
-#controls { height: 44px; display: flex; align-items: center; gap: 14px; color: var(--bg); font-size: 13px; user-select: none; }
+#controls { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 10; height: 44px; padding: 0 16px; border-radius: 22px; background: rgba(34,48,65,.92); box-shadow: 0 4px 16px rgba(0,0,0,.3); display: flex; align-items: center; gap: 14px; color: var(--bg); font-size: 13px; user-select: none; opacity: 0; pointer-events: none; transition: opacity .3s; }
+#controls.shown { opacity: 1; pointer-events: auto; }
 #controls button { background: none; border: 1px solid var(--grey); color: var(--bg); border-radius: 4px; width: 34px; height: 26px; cursor: pointer; font-size: 14px; }
 #controls button:hover { border-color: var(--orange); color: var(--orange); }
 #dots { display: flex; gap: 5px; }
@@ -394,10 +395,20 @@ body.checking [data-step] { opacity: 1; transform: none; transition: none; }
   document.getElementById('next').onclick = next;
   document.getElementById('prev').onclick = prev;
   document.getElementById('full').onclick = toggleFull;
+  // Controls float over the slide: shown on mouse move, hidden after 2 s unless the pointer is on them.
+  const bar = document.getElementById('controls');
+  let hideTimer;
+  function peek() {
+    bar.classList.add('shown');
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(() => { if (!bar.matches(':hover')) bar.classList.remove('shown'); }, 2000);
+  }
+  addEventListener('mousemove', peek);
+  bar.addEventListener('mouseleave', peek);
   function toggleFull() { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
 
   function fit() {
-    const sc = Math.min(innerWidth / 1280, (innerHeight - 44) / 720);
+    const sc = Math.min(innerWidth / 1280, innerHeight / 720);
     deck.style.transform = 'scale(' + sc + ')';
     viewport.style.width = 1280 * sc + 'px';
     viewport.style.height = 720 * sc + 'px';
