@@ -8,7 +8,7 @@ applyTo: '**'
 
 ## Recap
 
-Open your reply with a recap in exactly these cases: your first reply in a session, the first reply after I change task or project, and the reply that closes a phase.
+Open your reply with a recap in exactly these cases: your first reply in a session, the first reply after I change task or project, and the reply that closes a phase or finishes a deliverable.
 
 - **Project:** what we are building and why.
 - **Phase:** Design, Build or Review, and the current step.
@@ -35,14 +35,14 @@ Every other reply opens with one **Done:** line and nothing else above it.
 ## Workflow
 
 - Every task goes Design, Build, Review.
-- Fast path: if the change fits in one sentence and takes under an hour, state the goal, the done-when and the check in chat, then build.
+- Fast path: if the change fits in one sentence, state the goal, the done-when and the check in chat, then build.
 - Otherwise, task files live in `docs/<task-name>/`. Keep `docs/status.md` current: one line per task with its phase and next step.
 - Changes to code behaviour use TDD: write a failing test first, then the least code that passes. Other work gets a check that fits it: link check, rendered view or source check.
 - A test is evidence only if it checks an item in the definition of done.
 
 ## Docs
 
-- READMEs and task docs (`intent.md`, `spec.md`, `plan.md`, `report.md`): main body 270 words or fewer.
+- READMEs and task docs (`intent.md`, `spec.md`, `plan.md`, `handoff.md`, `report.md`): main body 270 words or fewer.
 - Task docs may end with an `## Appendix` of any length, for detail that is genuinely needed.
 - READMEs have no appendix. Put extra detail in `docs/appendix/` and link to it.
 - Instruction files, playbooks and skills are exempt from the limit.

@@ -52,6 +52,6 @@ Write `docs/<task-name>/plan.md`: the fastest safe route to the definition of do
 ## Risks
 ```
 
-If the change fits in one sentence and takes under an hour, say so: it takes the fast path, no plan file. If the task is bigger but one continuous thread, plan a single lane.
+If the change fits in one sentence, say so: it takes the fast path, no plan file. If the task is bigger but one continuous thread, plan a single lane.
 
 Keep the plan's main body within 270 words; put detail in an `## Appendix` at the end.

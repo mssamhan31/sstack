@@ -4,7 +4,7 @@ My playbook for coding with AI agents. Three phases: Design, Build, Review.
 
 ## Fast path
 
-If the change fits in one sentence and takes under an hour: skip the task files. State the goal, the done-when and the check in chat, build it, check it, done.
+If the change fits in one sentence: skip the task files. State the goal, the done-when and the check in chat, build it, check it, done.
 
 Everything else goes through the three phases.
 
@@ -22,7 +22,7 @@ In `docs/<task-name>/`:
 
 `docs/status.md` holds one line per task: phase and next step. It is the first thing to read when I come back.
 
-Main body limits: 270 words for intent, spec and plan; 300 for the report summary. Detail goes in an `## Appendix` at the end.
+Main body limit: 270 words for every task file, including the report summary. Detail goes in an `## Appendix` at the end.
 
 ## Design
 
@@ -47,7 +47,7 @@ Main body limits: 270 words for intent, spec and plan; 300 for the report summar
    - spawns a reviewer from a different model family when building is done, up to 3 rounds; for high-risk changes it uses [multi-agent-review](./skills/multi-agent-review/SKILL.md) instead;
    - reruns checks after the last fix, so the proof matches the final code;
    - marks the report **Incomplete** if a definition-of-done item is unmet or a blocking defect remains;
-   - replies in 300 words or fewer: context, result, checks (with screenshots or proof), gotchas;
+   - replies in 270 words or fewer: context, result, checks (with screenshots or proof), gotchas;
    - writes the same summary to `report.md`, with all details in the appendix.
 
 ## Review

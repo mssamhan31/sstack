@@ -46,7 +46,7 @@ Read these first, in `docs/<task-name>/`: `handoff.md`, `intent.md`, `spec.md`, 
 6. **Final checks.** After the last fix, rerun the affected checks and the final checks from the plan. Collect proof now, not earlier: test output, and screenshots for anything with a user interface in `docs/<task-name>/assets/`.
 7. **Set the status.** **Complete** only if every definition-of-done item is met and no blocking defect remains. Otherwise **Incomplete**, with the reason.
 8. **Write `docs/<task-name>/report.md`** using the template below, and update the task's line in `docs/status.md`.
-9. **Reply in 300 words or fewer**: the recap, the status, then the four summary headings from the report.
+9. **Reply in 270 words or fewer**: the recap, the status, then the four summary headings from the report.
 
 ## Report template
 
@@ -76,4 +76,4 @@ What I need to review: risks, assumptions, unresolved reviewer points.
 - Obstacles reported by lanes.
 ```
 
-Everything above the appendix stays within 300 words. The appendix has no limit.
+Everything above the appendix stays within 270 words. The appendix has no limit.
