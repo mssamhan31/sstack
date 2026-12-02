@@ -1,0 +1,92 @@
+---
+name: html-deck
+description: Build a PhD progress deck as one self-contained HTML file, with the same navy, orange and grey look as phd-deck, a 16:9 slide stage, next/previous buttons and page numbers. Each click reveals the next chunk of a slide, like PowerPoint build animations, and diagrams and charts can draw, grow or count up. Use when asked for an HTML deck, HTML slides, a web or browser presentation, an animated deck, or a phd-deck in HTML instead of PowerPoint.
+---
+
+# HTML deck
+
+The [phd-deck](../phd-deck/SKILL.md) look, delivered as one HTML file. It still feels like PowerPoint: a 16:9 slide, a footer nav, page numbers and a next button. What changes:
+
+- **Next reveals a chunk, not a page.** Each slide builds up one idea at a time. Earlier chunks stay at full strength.
+- **Visuals move when it helps understanding.** Use line-draw, growing bars, count-up numbers and flowing arrows to explain something. Do not use motion for decoration.
+
+## Start from the template
+
+Copy [template.html](./template.html) next to the deck's other files as `YYMMDD_<deck name>.html`. Replace the sample slides with your own. **Never edit the `<style>` chrome or the `<script>` engine to fix one slide.** If the engine is wrong, fix it in the template here.
+
+The output is **one self-contained file**: inline CSS, JavaScript and SVG, with no CDN, web fonts or external links. It opens offline and can be emailed. Embed images as `data:` URIs and keep the file under about 5 MB.
+
+## Authoring model
+
+The script draws the chrome: section label, header rule, footer rule, footer nav, active underline and page number. Authors write only this:
+
+```html
+<section class="slide" data-section="Results">
+  <h2 class="headline">Error fell by a third on the hardest days</h2>
+  <div class="content">
+    <div class="card" data-step="1">…first chunk…</div>
+    <div class="card" data-step="2">…second chunk…</div>
+    <p class="source">Source: …</p>
+  </div>
+</section>
+```
+
+- `data-section` sets the section label and the footer nav entry. Nav entries appear in order of first use. Use `Update` first and `Discussion` last. An optional `data-label` overrides the section label text.
+- `data-step="n"` makes an element appear on the nth click. Steps start at 1 with no gaps. Elements that share a number appear together. Elements without `data-step` are visible when the slide opens.
+- `data-anim` on a step sets its entrance. The default is fade up. Other values: `fade`, `left` or `zoom`.
+- The cover is `<section class="slide cover">` and has no chrome. Keep its kicker, title, project line, label and date. The default cover art is an animated SVG in brand colours. If the user supplies a photo, swap it for `<img class="cover-art" src="data:…">`.
+
+### Chunking rules
+
+- One chunk is one idea that can be said in one breath: a card, a numbered point, one stage of a diagram or one series of a chart.
+- Aim for 2 to 5 steps per slide. If a slide needs more than 6, split it into two slides.
+- Order chunks so each one answers the question the previous one raises. Put the claim or takeaway last on the slide; it is what the audience sees longest.
+- The fully built slide must read on its own. Print and PDF show every chunk at once.
+- The headline is visible from step 0 and states the finding (see phd-deck).
+
+## Motion catalogue
+
+Motion helpers run when their chunk appears. If they are not inside a step, they run when the slide opens.
+
+| Class | On | Effect | Use for |
+|---|---|---|---|
+| `draw` + `pathLength="1"` | SVG path or line | Line draws itself | Arrows, connectors, time-series curves |
+| `bar` / `barh` | SVG rect or div | Grows from base / left | Bar charts, progress |
+| `count` | span with final number as text | Counts up from 0 | One headline number per slide |
+| `flow` | SVG path | Dashes move continuously | Feedback loops, data flowing |
+| `pulse` | SVG shape | Gentle continuous pulse | One point of attention |
+
+Stagger with `style="--d:.2s"`. Rules:
+
+- At most **one continuous animation** (`flow` or `pulse`) per slide. Everything else plays once.
+- Motion lasts 1.2 s or less. Nobody should wait for a chunk.
+- Draw diagrams and charts as inline SVG with real data. Do not use screenshots of charts. Use a GIF or video only when the user supplies one, and it must have a static fallback for print.
+- Equations: render to SVG or PNG and embed them, as in phd-deck.
+- `prefers-reduced-motion` turns all motion off. Do not override it.
+
+## Visual system
+
+These come from phd-deck. A 1280 × 720 px stage equals 13.333 × 7.5 in at 96 px per inch, so all phd-deck positions convert directly (1 pt = 1.333 px).
+
+- Colours: only the eight tokens in `:root`. Orange is an accent, not a body colour.
+- Font: Arial only, including SVG text.
+- Headline 42 px (31.5 pt) bold navy, one line, about 45 characters at most.
+- Body 17 px (12.75 pt) slate. Use dense 15 px only when necessary.
+- Content stays inside `.content` (y 155 to 651 px). Nothing goes over the footer rule.
+- Classes to use: `card`, `card warm`, `label`, `title`, `emph`, `big`, `pill`, `insight`, `grid2`, `grid3`, `source`.
+
+## Running order and headlines
+
+Use the phd-deck running order: Cover, Update, Body (one section per thread), Discussion. The Discussion slides must ask the audience to decide or answer something.
+
+## Controls
+
+Right arrow, Space, Enter, Page Down or click: next chunk. Left arrow: back; going back from step 0 opens the previous slide fully built. Home and End jump to the first and last slide. F toggles full screen. Click a footer entry to jump to that section. The URL keeps `#slide.step`, so a refresh does not lose your place. Ctrl+P prints one slide per page with every chunk shown.
+
+## Checks before delivery
+
+1. Open `file:///…/deck.html?check`. A banner lists headline overflow, content past the footer boundary and gaps in step numbers. It must say **no issues**.
+2. Step through every chunk in a browser. Look at each step, not only the last one.
+3. Render each slide fully built and view it. Headless Edge works: `msedge --headless=new --window-size=1280,764 --virtual-time-budget=4000 --screenshot=<png> "<file-url>#<slide>.<last step>"`. Headless captures can freeze mid-transition. If a slide looks faded or half drawn, confirm it in a real browser before calling it a bug.
+4. Print to PDF once. Each slide is one page and every chunk shows.
+5. Use the phd-deck final checks: sources for every number, one active footer entry, consecutive page numbers, and no private paths or data in the file.

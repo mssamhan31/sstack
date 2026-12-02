@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekly PhD Update</title>
+<style>
+/* ---- Brand tokens: the only colours allowed on a slide ---- */
+:root {
+  --navy: #223041; --orange: #F39A24; --slate: #566272; --grey: #7C858F;
+  --rule: #E3E1E1; --panel: #F4F5F6; --tint: #F6E5D0; --bg: #EEECEC;
+}
+
+/* ---- Stage: a fixed 1280x720 canvas (13.333 x 7.5 in at 96 px/in), scaled to fit ---- */
+html, body { margin: 0; height: 100%; }
+body {
+  background: var(--navy); font-family: Arial, Helvetica, sans-serif;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  overflow: hidden; -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+#viewport { position: relative; box-shadow: 0 6px 30px rgba(0,0,0,.35); }
+#deck { position: absolute; top: 0; left: 0; width: 1280px; height: 720px; transform-origin: 0 0; }
+.slide { position: absolute; inset: 0; background: var(--bg); display: none; overflow: hidden; color: var(--slate); }
+.slide.current { display: block; animation: slide-in .35s ease; }
+@keyframes slide-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---- Controls under the stage ---- */
+#controls { height: 44px; display: flex; align-items: center; gap: 14px; color: var(--bg); font-size: 13px; user-select: none; }
+#controls button { background: none; border: 1px solid var(--grey); color: var(--bg); border-radius: 4px; width: 34px; height: 26px; cursor: pointer; font-size: 14px; }
+#controls button:hover { border-color: var(--orange); color: var(--orange); }
+#dots { display: flex; gap: 5px; }
+#dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--slate); }
+#dots i.on { background: var(--orange); }
+
+/* ---- Chrome, injected by the script on every content slide ---- */
+.section-label { position: absolute; left: 36px; top: 38px; margin: 0; font: bold 16px/1 Arial, sans-serif; color: var(--orange); }
+.headline { position: absolute; left: 36px; top: 68px; width: 1195px; height: 58px; margin: 0;
+  font: bold 42px/58px Arial, sans-serif; color: var(--navy); white-space: nowrap; overflow: hidden; }
+.header-rule { position: absolute; left: 36px; top: 132px; width: 1185px; height: 1.3px; background: var(--navy); }
+.content { position: absolute; left: 42px; top: 155px; width: 1192px; height: 496px; }
+.footer-rule { position: absolute; left: 36px; top: 665px; width: 1185px; height: 1.4px; background: var(--orange); }
+.footer-nav { position: absolute; left: 50px; top: 676px; display: flex; gap: 29px; }
+.footer-nav a { position: relative; font: 14px/1 Arial, sans-serif; color: var(--grey); text-decoration: none; cursor: pointer; }
+.footer-nav a.active { color: var(--navy); font-weight: bold; }
+.footer-nav a.active::before { content: ""; position: absolute; left: -13px; right: -13px; top: -13px; height: 4px; background: var(--orange); }
+.page { position: absolute; left: 1180px; top: 677px; width: 40px; text-align: right; font: 13px/1 Arial, sans-serif; color: var(--grey); }
+
+/* ---- Cover ---- */
+.cover-art { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; object-fit: cover; }
+.cover-panel { position: absolute; left: 0; top: 0; width: 1280px; height: 419px; background: var(--bg); }
+.cover p, .cover h1 { position: absolute; margin: 0; color: var(--navy); }
+.cover-kicker { left: 95px; top: 126px; font: bold 19px/1.2 Arial, sans-serif; }
+.cover-title { left: 95px; top: 158px; width: 900px; font: bold 54px/72px Arial, sans-serif; }
+.cover-project { left: 95px; top: 270px; font: 20px/1.3 Arial, sans-serif; }
+.cover-label { right: 80px; top: 274px; font: bold 17px/1.3 Arial, sans-serif; text-align: right; }
+.cover-date { right: 80px; top: 304px; font: 17px/1.3 Arial, sans-serif; text-align: right; }
+
+/* ---- Type and layout primitives ---- */
+/* :where() keeps these defaults at zero specificity so .title, .label etc. win. */
+:where(.content) p, :where(.content) li { font-size: 17px; line-height: 1.2; color: var(--slate); margin: 0 0 8px; }
+:where(.content) ul { margin: 0; padding-left: 20px; }
+:where(.dense) p, :where(.dense) li { font-size: 15px; }
+.label { font: bold 15px/1 Arial, sans-serif; color: var(--orange); text-transform: uppercase; letter-spacing: .03em; margin: 0 0 12px; }
+.card .label { color: var(--navy); }
+.title { font: bold 18px/1.25 Arial, sans-serif; color: var(--navy); margin: 0 0 10px; }
+.emph { font: bold 22px/1.25 Arial, sans-serif; color: var(--navy); margin: 0 0 10px; }
+.card { background: var(--panel); border-radius: 10px; padding: 28px 32px; box-sizing: border-box; }
+.card.warm { background: var(--tint); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 23px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 23px; }
+.big { font: bold 96px/1 Arial, sans-serif; color: var(--navy); }
+.big small { font-size: 48px; }
+.pill { display: inline-block; font: bold 12px/1 Arial, sans-serif; color: var(--navy); background: var(--tint); border-radius: 10px; padding: 4px 9px; margin-left: 6px; vertical-align: 2px; }
+.insight { display: grid; grid-template-columns: 40px 1fr; margin-bottom: 26px; }
+.insight .n { font: bold 30px/1 Arial, sans-serif; color: var(--orange); }
+.source { position: absolute; left: 0; bottom: 0; margin: 0 !important; font-size: 13px !important; color: var(--grey) !important; }
+svg text { font-family: Arial, Helvetica, sans-serif; }
+
+/* ---- Chunks: anything with data-step="n" appears on the nth click ---- */
+[data-step] { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
+[data-step].on { opacity: 1; transform: none; }
+[data-step][data-anim="fade"] { transform: none; }
+[data-step][data-anim="left"] { transform: translateX(-28px); }
+[data-step][data-anim="zoom"] { transform: scale(.94); }
+[data-step][data-anim].on { transform: none; }
+svg [data-step] { transform-box: fill-box; transform-origin: center; }
+
+/* ---- Motion helpers: they run when their chunk (or slide) appears ---- */
+.draw { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.1s ease var(--d, 0s); }
+.draw.go { stroke-dashoffset: 0; }
+.bar { transform: scaleY(0); transform-box: fill-box; transform-origin: 50% 100%; transition: transform .8s cubic-bezier(.2,.7,.2,1) var(--d, 0s); }
+.barh { transform: scaleX(0); transform-box: fill-box; transform-origin: 0 50%; transition: transform .8s cubic-bezier(.2,.7,.2,1) var(--d, 0s); }
+.bar.go, .barh.go { transform: none; }
+.flow { stroke-dasharray: 6 8; animation: flow 1.2s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -14; } }
+.pulse { transform-box: fill-box; transform-origin: center; animation: pulse 2.2s ease-in-out infinite; }
+@keyframes pulse { 50% { transform: scale(1.35); opacity: .55; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before { animation: none !important; transition: none !important; }
+}
+
+/* ---- Authoring check mode: every slide fully built so it can be measured ---- */
+body.checking .slide { display: block; animation: none; }
+body.checking [data-step] { opacity: 1; transform: none; transition: none; }
+#issues { position: fixed; top: 0; left: 0; right: 0; background: #b00020; color: #fff; font: 13px/1.4 monospace; padding: 8px 12px; white-space: pre-wrap; z-index: 9; }
+
+/* ---- Print / PDF: one page per slide, every chunk shown ---- */
+@media print {
+  @page { size: 13.333in 7.5in; margin: 0; }
+  body { display: block; background: none; overflow: visible; height: auto; }
+  #controls, #issues { display: none; }
+  #viewport { width: auto !important; height: auto !important; box-shadow: none; }
+  #deck { position: static; transform: none !important; height: auto; }
+  .slide { display: block !important; position: relative; width: 1280px; height: 720px; break-after: page; }
+  *, *::before { animation: none !important; transition: none !important; }
+  [data-step] { opacity: 1 !important; transform: none !important; }
+  .draw { stroke-dashoffset: 0 !important; }
+  .bar, .barh { transform: none !important; }
+}
+</style>
+</head>
+<body>
+<div id="viewport"><div id="deck">
+
+<!-- ============ COVER ============ -->
+<section class="slide cover">
+  <!-- Default art: animated brand-colour curves. To use a photo instead, replace this svg with
+       <img class="cover-art" src="data:image/jpeg;base64,..." alt=""> (keep it under ~1 MB). -->
+  <svg class="cover-art" viewBox="0 0 1280 720" preserveAspectRatio="none" aria-hidden="true">
+    <rect width="1280" height="720" fill="#223041"/>
+    <g stroke="#566272" stroke-width="1" opacity=".5">
+      <path d="M0 480H1280M0 540H1280M0 600H1280M0 660H1280"/>
+      <path d="M160 419V720M320 419V720M480 419V720M640 419V720M800 419V720M960 419V720M1120 419V720"/>
+    </g>
+    <path class="draw" pathLength="1" fill="none" stroke="#EEECEC" stroke-width="3" style="--d:.2s"
+          d="M0 600C150 585 250 520 380 540S600 650 760 630S1000 490 1120 510S1260 570 1280 560"/>
+    <path class="draw" pathLength="1" fill="none" stroke="#F39A24" stroke-width="3" style="--d:.7s"
+          d="M0 630C160 620 260 570 400 590S620 690 780 665S1010 545 1130 555S1260 600 1280 595"/>
+    <path class="flow" fill="none" stroke="#7C858F" stroke-width="2"
+          d="M0 560C170 545 270 480 400 500S620 610 780 590S1010 455 1130 470S1260 525 1280 520"/>
+    <circle class="pulse" cx="760" cy="630" r="6" fill="#F39A24"/>
+  </svg>
+  <div class="cover-panel"></div>
+  <p class="cover-kicker">Weekly PhD Update</p>
+  <h1 class="cover-title">A claim, not a label</h1>
+  <p class="cover-project">Industry PhD project line goes here</p>
+  <p class="cover-label">Weekly Progress</p>
+  <p class="cover-date">Sydney, 3 December 2026</p>
+</section>
+
+<!-- ============ UPDATE ============ -->
+<section class="slide" data-section="Update">
+  <h2 class="headline">Two papers moved; one blocker remains</h2>
+  <div class="content">
+    <div class="grid3">
+      <div class="card" data-step="1">
+        <p class="label">Papers</p>
+        <p class="title">Paper A <span class="pill">Under review</span></p>
+        <p>Submitted last week; reviewers assigned.</p>
+        <p class="title">Paper B <span class="pill">Drafting</span></p>
+        <p>Methods section complete; results next.</p>
+      </div>
+      <div class="card" data-step="2">
+        <p class="label">Candidature</p>
+        <p class="title">Annual review booked</p>
+        <p>Panel confirmed. Progress report due two weeks before.</p>
+      </div>
+      <div class="card warm" data-step="3">
+        <p class="label">Coming up</p>
+        <p class="title">Blocked on data access</p>
+        <p>Waiting on the extract for the winter months. Raised in Discussion.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ METHOD: process diagram built step by step ============ -->
+<section class="slide" data-section="Method">
+  <h2 class="headline">The model learns the gap, not the load</h2>
+  <div class="content">
+    <svg width="1192" height="300" viewBox="0 80 1192 300">
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M0 0L10 5L0 10z" fill="#223041"/>
+        </marker>
+      </defs>
+      <g data-step="1">
+        <rect x="0" y="120" width="300" height="140" rx="10" fill="#F4F5F6"/>
+        <text x="150" y="178" text-anchor="middle" font-size="15" font-weight="bold" fill="#F39A24">INPUTS</text>
+        <text x="150" y="210" text-anchor="middle" font-size="18" font-weight="bold" fill="#223041">Weather + calendar</text>
+      </g>
+      <g data-step="2" data-anim="fade">
+        <path class="draw" pathLength="1" d="M305 190H440" stroke="#223041" stroke-width="2.5" marker-end="url(#arrow)"/>
+        <rect x="446" y="120" width="300" height="140" rx="10" fill="#223041"/>
+        <text x="596" y="178" text-anchor="middle" font-size="15" font-weight="bold" fill="#F39A24">MODEL</text>
+        <text x="596" y="210" text-anchor="middle" font-size="18" font-weight="bold" fill="#EEECEC">Predicts the residual</text>
+      </g>
+      <g data-step="3" data-anim="fade">
+        <path class="draw" pathLength="1" d="M751 190H886" stroke="#223041" stroke-width="2.5" marker-end="url(#arrow)"/>
+        <rect x="892" y="120" width="300" height="140" rx="10" fill="#F4F5F6"/>
+        <text x="1042" y="178" text-anchor="middle" font-size="15" font-weight="bold" fill="#F39A24">OUTPUT</text>
+        <text x="1042" y="210" text-anchor="middle" font-size="18" font-weight="bold" fill="#223041">Baseline + residual</text>
+      </g>
+      <g data-step="4" data-anim="fade">
+        <path class="flow" d="M1042 265V330H596V265" fill="none" stroke="#F39A24" stroke-width="2.5"/>
+        <text x="819" y="358" text-anchor="middle" font-size="15" fill="#566272">Errors feed back into the next training window</text>
+      </g>
+    </svg>
+    <div class="card warm" data-step="5" style="position:absolute; left:0; top:330px; width:1192px; padding:20px 32px;">
+      <p class="emph" style="margin:0">Why: the baseline already captures the daily shape, so the model only has to learn what the baseline misses.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESULTS: count-up number + growing bars ============ -->
+<section class="slide" data-section="Results">
+  <h2 class="headline">Error fell by a third on the hardest days</h2>
+  <div class="content">
+    <div data-step="1" style="position:absolute; left:0; top:20px; width:380px;">
+      <p class="label">Peak-day error</p>
+      <div class="big"><span class="count">34</span><small>%</small></div>
+      <p style="margin-top:12px">lower than the baseline, averaged across the four seasons.</p>
+    </div>
+    <svg data-step="2" data-anim="fade" style="position:absolute; left:440px; top:0" width="752" height="400" viewBox="0 0 752 400">
+      <line x1="40" y1="350" x2="752" y2="350" stroke="#E3E1E1" stroke-width="2"/>
+      <text x="40" y="20" font-size="13" fill="#7C858F">Error (%), lower is better</text>
+      <g font-size="14" fill="#566272" text-anchor="middle">
+        <text x="125" y="374">Summer</text><text x="300" y="374">Autumn</text>
+        <text x="475" y="374">Winter</text><text x="650" y="374">Spring</text>
+      </g>
+      <!-- Bar height = value x 30 px; baseline grey, new navy -->
+      <g fill="#7C858F">
+        <rect class="bar" x="80"  y="104" width="40" height="246" style="--d:0s"/>
+        <rect class="bar" x="255" y="143" width="40" height="207" style="--d:.1s"/>
+        <rect class="bar" x="430" y="128" width="40" height="222" style="--d:.2s"/>
+        <rect class="bar" x="605" y="62"  width="40" height="288" style="--d:.3s"/>
+      </g>
+      <g fill="#223041">
+        <rect class="bar" x="130" y="167" width="40" height="183" style="--d:.4s"/>
+        <rect class="bar" x="305" y="194" width="40" height="156" style="--d:.5s"/>
+        <rect class="bar" x="480" y="173" width="40" height="177" style="--d:.6s"/>
+        <rect class="bar" x="655" y="161" width="40" height="189" style="--d:.7s"/>
+      </g>
+      <g font-size="13" fill="#566272">
+        <rect x="560" y="8" width="12" height="12" fill="#7C858F"/><text x="578" y="19">Baseline</text>
+        <rect x="660" y="8" width="12" height="12" fill="#223041"/><text x="678" y="19">New</text>
+      </g>
+    </svg>
+    <div class="card warm" data-step="3" style="position:absolute; left:0; top:300px; width:380px; padding:20px 24px;">
+      <p class="title" style="margin:0">Spring gains most: the season with the deepest midday dip.</p>
+    </div>
+    <p class="source">Source: illustrative numbers for the template.</p>
+  </div>
+</section>
+
+<!-- ============ RESULTS: numbered insights ============ -->
+<section class="slide" data-section="Results">
+  <h2 class="headline">Three things the errors tell us</h2>
+  <div class="content">
+    <div class="grid2" style="gap:60px">
+      <div>
+        <div class="insight" data-step="1" data-anim="left"><span class="n">1</span><div>
+          <p class="title">Errors cluster at midday</p>
+          <p>Most of the remaining error sits between 10:00 and 14:00.</p></div></div>
+        <div class="insight" data-step="2" data-anim="left"><span class="n">2</span><div>
+          <p class="title">Cloudy days are the hard case</p>
+          <p>Clear-sky days are already well predicted; variable cloud is not.</p></div></div>
+        <div class="insight" data-step="3" data-anim="left"><span class="n">3</span><div>
+          <p class="title">Weekends behave differently</p>
+          <p>A separate weekend term removes a consistent bias.</p></div></div>
+      </div>
+      <svg data-step="1" data-anim="fade" width="560" height="300" viewBox="0 0 560 300">
+        <text x="0" y="16" font-size="13" fill="#7C858F">Mean absolute error by hour (illustrative)</text>
+        <line x1="0" y1="270" x2="560" y2="270" stroke="#E3E1E1" stroke-width="2"/>
+        <rect x="190" y="30" width="180" height="240" fill="#F6E5D0"/>
+        <path class="draw" pathLength="1" fill="none" stroke="#223041" stroke-width="3" style="--d:.2s"
+              d="M0 240C60 238 120 230 170 200S240 70 280 60S350 150 390 210S500 240 560 238"/>
+        <text x="280" y="290" text-anchor="middle" font-size="13" fill="#566272">10:00 to 14:00</text>
+      </svg>
+    </div>
+    <p class="source">Source: illustrative numbers for the template.</p>
+  </div>
+</section>
+
+<!-- ============ DISCUSSION ============ -->
+<section class="slide" data-section="Discussion">
+  <h2 class="headline">Three decisions needed today</h2>
+  <div class="content">
+    <div class="grid3">
+      <div class="card" data-step="1" data-anim="zoom">
+        <p class="label">Decide</p>
+        <p class="title">Target venue for Paper B</p>
+        <p>Journal first, or the conference deadline in March?</p>
+      </div>
+      <div class="card" data-step="2" data-anim="zoom">
+        <p class="label">Unblock</p>
+        <p class="title">Winter data extract</p>
+        <p>Who can approve the request this week?</p>
+      </div>
+      <div class="card warm" data-step="3" data-anim="zoom">
+        <p class="label">Ask</p>
+        <p class="title">Read the methods draft</p>
+        <p>Four pages; comments by Friday would keep the schedule.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div></div>
+
+<div id="controls">
+  <button id="prev" title="Previous (Left arrow)">&#8249;</button>
+  <span id="where"></span>
+  <span id="dots"></span>
+  <button id="next" title="Next (Right arrow or Space)">&#8250;</button>
+  <button id="full" title="Full screen (F)">&#9974;</button>
+</div>
+
+<script>
+/* Deck engine. Authors only write slides; this adds chrome, chunk stepping, motion and checks. */
+(function () {
+  const deck = document.getElementById('deck');
+  const viewport = document.getElementById('viewport');
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const sections = [];
+  slides.forEach(s => { const n = s.dataset.section; if (n && !sections.includes(n)) sections.push(n); });
+
+  // Chrome is generated, never hand-written, so every slide matches.
+  slides.forEach((s, i) => {
+    if (s.classList.contains('cover')) return;
+    const add = (html) => s.insertAdjacentHTML('beforeend', html);
+    s.insertAdjacentHTML('afterbegin', '<p class="section-label">' + (s.dataset.label || s.dataset.section) + '</p>');
+    add('<div class="header-rule"></div><div class="footer-rule"></div>');
+    add('<nav class="footer-nav">' + sections.map(n =>
+      '<a data-go="' + n + '"' + (n === s.dataset.section ? ' class="active"' : '') + '>' + n + '</a>').join('') + '</nav>');
+    add('<div class="page">' + (i + 1) + '</div>');
+  });
+
+  const stepsOf = s => Math.max(0, ...Array.from(s.querySelectorAll('[data-step]'), e => +e.dataset.step));
+  const motion = Array.from(document.querySelectorAll('.draw, .bar, .barh, .count'));
+  motion.forEach(el => {
+    el._owner = el.closest('[data-step]') || el.closest('.slide');
+    if (el.classList.contains('count')) el._final = el.textContent.trim();
+  });
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function countUp(el) {
+    const target = parseFloat(el.dataset.to || el._final);
+    const dp = (el._final.split('.')[1] || '').length;
+    if (reduced || isNaN(target)) { el.textContent = el._final; return; }
+    const t0 = performance.now(), dur = 1000;
+    (function tick(t) {
+      const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = (target * e).toFixed(dp);
+      if (p < 1) requestAnimationFrame(tick); else el.textContent = el._final;
+    })(t0);
+  }
+
+  let s = 0, k = 0;
+  function show() {
+    slides.forEach((el, i) => el.classList.toggle('current', i === s));
+    slides[s].querySelectorAll('[data-step]').forEach(e => e.classList.toggle('on', +e.dataset.step <= k));
+    motion.forEach(el => {
+      const live = el.closest('.slide') === slides[s] &&
+        (el._owner.classList.contains('slide') || el._owner.classList.contains('on'));
+      if (live && !el._live && el.classList.contains('count')) countUp(el);
+      // Double rAF lets the browser paint the hidden state first so the transition runs.
+      if (live && !el._live) requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('go')));
+      if (!live) el.classList.remove('go');
+      el._live = live;
+    });
+    const n = stepsOf(slides[s]);
+    document.getElementById('where').textContent = (s + 1) + ' / ' + slides.length;
+    document.getElementById('dots').innerHTML = Array.from({ length: n }, (_, i) => '<i' + (i < k ? ' class="on"' : '') + '></i>').join('');
+    history.replaceState(null, '', '#' + (s + 1) + '.' + k);
+  }
+  function next() { if (k < stepsOf(slides[s])) k++; else if (s < slides.length - 1) { s++; k = 0; } show(); }
+  function prev() { if (k > 0) k--; else if (s > 0) { s--; k = stepsOf(slides[s]); } show(); }
+  function go(i, step) { s = Math.max(0, Math.min(slides.length - 1, i)); k = Math.max(0, Math.min(stepsOf(slides[s]), step)); show(); }
+
+  document.addEventListener('keydown', e => {
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); next(); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
+    else if (e.key === 'Home') go(0, 0);
+    else if (e.key === 'End') go(slides.length - 1, 99);
+    else if (e.key === 'f' || e.key === 'F') toggleFull();
+  });
+  deck.addEventListener('click', e => {
+    const a = e.target.closest('[data-go]');
+    if (a) { go(slides.findIndex(x => x.dataset.section === a.dataset.go), 0); return; }
+    next();
+  });
+  document.getElementById('next').onclick = next;
+  document.getElementById('prev').onclick = prev;
+  document.getElementById('full').onclick = toggleFull;
+  function toggleFull() { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+
+  function fit() {
+    const sc = Math.min(innerWidth / 1280, (innerHeight - 44) / 720);
+    deck.style.transform = 'scale(' + sc + ')';
+    viewport.style.width = 1280 * sc + 'px';
+    viewport.style.height = 720 * sc + 'px';
+    return sc;
+  }
+  addEventListener('resize', fit);
+
+  // Layout check: headline wrap, content past the footer boundary, gaps in step numbers.
+  function check() {
+    const sc = fit(), issues = [];
+    document.body.classList.add('checking');
+    slides.forEach((sl, i) => {
+      const tag = 'Slide ' + (i + 1) + ': ';
+      const h = sl.querySelector('.headline');
+      if (!sl.classList.contains('cover') && !h) issues.push(tag + 'no .headline');
+      if (h && h.scrollWidth > h.clientWidth + 1) issues.push(tag + 'headline too long for one line');
+      const c = sl.querySelector('.content');
+      if (c) {
+        const box = c.getBoundingClientRect();
+        c.querySelectorAll('*').forEach(el => {
+          const r = el.getBoundingClientRect();
+          if (r.width && (r.bottom - box.bottom > sc || r.right - box.right > sc))
+            issues.push(tag + 'overflows content area: <' + el.tagName.toLowerCase() + '> ' + (el.textContent || '').trim().slice(0, 40));
+        });
+      }
+      const n = stepsOf(sl);
+      for (let j = 1; j <= n; j++) if (!sl.querySelector('[data-step="' + j + '"]')) issues.push(tag + 'missing step ' + j);
+    });
+    document.body.classList.remove('checking');
+    document.documentElement.dataset.issues = JSON.stringify(issues);
+    if (issues.length) console.warn('Deck check:\n' + issues.join('\n'));
+    if (/[?&]check\b/.test(location.search))
+      document.body.insertAdjacentHTML('beforeend', '<div id="issues">' + (issues.length ? issues.join('\n') : 'Deck check: no issues') + '</div>');
+  }
+
+  const m = /^#(\d+)(?:\.(\d+))?/.exec(location.hash);
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {
+    check();
+    go(m ? +m[1] - 1 : 0, m && m[2] ? +m[2] : 0);
+  });
+})();
+</script>
+</body>
+</html>

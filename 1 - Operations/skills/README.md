@@ -12,6 +12,7 @@ Other:
 
 - [multi-agent-review](./multi-agent-review/SKILL.md): the build review step for high-risk changes
 - [phd-deck](./phd-deck/SKILL.md): build a consistent Doctor of Philosophy (PhD) progress deck
+- [html-deck](./html-deck/SKILL.md): the phd-deck look as one HTML file, revealed chunk by chunk with motion
 
 Each skill has one job and a bounded stopping point.
 
