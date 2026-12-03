@@ -99,6 +99,7 @@ These come from phd-deck. A 1280 × 720 px stage equals 13.333 × 7.5 in at 96 p
 - Headline 42 px (31.5 pt) bold navy, one line, about 45 characters at most.
 - Body 17 px (12.75 pt) slate. Use dense 15 px only when necessary.
 - Content stays inside `.content` (y 155 to 651 px). Nothing goes over the footer rule.
+- Every chart has a clear title on both axes, y as well as x, with units, for example "Net load (kW per home)" and "Time of day". Size axis titles to match the chart's own tick labels. If you crop one panel out of a multi-panel figure, the shared axis title is usually lost: put it back beside the panel in Arial (for example, a rotated span next to the image), not only in a caption.
 - Classes to use: `card`, `card warm`, `label`, `title`, `emph`, `big`, `pill`, `insight`, `grid2`, `grid3`, `source`, plus the layout classes in [Slide layouts](#slide-layouts).
 
 ## Running order and headlines
@@ -116,3 +117,4 @@ Right arrow, Space, Enter, Page Down or click: next chunk. Left arrow: back; goi
 3. Render each slide fully built and view it. Headless Edge works: `msedge --headless=new --window-size=1280,764 --virtual-time-budget=4000 --screenshot=<png> "<file-url>#<slide>.<last step>"`. Headless captures can freeze mid-transition. If a slide looks faded or half drawn, confirm it in a real browser before calling it a bug.
 4. Print to PDF once. Each slide is one page and every chunk shows.
 5. Use the phd-deck final checks: sources for every number, one active footer entry, consecutive page numbers, and no private paths or data in the file.
+6. Check every chart in the screenshots: both axes have a readable title with units.
