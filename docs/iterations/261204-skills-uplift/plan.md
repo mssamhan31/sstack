@@ -11,7 +11,7 @@ A to D in parallel; E last, as it lists their output.
 
 | Lane | Goal | Files owned | DoD |
 |---|---|---|---|
-| A Design skills | design, intent, spec, mockup new; plan, rubberduck renamed and rewritten; grilling, handoff edited | those skill folders | 2, 3, 4, 6, 7 |
+| A Design skills | design, intent, spec, mockup new; planning edited; rubber-duck renamed rubberduck; grilling, handoff edited | those skill folders | 2, 3, 4, 6, 7 |
 | B Build skills | build edited; tdd, adr, built-report new; multi-agent-review edited | those skill folders | 8, 9, 10 |
 | C html-deck | page limit, general running order, visual per main slide | html-deck/SKILL.md | 5 |
 | D Agents and install | five agent files; install.ps1 links Copilot skills and agents, removes stale junctions; tutor copied | agents/, install.ps1, skills/tutor/ | 11 |
@@ -41,4 +41,4 @@ Fable and Sonnet (Claude Code fallback), no edits, at most 3 rounds.
 - Main agent is Opus, so the Claude Code reviewers are Fable and Sonnet.
 - The global CLAUDE.md Git rule (R2.1) was changed on 2026-12-04, before the build.
 - The skill lint is a scratch script, not committed.
-- Stale names to search: `planning`, `rubber-duck`, `docs/<task-name>`, `report.md`.
+- Skill name `planning` kept (clashes with built-in /plan avoided). Stale names to search: `rubber-duck`, `docs/<task-name>`, `report.md`.

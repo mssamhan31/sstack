@@ -6,7 +6,7 @@
 2. **Pause.** Tell me to switch to Opus high. Continue when I reply. This is a hand-over, not an approval.
 3. **Intent** with `/intent`.
 4. **Spec** with `/spec`.
-5. **Plan** with `/plan`.
+5. **Plan** with `/planning`.
 6. **Rubberduck** with `/rubberduck`: two cross-family agents, planner fixes, at most 3 rounds. Stop early at a clean round.
 7. **Mockup** with `/mockup`, once, after the last duck round: the explainer deck and, if there is a user interface, the prototype.
 8. **One approval.** I read the explainer deck and the prototype. I approve or send changes.
