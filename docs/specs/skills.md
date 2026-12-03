@@ -30,7 +30,7 @@ Every skill is its own folder under `1 - Operations/skills/` and can be called b
 ## Per-skill rules
 
 - **spec:** `spec.md` is an index of at most one screen. Each `specs/<area>.md` covers one area.
-- **mockup:** File 1 is an html-deck: outcome, definition of done, my priorities to check, spec summary, plan summary. File 2 is a standalone HTML prototype in the product's own look, clickable where it helps. It is not a deck. If there is no user interface, file 2 is skipped and file 1 says so.
+- **mockup:** File 1 is an html-deck: outcome, definition of done, spec summary, plan summary, then my priorities to check as the last (Decision) slide, including items the rubberduck left open. File 2 is a standalone HTML prototype in the product's own look, clickable where it helps. It is not a deck. If there is no user interface, file 2 is skipped and file 1 says so.
 - **html-deck:** 3, 5 or 9 main slides, never more than 9. Cover and appendix do not count. Detail that does not change the big picture goes in the appendix. Add a general running order (Cover, Context, Body, Decision, Appendix) beside the PhD one. Every main slide has a visual. Use motion wherever it helps explain.
 - **planning:** gitleaks is mandatory in every repo. ruff and pytest are mandatory when the repo has Python. The plan adds a `.pre-commit-config.yaml` that runs them, if the repo has none.
 - **rubberduck:** two read-only agents, each from a family other than the planner's, run in parallel. They report. The planner fixes. At most 3 rounds, then remaining items go to me.

@@ -29,7 +29,7 @@ Use the runtime model IDs that the editor suggests when typing `model:`, with `m
 
 ## Claude Code fallback
 
-Claude Code runs only Claude models. The skill reads its own model from the system prompt and spawns subagents on two other Claude classes, for example Fable and Sonnet when it is Opus. In Copilot, if an agent fails to start, continue with the agents that did start, or a default subagent, and mark that review as not cross-family. Never Haiku for review. The report says the fallback was used.
+Claude Code runs only Claude models. The skill reads its own model from the system prompt and spawns reviewers on two other Claude classes, for example Fable and Sonnet when it is Opus, and the test writer on one other class. In Copilot, if an agent fails to start, continue with the agents that did start, or a default subagent, and mark that review as not cross-family. Never Haiku for review or tests. The report says the fallback was used.
 
 ## Nested and parallel agents
 

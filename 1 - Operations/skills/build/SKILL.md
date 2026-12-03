@@ -24,7 +24,7 @@ Before building any check or feature, ask: does it serve a definition-of-done it
 
 ## Steps
 
-1. **Branch.** Create or switch to a feature branch. Never work on main. Commit any uncommitted Design outputs first: the iteration folder, `docs/adr/` and `docs/status.md`. Confirm the plan's definition of done, lanes, file ownership and dependencies; fix small gaps and log them.
+1. **Branch.** Switch to the Design branch named in `handoff.md`, or create a feature branch. Never work on main. Commit any uncommitted Design outputs first: the iteration folder, `docs/adr/` and `docs/status.md`. Confirm the plan's definition of done, lanes, file ownership and dependencies; fix small gaps and log them.
 2. **Tests first.** Start a fresh subagent as the test writer (Copilot: the `test-writer` custom agent; Claude Code: see [Agents](#agents)). It writes the failing tests with [/tdd](../tdd/SKILL.md) and writes no product code. Commit the tests. If the change has no code behaviour (docs, config, decks), skip this step and use the fitting checks from the plan instead.
 3. **Build lanes.** Start builder subagents, never the test writer. Run independent lanes in parallel, nested where the tool allows it. Deep, chained work stays with you. No two lanes own the same file.
    - Give each builder: the lane goal and done-when line, the files it owns (only those), the tests it must make pass, the fast check to run.

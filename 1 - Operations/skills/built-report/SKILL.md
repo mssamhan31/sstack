@@ -20,8 +20,8 @@ From `docs/iterations/YYMMDD-<slug>/`: `intent.md`, `spec.md`, `plan.md`. From t
 1. **Asked and built.** What I asked (the outcome) beside what was built.
 2. **Checks with proof.** Test output, key screenshots, review rounds, and a definition-of-done trace: item, file, evidence. Embed screenshots as `data:` URIs.
 3. **Decisions and assumptions.** Key ones made during the build, each linked to its ADR where there is one.
-4. **For me.** Open decisions and manual checks, both ranked by MoSCoW (Must, Should, Could, Won't).
-5. **Status.** Complete or Incomplete, the reason, and the PR link.
+4. **Status.** Complete or Incomplete, the reason, and the PR link.
+5. **For me (the Decision slide, last).** Open decisions and manual checks, both ranked by MoSCoW (Must, Should, Could, Won't).
 
 ## Appendix
 

@@ -38,4 +38,4 @@ If the change fits in one sentence, skip the iteration folder and the steps belo
 
 ## Stop
 
-Stop after the commit. Reply with the iteration folder path, the files written, and the next step: start a fresh session and type `/build`.
+Stop after the commit. Reply with the iteration folder path, the branch name, the files written, and the next step: start a fresh session on that branch and type `/build`.

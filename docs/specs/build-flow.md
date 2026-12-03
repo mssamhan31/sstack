@@ -2,7 +2,7 @@
 
 `/build` runs in autopilot as the orchestrator.
 
-1. **Branch.** Create or switch to a feature branch. Never work on main.
+1. **Branch.** Switch to the Design branch, or create a feature branch. Never work on main. Commit any uncommitted Design outputs first.
 2. **Tests first.** A fresh subagent (the test writer, see [agents.md](agents.md)) writes the failing tests with `/tdd`. It does not write product code. Commit. If the change has no code behaviour (docs, config, decks), skip this step and use the fitting checks from the plan instead.
 3. **Build lanes.** Other subagents build, in parallel wherever lanes are independent, nested where the tool allows it. No two lanes own the same file. The orchestrator commits each lane's owned paths, small and often, so lanes never commit each other's files.
 4. **Decisions.** A big, non-obvious decision made in autopilot goes to `/adr`.
@@ -23,7 +23,7 @@ Based on intent, spec and plan. Main slides:
 1. What I asked and what was built.
 2. Checks done, with proof: test output, key screenshots, review rounds, and a definition-of-done trace (item, file, evidence).
 3. Key decisions and assumptions made, with links to ADRs.
-4. Open decisions for me, and manual checks for me, both ranked by MoSCoW.
-5. Status: Complete or Incomplete, with the reason, and the PR link.
+4. Status: Complete or Incomplete, with the reason, and the PR link.
+5. Open decisions for me, and manual checks for me, both ranked by MoSCoW (the Decision slide, last).
 
 Appendix: definition of done item by item, files changed, all checks with commands, reviewer findings and how each was settled.
