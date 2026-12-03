@@ -1,6 +1,6 @@
 ---
 name: build
-description: Build an approved plan.md end to end in autopilot as the orchestrator, with TDD, parallel lanes for wide work, a cross-family reviewer and a final report. Use in the Build phase after the Design handoff, or when asked to build, implement or execute a plan.
+description: Build an approved plan.md end to end in autopilot as the orchestrator. A fresh agent writes tests first, other agents build in parallel lanes, the orchestrator commits small and often on a feature branch, opens a PR, gets two cross-family reviewers, then writes a built report. Use in the Build phase after the Design handoff, or when asked to build, implement or execute a plan.
 ---
 
 # Build
@@ -9,71 +9,48 @@ You are the build orchestrator. Run in autopilot: keep going without waiting for
 
 ## Inputs
 
-Read these first, in `docs/<task-name>/`: `handoff.md`, `intent.md`, `spec.md`, `plan.md`.
+Read these first, in `docs/iterations/YYMMDD-<slug>/`: `handoff.md`, `intent.md`, `spec.md` (and the `specs/` files it links, when you work on that area), `plan.md`.
 
 ## Boundaries
 
-- Work on a branch. Never commit to main, push, merge or open a pull request without my approval.
-- Ask first before: deleting anything outside the task's files, touching real or production data, sending or publishing anything, installing system-wide tools.
+- Work on a feature branch. Commit, push and open a PR freely. Never push to main, merge or force-push.
+- Ask first before: deleting anything outside the task's files, touching real or production data, publishing anything outside the PR, installing system-wide tools.
 - Build only what `plan.md` says. No extra scope.
 - Decide reversible details yourself and log them for the report.
 
-## Efficiency
+## Efficiency rule
 
-- Fastest relevant tests while building.
-- Slow or full suites once at the end, only if the change touches them.
-- Skip anything that would not change a decision.
+Before building any check or feature, ask: does it serve a definition-of-done item, and is the return worth the effort? If not, skip it and say so in the report. Never relax a test the plan or `/tdd` requires.
 
 ## Steps
 
-1. **Check the plan.** Confirm the definition of done, lanes, file ownership and dependencies. Fix small gaps and log them.
-2. **Run lanes.**
-   - Wide, independent lanes (separate modules, exploration, research) run as parallel subagents.
-   - Deep, chained work (debugging, fixes that depend on each other) stays with you.
-   - Give each subagent: the lane goal and done-when line, the files it owns (only those), the failing test to write first, the fast check to run.
-   - Require this output from each subagent: result; files changed; checks run, with the actual output; obstacles (setup issues, workarounds, commands needing special flags).
-   - No two lanes write the same file.
-3. **TDD for code behaviour.**
-   - Red: write the failing test and see it fail for the right reason.
-   - Green: write the least code that passes.
-   - Refactor if needed, then rerun the fast check.
-   - Docs, decks and config get a fitting check instead: link check, rendered view, source check.
-4. **Integrate.** Join the lanes and settle conflicts.
-5. **Review.** Start a read-only reviewer subagent on a model from a different family from yours (for example Claude builds, GPT or Gemini reviews). If no other family is available, use a different model from the same family and say so in the report. For high-risk changes (security, data, many files), use the multi-agent-review skill instead.
-   - Give the reviewer intent, spec, plan and the diff.
-   - Fix each finding, or reject it with evidence.
-   - Repeat up to 3 rounds.
-6. **Final checks.** After the last fix, rerun the affected checks and the final checks from the plan. Collect proof now, not earlier: test output, and screenshots for anything with a user interface in `docs/<task-name>/assets/`.
-7. **Set the status.** **Complete** only if every definition-of-done item is met and no blocking defect remains. Otherwise **Incomplete**, with the reason.
-8. **Write `docs/<task-name>/report.md`** using the template below, and update the task's line in `docs/status.md`.
-9. **Reply in 270 words or fewer**: the recap, the status, then the four summary headings from the report.
+1. **Branch.** Create or switch to a feature branch. Never work on main. Confirm the plan's definition of done, lanes, file ownership and dependencies; fix small gaps and log them.
+2. **Tests first.** Start a fresh subagent as the test writer (Copilot: the `test-writer` custom agent; Claude Code: see [Agents](#agents)). It writes the failing tests with [/tdd](../tdd/SKILL.md) and writes no product code. Commit the tests. If the change has no code behaviour (docs, config, decks), skip this step and use the fitting checks from the plan instead.
+3. **Build lanes.** Start builder subagents, never the test writer. Run independent lanes in parallel, nested where the tool allows it. Deep, chained work stays with you. No two lanes own the same file.
+   - Give each builder: the lane goal and done-when line, the files it owns (only those), the tests it must make pass, the fast check to run.
+   - Builders do not commit. Require: result; files changed; checks run, with actual output; obstacles.
+   - You commit each lane's owned paths, small and often, so lanes never commit each other's files.
+4. **Decisions.** A big, non-obvious decision made in autopilot goes to [/adr](../adr/SKILL.md). Small, reversible ones go in the report log only.
+5. **Integrate and check.** Join the lanes and settle conflicts. Run the fastest relevant checks while building. Run full suites once at the end, only if the change touches them. The mandatory checks in the plan (for example gitleaks, ruff, pytest) must pass.
+6. **Live docs.** Merge the iteration's changes into `docs/intent.md`, `docs/spec.md` and `docs/specs/`. Create them if the repo has none. Commit.
+7. **Leak check and push.** Run gitleaks before every push. If gitleaks is not installed, stop before the first push and tell me. Push and open a PR to main.
+8. **Review.** Start two reviewers in parallel: `review-astra` and `review-carbon`. Give them intent, spec, plan and the PR diff. They never edit files; they may run checks. For high-risk changes (security, data, publication boundaries, many files), use [/multi-agent-review](../multi-agent-review/SKILL.md) instead.
+   - Fix each finding, or reject it with evidence. Commit and push fixes (gitleaks first).
+   - At most 3 rounds. Stop early at a clean round.
+   - Rerun the affected checks and the plan's mandatory checks after the last fix. Collect proof now: test output, and screenshots of anything with a user interface in the iteration's `assets/`.
+9. **Report and finish.** Write the built report with [/built-report](../built-report/SKILL.md), saved in the iteration folder. Update the iteration's line in `docs/status.md`. Commit, run gitleaks, push.
 
-## Report template
+## Agents
 
-```markdown
-# Report: <task-name>
+- Copilot: use the custom agents `test-writer`, `review-astra` and `review-carbon`. Each names its model at the start of its reply.
+- An agent that fails to start, or names a model from your own family, is a failed start. Continue with the agents that did start, or a default subagent, and mark that review as not cross-family.
+- Claude Code runs only Claude models: read your own model from the system prompt and use two other Claude classes (for example Fable and Sonnet when you are Opus). Never Haiku for review.
+- Flag every fallback in the built report.
 
-**Status:** Complete | Incomplete (reason)
+## Status
 
-## Context
-What we are doing and why, in two or three sentences.
+**Complete** only if every definition-of-done item is met and no blocking defect remains. Otherwise **Incomplete**, with the reason.
 
-## Result
-What was built.
+## Final reply
 
-## Checks
-Key tests and proof it works as expected, with screenshots where useful. Which definition-of-done item each key test covers.
-
-## Gotchas
-What I need to review: risks, assumptions, unresolved reviewer points.
-
-## Appendix
-- Definition of done, item by item: met or not, with evidence.
-- Files changed.
-- Decisions made during the build.
-- All checks run, with commands and results.
-- Reviewer model, rounds, findings and how each was settled.
-- Obstacles reported by lanes.
-```
-
-Everything above the appendix stays within 270 words. The appendix has no limit.
+270 words or fewer: a short recap, the status, the PR link, and the path to the built report.
