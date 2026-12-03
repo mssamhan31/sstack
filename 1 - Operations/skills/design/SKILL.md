@@ -22,11 +22,12 @@ If the change fits in one sentence, skip the iteration folder and the steps belo
 3. **Intent.** Write `intent.md` with [intent](../intent/SKILL.md).
 4. **Spec.** Write `spec.md` and `specs/` with [spec](../spec/SKILL.md).
 5. **Plan.** Write `plan.md` with [planning](../planning/SKILL.md).
-6. **Rubberduck.** Challenge the docs with [rubberduck](../rubberduck/SKILL.md): two cross-family agents report, you fix, at most 3 rounds. Stop early at a clean round. Bring me the remaining items as decisions, each with your recommendation.
+6. **Rubberduck.** Challenge the docs with [rubberduck](../rubberduck/SKILL.md): two cross-family agents report, you fix, at most 3 rounds. Stop early at a clean round. Carry the remaining items, each with your recommendation, into the explainer's priorities slide, so I decide them at the one approval.
 7. **Mockup.** Once, after the last duck round, make the explainer deck and, if there is a user interface, the prototype with [mockup](../mockup/SKILL.md).
 8. **One approval.** Give me the paths of the explainer deck and the prototype. I approve or send changes. If I send changes, update the affected docs and HTML files, then ask again. Do not start Build without my approval.
 9. **Handoff.** Write `handoff.md` with [handoff](../handoff/SKILL.md). It names `/build`.
 10. **Status.** Update `docs/status.md`: one line for this iteration, giving the phase and the next step. Create the file if it is missing.
+11. **Commit.** On a feature branch (never main), commit the iteration folder, `docs/adr/` and `docs/status.md`, so Build starts from them.
 
 ## Rules
 
@@ -37,4 +38,4 @@ If the change fits in one sentence, skip the iteration folder and the steps belo
 
 ## Stop
 
-Stop after the status line. Reply with the iteration folder path, the files written, and the next step: start a fresh session and type `/build`.
+Stop after the commit. Reply with the iteration folder path, the files written, and the next step: start a fresh session and type `/build`.

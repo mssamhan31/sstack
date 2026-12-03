@@ -1,6 +1,6 @@
 ---
 name: planning
-description: Called by /design. Turn an approved intent.md and spec.md into plan.md for a build orchestrator, with lanes, mandatory checks (gitleaks; ruff and pytest in Python repos) and a cross-family review. Can also be called directly when asked to plan the build of a designed piece of work, after the spec and before rubberduck and handoff.
+description: Called by /design. Turn intent.md and spec.md into plan.md for a build orchestrator, with lanes, mandatory checks (gitleaks; ruff and pytest in Python repos) and a cross-family review. Can also be called directly when asked to plan the build of a designed piece of work, after the spec and before rubberduck and handoff.
 ---
 
 # Planning
@@ -10,7 +10,7 @@ Write `plan.md` in the iteration folder `docs/iterations/YYMMDD-<slug>/`: the fa
 ## Inputs
 
 - `intent.md`: outcome, definition of done, out of scope.
-- `spec.md` and the detail files in `specs/`: behaviour, and mockups if there is a user interface.
+- `spec.md` and the detail files in `specs/`: behaviour.
 
 ## Rules
 

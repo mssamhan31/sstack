@@ -38,7 +38,7 @@ Ask them to separate definite defects from uncertainties, skip matters of taste,
 3. Fix definite defects in the docs yourself. Reject a finding only with a reason.
 4. If a round has no definite defects, stop early: it is a clean round.
 5. Otherwise start the next round on the fixed docs. At most 3 rounds.
-6. After the last round, bring me each remaining item as a decision, with your recommendation.
+6. After the last round, list each remaining item as a decision for me, with your recommendation. Under `/design`, these go on the explainer's priorities slide for the one approval; called directly, give them to me now.
 
 Do not write code during rubberducking.
 

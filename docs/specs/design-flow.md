@@ -7,11 +7,12 @@
 3. **Intent** with `/intent`.
 4. **Spec** with `/spec`.
 5. **Plan** with `/planning`.
-6. **Rubberduck** with `/rubberduck`: two cross-family agents, planner fixes, at most 3 rounds. Stop early at a clean round.
+6. **Rubberduck** with `/rubberduck`: two cross-family agents, planner fixes, at most 3 rounds. Stop early at a clean round. Remaining items go on the explainer's priorities slide.
 7. **Mockup** with `/mockup`, once, after the last duck round: the explainer deck and, if there is a user interface, the prototype.
 8. **One approval.** I read the explainer deck and the prototype. I approve or send changes.
 9. **Handoff** with `/handoff`: `handoff.md` names `/build`.
 10. **Status.** Update `docs/status.md`: one line, phase and next step.
+11. **Commit** the iteration folder, ADRs and status on a feature branch.
 
 ## Fast path
 
