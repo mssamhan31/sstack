@@ -15,7 +15,7 @@ I switch the main chat model myself. Subagent models are pinned by agent files.
 
 ## Copilot custom agents
 
-Stored in `1 - Operations/agents/` as `<name>.agent.md`. Each sets `model`, `reasoning-effort: high` and `user-invocable: false`. Ducks and reviewers get read-only tools.
+Stored in `1 - Operations/agents/` as `<name>.agent.md`. Each sets `model`, `reasoning-effort: high` and `user-invocable: false`. Ducks get read-only tools. Reviewers can also run checks, but never edit.
 
 | Agent | Model | Tools |
 |---|---|---|
@@ -25,11 +25,11 @@ Stored in `1 - Operations/agents/` as `<name>.agent.md`. Each sets `model`, `rea
 | review-carbon | Gemini 4 Carbon | read, search, execute (to run checks; never edits) |
 | test-writer | GPT-6.2 Sol | read, search, edit, execute |
 
-Use the runtime model IDs that the editor suggests when typing `model:`, with `model-policy: preferred` so a wrong ID never blocks autopilot. Each agent starts its reply by naming the model it runs on. After install, I run each agent once to confirm its model.
+Use the runtime model IDs that the editor suggests when typing `model:`, with `model-policy: preferred` so a wrong ID never blocks autopilot. Each agent starts its reply by naming the model it runs on. After install, I run each agent once to confirm its model. If an agent names a model from the same family as the builder or planner, the caller treats it as a failed start.
 
 ## Claude Code fallback
 
-Claude Code runs only Claude models, and the same fallback applies if a Copilot agent cannot start. The skill reads its own model from the system prompt and uses two other Claude classes, for example Fable and Sonnet when it is Opus. Never Haiku for review. The report says the fallback was used.
+Claude Code runs only Claude models. The skill reads its own model from the system prompt and spawns subagents on two other Claude classes, for example Fable and Sonnet when it is Opus. In Copilot, if an agent fails to start, continue with the agents that did start, or a default subagent, and mark that review as not cross-family. Never Haiku for review. The report says the fallback was used.
 
 ## Nested and parallel agents
 

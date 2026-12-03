@@ -1,10 +1,13 @@
 # Plan: skills uplift
 
 ## Outcome
-See [intent.md](intent.md). Docs and config only: fitting checks, no tests. This build pushes and opens a PR.
+See [intent.md](intent.md). Docs and config only: fitting checks, no tests. Pushes and opens a PR.
+
+## Prerequisite
+gitleaks installed (`winget install Gitleaks.Gitleaks`), or the build stops before pushing.
 
 ## Lanes
-A to D run in parallel; E runs last, as it lists their output.
+A to D in parallel; E last, as it lists their output.
 
 | Lane | Goal | Files owned | DoD |
 |---|---|---|---|
@@ -19,16 +22,18 @@ A to D run in parallel; E runs last, as it lists their output.
 - Definition-of-done trace: item, file, evidence.
 - Word counts: 270 for READMEs and main docs.
 - install.ps1 twice: second run changes nothing, deletes no real folder.
-- Pre-push hook and gitleaks pass. No stale names remain. Global Git rule in CLAUDE.md confirmed.
+- Pre-push hook and gitleaks pass. No stale skill names in `1 - Operations/` or README. Global Git rule confirmed.
+- Manual, for you: run each agent once to confirm its model.
 
 ## Review
 Fable and Sonnet (Claude Code fallback), no edits, at most 3 rounds.
 
-## Risks
+## Appendix
+
+### Risks
 - Copilot model IDs unverified: run each agent once after install.
 - tutor duplicates your synced claude.ai tutor in Claude Code.
 
-## Appendix
 
 ### Assumptions
 - Skills: `1 - Operations/skills/<name>/SKILL.md`. Agents: `1 - Operations/agents/<name>.agent.md`.
