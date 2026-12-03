@@ -1,6 +1,6 @@
 ---
 name: html-deck
-description: Build a PhD progress deck as one self-contained HTML file, with the same navy, orange and grey look as phd-deck, a 16:9 slide stage, next/previous buttons and page numbers. Each click reveals the next chunk of a slide, like PowerPoint build animations, and diagrams and charts can draw, grow or count up. Use when asked for an HTML deck, HTML slides, /html-deck, a stand-up or progress-update deck, a web or browser presentation, an animated deck, or a phd-deck in HTML instead of PowerPoint.
+description: Build a deck as one self-contained HTML file, with the same navy, orange and grey look as phd-deck, a 16:9 slide stage, next/previous buttons and page numbers. Each click reveals the next chunk of a slide, like PowerPoint build animations, and diagrams and charts can draw, grow or count up. Use when asked for an HTML deck, HTML slides, /html-deck, a stand-up or progress-update deck, a web or browser presentation, an animated deck, or a phd-deck in HTML instead of PowerPoint. Also use for any HTML output from another skill, such as a design explainer, a built report or a docs deck. Not for a product mockup or prototype.
 ---
 
 ## Non-negotiable (check every deck against this)
@@ -9,17 +9,20 @@ description: Build a PhD progress deck as one self-contained HTML file, with the
 2. **Always open with a cover slide** (`<section class="slide cover">`) with kicker, one-line claim title, project line, label and date.
 3. **One small chunk per click.** Every content slide has 2–5 `data-step` chunks (max 6), each one idea. No slide shows everything at once.
 4. **Short text.** One-line action title (~45 characters); a card is a label, a title and one or two short lines.
-5. **Simple visuals on every content slide.** Give each card or flow step a small inline line icon (24×24 viewBox, orange `#F39A24` stroke, width 2, about 34 px, no fill; reuse the template's `#i-…` symbols) or a simple diagram. Keep icons plain, not decorative clip art. Use photographs only if the user supplies them, embedded as `data:` URIs; never hotlink.
+5. **A visual on every main slide:** an icon, a diagram or a chart. Give each card or flow step a small inline line icon (24×24 viewBox, orange `#F39A24` stroke, width 2, about 34 px, no fill; reuse the template's `#i-…` symbols) or a simple diagram. Keep icons plain, not decorative clip art. Use photographs only if the user supplies them, embedded as `data:` URIs; never hotlink.
 6. **Before handing over:** the `?check` banner says "no issues", and you have looked at a screenshot of every slide at its last step (nothing wraps, overlaps or overflows).
 7. **Present without `?check`.** `?check` is for testing only; it puts a banner on the slide. Give the user the plain file path or URL, and reload any shared browser tab without `?check` before handing over.
 8. **Keep the floating controls.** The previous, next and full-screen buttons float over the slide, appear on mouse move and hide after 2 s, so the slide fills the screen. Do not put a fixed control bar under the stage.
+9. **3, 5 or 9 main slides, never more than 9.** The cover and appendix slides do not count. Detail that does not change the big picture, and decisions that hardly matter, go in an appendix section (`data-section="Appendix"`) after the main slides.
 
 # HTML deck
 
 The [phd-deck](../phd-deck/SKILL.md) look, delivered as one HTML file. It still feels like PowerPoint: a 16:9 slide, a footer nav, page numbers and a next button. What changes:
 
 - **Next reveals a chunk, not a page.** Each slide builds up one idea at a time. Earlier chunks stay at full strength.
-- **Visuals move when it helps understanding.** Use line-draw, growing bars, count-up numbers and flowing arrows to explain something. Do not use motion for decoration.
+- **Visuals move when it helps understanding.** Use line-draw, growing bars, count-up numbers and flowing arrows to explain something. Use motion wherever it helps explain, and as much as it helps, within the limits in [Motion catalogue](#motion-catalogue).
+
+All HTML outputs from other skills (design explainer, built report, docs deck) use this skill. The one exception is a product mockup or prototype: see [mockup](../mockup/SKILL.md).
 
 ## Start from the template
 
@@ -42,7 +45,7 @@ The script draws the chrome: section label, header rule, footer rule, footer nav
 </section>
 ```
 
-- `data-section` sets the section label and the footer nav entry. Nav entries appear in order of first use. Use `Update` first and `Discussion` last. An optional `data-label` overrides the section label text.
+- `data-section` sets the section label and the footer nav entry. Nav entries appear in order of first use. Follow the [running order](#running-order-and-headlines): for a PhD update, `Update` first and `Discussion` last; otherwise `Context` first and `Decision` last; `Appendix` always comes after the main slides. An optional `data-label` overrides the section label text.
 - `data-step="n"` makes an element appear on the nth click. Steps start at 1 with no gaps. Elements that share a number appear together. Elements without `data-step` are visible when the slide opens.
 - `data-anim` on a step sets its entrance. The default is fade up. Other values: `fade`, `left` or `zoom`.
 - The cover is `<section class="slide cover">` and has no chrome. Keep its kicker, title, project line, label and date. The default cover art is an animated SVG in brand colours. If the user supplies a photo, swap it for `<img class="cover-art" src="data:…">`.
@@ -104,7 +107,10 @@ These come from phd-deck. A 1280 × 720 px stage equals 13.333 × 7.5 in at 96 p
 
 ## Running order and headlines
 
-Use the phd-deck running order: Cover, Update, Body (one section per thread), Discussion. The Discussion slides must ask the audience to decide or answer something.
+- **PhD updates:** use the phd-deck running order: Cover, Update, Body (one section per thread), Discussion. The Discussion slides must ask the audience to decide or answer something.
+- **Everything else** (design explainers, built reports, docs decks): Cover, Context, Body, Decision, Appendix. The Decision slide asks the reader to decide or check something.
+
+In both orders, the main slides number 3, 5 or 9, and the appendix holds the detail.
 
 ## Controls
 
@@ -118,3 +124,4 @@ Right arrow, Space, Enter, Page Down or click: next chunk. Left arrow: back; goi
 4. Print to PDF once. Each slide is one page and every chunk shows.
 5. Use the phd-deck final checks: sources for every number, one active footer entry, consecutive page numbers, and no private paths or data in the file.
 6. Check every chart in the screenshots: both axes have a readable title with units.
+7. Count the main slides: 3, 5 or 9 (the `?check` banner does not count them). Leave out the cover and the appendix.
