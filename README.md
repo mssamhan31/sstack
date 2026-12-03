@@ -14,16 +14,16 @@ cd sstack
 .\install.ps1
 ```
 
-`install.ps1` links the skills and personal instructions into the folders Copilot and Claude Code load from, and turns on the pre-push check. Edits in this repo are live everywhere.
+`install.ps1` links the skills, custom agents and personal instructions into the folders Copilot and Claude Code load from, and turns on the pre-push check. Edits in this repo are live everywhere.
 
-1. Follow the [AI Coding Workflow](./1%20-%20Operations/AI%20Coding%20Workflow.md): fast path, or Design, Build, Review.
+1. Follow the [AI Coding Workflow](./1%20-%20Operations/AI%20Coding%20Workflow.md): fast path, or `/design`, `/build`, then review the PR. It also sets the default `docs/` layout for every repo.
 2. The [personal instructions](./1%20-%20Operations/instructions/personal.instructions.md) apply to every project.
 3. Use the [skills](./1%20-%20Operations/skills/README.md).
 
 ## Structure
 
 ```text
-1 - Operations/    Daily workflow, Copilot instructions, skills
+1 - Operations/    Daily workflow, Copilot instructions, skills, agents
 2 - Exploration/   Not using now, want to try
 3 - Reference/     Sanitised older notes
 ```

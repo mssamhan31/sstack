@@ -34,21 +34,36 @@ Every other reply opens with one **Done:** line and nothing else above it.
 
 ## Workflow
 
-- Every task goes Design, Build, Review.
+- Every task goes Design (`/design`), Build (`/build`), Review (I read the built report and merge the PR).
 - Fast path: if the change fits in one sentence, state the goal, the done-when and the check in chat, then build.
-- Otherwise, task files live in `docs/<task-name>/`. Keep `docs/status.md` current: one line per task with its phase and next step.
-- Changes to code behaviour use TDD: write a failing test first, then the least code that passes. Other work gets a check that fits it: link check, rendered view or source check.
+- Otherwise, use the docs layout below. Keep `docs/status.md` current: one line per iteration with its phase and next step.
+- New features and bug fixes use TDD: red, green, refactor. A bug gets a test that reproduces it first. Other work gets a check that fits it: link check, rendered view or source check.
 - A test is evidence only if it checks an item in the definition of done.
 
 ## Docs
 
-- READMEs and task docs (`intent.md`, `spec.md`, `plan.md`, `handoff.md`, `report.md`): main body 270 words or fewer.
-- Task docs may end with an `## Appendix` of any length, for detail that is genuinely needed.
-- READMEs have no appendix. Put extra detail in `docs/appendix/` and link to it.
+Default layout in every repo:
+
+```text
+docs/
+  status.md            live: one line per iteration, phase and next step
+  intent.md            live: what the product is for, as it is now
+  spec.md              live: short index of specs/
+  specs/               live: one file per area
+  adr/                 NNNN-title.md, one per big, non-obvious decision
+  iterations/
+    YYMMDD-<slug>/     intent, spec, specs/, plan, handoff, HTML files, assets/
+```
+
+- READMEs and iteration docs (`intent.md`, `spec.md`, `plan.md`, `handoff.md`): main body 270 words or fewer.
+- Iteration docs may end with an `## Appendix` of any length, for detail that is genuinely needed. Files in `specs/` are exempt.
+- READMEs have no appendix. Put extra detail in `docs/` and link to it.
+- Every HTML output follows the html-deck skill, except a product mockup.
 - Instruction files, playbooks and skills are exempt from the limit.
 
 ## Parallel work
 
+- I work in the Agents window. Use subagents wherever work is independent, run them in parallel, and nest them where the tool supports it.
 - Use subagents for wide work: research, exploration, review and independent modules. Deep work such as debugging and dependent fixes stays in the main thread. A small task gets one agent.
 - No two agents write to the same files. Reviewers are read-only.
 - Each subagent reports four things: result, files changed, checks run with their output, and obstacles.
@@ -65,6 +80,11 @@ Every other reply opens with one **Done:** line and nothing else above it.
 - Report real bugs and security problems first, ordered by impact.
 - Reproduce a bug before fixing it.
 - No style comments on code that is already clear and correct.
+
+## Git
+
+- Work on a feature branch, never on main. Commit small and often, push, and open a pull request.
+- Never push to main, merge or force-push. I review and merge the pull request.
 
 ## Guardrails and safety
 

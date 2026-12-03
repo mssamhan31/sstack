@@ -1,25 +1,38 @@
 # Operational skills
 
-In [AI Coding Workflow](../AI%20Coding%20Workflow.md) order:
+I type level 1; it calls level 2, which I can also call by name. See the [AI Coding Workflow](../AI%20Coding%20Workflow.md).
 
-- [grilling](./grilling/SKILL.md): settle open decisions and write `intent.md`
-- [planning](./planning/SKILL.md): write `plan.md` with TDD, lanes for wide work and the fastest route
-- [rubber-duck](./rubber-duck/SKILL.md): challenge the written intent, spec and plan; ask me only for decisions
-- [handoff](./handoff/SKILL.md): hand work to a fresh agent or the build orchestrator
-- [build](./build/SKILL.md): build in autopilot with TDD, cross-family review and a report
+## Level 1: what I type
 
-Other:
+- [design](./design/SKILL.md): run the Design phase to one approval
+- [grilling](./grilling/SKILL.md): interview me until no decision is assumed
+- [build](./build/SKILL.md): build an approved plan in autopilot, through to a PR and built report
+- [handoff](./handoff/SKILL.md): hand work to a fresh agent
+- [html-deck](./html-deck/SKILL.md): one-file animated HTML deck for every HTML output
+- [tutor](./tutor/SKILL.md): teach a topic in small chunks
 
-- [multi-agent-review](./multi-agent-review/SKILL.md): the build review step for high-risk changes
-- [phd-deck](./phd-deck/SKILL.md): build a consistent Doctor of Philosophy (PhD) progress deck
-- [html-deck](./html-deck/SKILL.md): the phd-deck look as one HTML file, revealed chunk by chunk with motion
+## Level 2: called by level 1
 
-Each skill has one job and a bounded stopping point.
+| Skill | Called by | Job |
+|---|---|---|
+| [intent](./intent/SKILL.md) | design | outcome, definition of done, out of scope |
+| [spec](./spec/SKILL.md) | design | short index plus `specs/` files |
+| [planning](./planning/SKILL.md) | design | lanes and mandatory checks |
+| [adr](./adr/SKILL.md) | grilling, design, build | record a big decision |
+| [mockup](./mockup/SKILL.md) | design | explainer deck and product prototype |
+| [rubberduck](./rubberduck/SKILL.md) | design | two cross-family challengers |
+| [tdd](./tdd/SKILL.md) | build | red, green, refactor |
+| [multi-agent-review](./multi-agent-review/SKILL.md) | build | reviewers for high-risk changes |
+| [built-report](./built-report/SKILL.md) | build | HTML report after a build |
+
+Other: [phd-deck](./phd-deck/SKILL.md) builds a PhD progress deck in PowerPoint.
+
+Cross-family steps use the [agents](../agents/).
 
 ## Install
 
-Run `install.ps1` at the repo root. It links each skill folder into `~/.agents/skills` (Copilot) and `~/.claude/skills` (Claude Code), so edits here are live. It skips any existing folder that is not a link and tells you.
+Run `install.ps1` at the repo root. It links skills and agents into the Copilot and Claude Code folders, so edits here are live. It never replaces a real folder.
 
 ## New skill check
 
-Before relying on a new skill, try 3–4 real phrasings of a request in a fresh chat and confirm it loads each time. If one fails, add those words to the `description`.
+Try 3–4 real phrasings in a fresh chat. If one fails to load the skill, add those words to its `description`.
