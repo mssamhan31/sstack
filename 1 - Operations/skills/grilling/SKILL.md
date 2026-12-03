@@ -16,6 +16,8 @@ Build a design tree and interview the user until every consequential branch is s
 7. Stop when no material decision is silently assumed.
 8. Ask for confirmation of the shared understanding before implementation.
 
-In the Design phase, write the result to `docs/<task-name>/intent.md` with: the outcome in one sentence, an explicit and checkable definition of done, and what is out of scope.
+Record each big, non-obvious, hard-to-reverse decision with [adr](../adr/SKILL.md) as soon as it is agreed. Small or obvious choices need no ADR.
+
+In the Design phase, save the agreed answers to `grilling.md` in the iteration folder `docs/iterations/YYMMDD-<slug>/`, updating it after each round so a new chat can pick up. Then hand off to [intent](../intent/SKILL.md), which writes `intent.md`.
 
 Adapted from Matt Pocock's `grilling` skill; see [THIRD_PARTY_NOTICES.md](../../../THIRD_PARTY_NOTICES.md).

@@ -23,6 +23,6 @@ Redact credentials, personal information, private links, local paths and employe
 
 Save the handoff using [session-handoff.md](./session-handoff.md) as the format.
 
-When handing off from Design to Build, save it as `docs/<task-name>/handoff.md`, point to `intent.md`, `spec.md` and `plan.md`, name the [build](../build/SKILL.md) skill, and restate: TDD, and AI review from a different model family before my review.
+When handing off from Design to Build, save it as `docs/iterations/YYMMDD-<slug>/handoff.md`, point to `intent.md`, `spec.md` and `plan.md` in that folder, and name `/build` (the [build](../build/SKILL.md) skill). Restate: tests are written first by a fresh agent with [tdd](../tdd/SKILL.md), and two reviewers from other model families review the build before mine.
 
 Adapted from Matt Pocock's `handoff` skill; see [THIRD_PARTY_NOTICES.md](../../../THIRD_PARTY_NOTICES.md).
