@@ -25,7 +25,7 @@ docs/
 
 - Also links each skill into `~/.copilot/skills`.
 - Links `~/.copilot/agents` itself to `1 - Operations/agents/`, the same safe way as skills. It never replaces a real folder.
-- Removes stale junctions for renamed skills (planning, rubber-duck) only if they are junctions.
+- Removes the stale junction for the renamed skill (rubber-duck) only if it is a junction.
 
 ## Repo docs
 
