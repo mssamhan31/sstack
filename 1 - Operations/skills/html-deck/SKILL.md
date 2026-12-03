@@ -8,8 +8,8 @@ description: Build a PhD progress deck as one self-contained HTML file, with the
 1. **Always copy [template.html](./template.html).** Never hand-write a deck or its CSS/JS from scratch, even for a quick stand-up.
 2. **Always open with a cover slide** (`<section class="slide cover">`) with kicker, one-line claim title, project line, label and date.
 3. **One small chunk per click.** Every content slide has 2–5 `data-step` chunks (max 6), each one idea. No slide shows everything at once.
-4. **Short text.** One-line headline (~45 characters); a card is a label, a title and one or two short lines.
-5. **Simple visuals on every content slide.** Give each card or flow step a small inline line icon (24×24 viewBox, orange `#F39A24` stroke, width 2, about 34 px, no fill) or a simple diagram. Keep icons plain, not decorative clip art. Use photographs only if the user supplies them, embedded as `data:` URIs; never hotlink.
+4. **Short text.** One-line action title (~45 characters); a card is a label, a title and one or two short lines.
+5. **Simple visuals on every content slide.** Give each card or flow step a small inline line icon (24×24 viewBox, orange `#F39A24` stroke, width 2, about 34 px, no fill; reuse the template's `#i-…` symbols) or a simple diagram. Keep icons plain, not decorative clip art. Use photographs only if the user supplies them, embedded as `data:` URIs; never hotlink.
 6. **Before handing over:** the `?check` banner says "no issues", and you have looked at a screenshot of every slide at its last step (nothing wraps, overlaps or overflows).
 7. **Present without `?check`.** `?check` is for testing only; it puts a banner on the slide. Give the user the plain file path or URL, and reload any shared browser tab without `?check` before handing over.
 8. **Keep the floating controls.** The previous, next and full-screen buttons float over the slide, appear on mouse move and hide after 2 s, so the slide fills the screen. Do not put a fixed control bar under the stage.
@@ -53,7 +53,22 @@ The script draws the chrome: section label, header rule, footer rule, footer nav
 - Aim for 2 to 5 steps per slide. If a slide needs more than 6, split it into two slides.
 - Order chunks so each one answers the question the previous one raises. Put the claim or takeaway last on the slide; it is what the audience sees longest.
 - The fully built slide must read on its own. Print and PDF show every chunk at once.
-- The headline is visible from step 0 and states the finding (see phd-deck).
+- The headline is an **action title**: a full sentence that states the takeaway ("Error fell by a third on the hardest days"), not a topic ("Results"). It is visible from step 0.
+- Every slide with a number, chart or claim ends with a `<p class="source">Source: …</p>` line.
+
+## Slide layouts
+
+Pick a layout per slide to suit the message. Mixing them in one deck is fine. Each has an example in the template.
+
+| Layout | Use when the message is | Classes |
+|---|---|---|
+| **A. Two-part + so what** | One chart or list, plus what it means | `part-main` (left), `part-head` + `sticker`, `point` rows (`point-n`, `icon`, text) or `note` + chart, `steps`/`step` for a short process; `sowhat` navy sidebar with `sowhat-tag`, `sowhat-msg`, `sowhat-sub` |
+| **B. Storyline** | A multi-step argument, options to compare, or confidence levels | `tracker` (spans; `on` marks where you are; optional `sticker`), `tracker-body` SVG issue tree with Harvey balls, `takeaway` bar (`<span>Takeaway</span><p>…</p>`) |
+| **C. Exhibit** | One headline number or one exhibit | `exhibit-head` (`exhibit-no`, `exhibit-title`, `sticker`), the chart or `stats`/`stat` row, `callout` column with `huge` (`huge hl` for orange), `lead`, `callout-note` |
+
+- Put the so-what, takeaway or callout in the last step.
+- Icons: `<svg class="icon" viewBox="0 0 24 24"><use href="#i-ok"/></svg>`. Symbols in the template: `i-pin`, `i-db`, `i-merge`, `i-append`, `i-shield`, `i-alert`, `i-ok`, `i-flag`.
+- For anything else, use the basic classes below (`card`, `grid3`, `insight` …).
 
 ## Motion catalogue
 
@@ -84,7 +99,7 @@ These come from phd-deck. A 1280 × 720 px stage equals 13.333 × 7.5 in at 96 p
 - Headline 42 px (31.5 pt) bold navy, one line, about 45 characters at most.
 - Body 17 px (12.75 pt) slate. Use dense 15 px only when necessary.
 - Content stays inside `.content` (y 155 to 651 px). Nothing goes over the footer rule.
-- Classes to use: `card`, `card warm`, `label`, `title`, `emph`, `big`, `pill`, `insight`, `grid2`, `grid3`, `source`.
+- Classes to use: `card`, `card warm`, `label`, `title`, `emph`, `big`, `pill`, `insight`, `grid2`, `grid3`, `source`, plus the layout classes in [Slide layouts](#slide-layouts).
 
 ## Running order and headlines
 

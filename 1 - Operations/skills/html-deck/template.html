@@ -77,6 +77,63 @@ body {
 .source { position: absolute; left: 0; bottom: 0; margin: 0 !important; font-size: 13px !important; color: var(--grey) !important; }
 svg text { font-family: Arial, Helvetica, sans-serif; }
 
+/* ---- Slide layouts: pick one per slide to suit the message (SKILL.md "Slide layouts") ---- */
+/* Icons are 24x24 line symbols defined once in the hidden <svg> before #viewport:
+   <svg class="icon" viewBox="0 0 24 24"><use href="#i-ok"/></svg> */
+.icon { width: 34px; height: 34px; display: block; }
+.sticker { font: bold 12px/1 Arial, sans-serif; color: var(--orange); border: 1.5px solid var(--orange); border-radius: 3px; padding: 4px 8px; text-transform: uppercase; letter-spacing: .06em; }
+
+/* Layout A, two-part: main panel on the left, navy "so what" sidebar on the right */
+.part-main { position: absolute; left: 0; top: 0; width: 790px; height: 450px; }
+.part-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1.3px solid var(--navy); padding-bottom: 10px; }
+.part-head p { font: bold 17px/1.2 Arial, sans-serif; color: var(--navy); margin: 0; }
+.point { display: grid; grid-template-columns: 52px 58px 1fr; align-items: start; padding: 26px 0; border-bottom: 1px solid var(--grey); }
+.point .title { margin: 0 0 6px; }
+.point p:last-child { margin: 0; }
+.point-n { font: bold 32px/1 Arial, sans-serif; color: var(--orange); }
+.note { font-size: 14px !important; color: var(--grey) !important; margin: 8px 0 0 !important; }
+.sowhat { position: absolute; left: 842px; top: 0; width: 337px; height: 450px; box-sizing: border-box; padding: 34px 32px; background: var(--navy); }
+.sowhat-tag { font: bold 15px/1 Arial, sans-serif; color: var(--orange) !important; text-transform: uppercase; letter-spacing: .05em; margin: 0 0 22px !important; }
+.sowhat-tag::after { content: ""; display: block; width: 40px; height: 3px; background: var(--orange); margin-top: 12px; }
+.sowhat-msg { font: bold 26px/1.3 Arial, sans-serif; color: var(--bg) !important; margin: 0 0 18px !important; }
+.sowhat-sub { font-size: 17px; color: var(--rule) !important; }
+.steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; margin-top: 90px; }
+.step { border-top: 2px solid var(--navy); padding-top: 14px; }
+.step.hl { border-top: 4px solid var(--orange); padding-top: 12px; }
+.step-k { font: bold 13px/1 Arial, sans-serif; color: var(--orange) !important; letter-spacing: .05em; margin: 0 0 14px !important; }
+.step .icon { margin-bottom: 14px; }
+.step .title { margin: 0 0 8px; }
+.step p:last-child { font-size: 15px; }
+
+/* Layout B, storyline: tracker across the top, issue tree with Harvey balls, takeaway bar at the bottom */
+.tracker { position: absolute; left: 0; top: 0; width: 1179px; height: 30px; display: flex; gap: 4px; align-items: center; }
+.tracker span { width: 170px; height: 30px; display: flex; align-items: center; justify-content: center; font: bold 13px/1 Arial, sans-serif; color: var(--grey); background: var(--panel);
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%, 12px 50%); }
+.tracker span:first-child { clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%); }
+.tracker span.on { background: var(--navy); color: var(--bg); }
+.tracker .sticker { margin-left: auto; color: var(--navy); background: var(--tint); border: 0; padding: 6px 10px; }
+.tracker-body { position: absolute; left: 0; top: 46px; }
+.takeaway { position: absolute; left: 0; bottom: 30px; width: 1179px; height: 58px; box-sizing: border-box; padding: 0 24px; display: flex; align-items: center; gap: 22px; background: var(--tint); border-left: 6px solid var(--orange); }
+.takeaway span { font: bold 14px/1 Arial, sans-serif; color: var(--orange); text-transform: uppercase; letter-spacing: .05em; }
+.takeaway p { font: bold 21px/1.2 Arial, sans-serif; color: var(--navy); margin: 0; }
+
+/* Layout C, exhibit: one numbered exhibit on the left, a big callout number and short so-what on the right */
+.exhibit-head { position: absolute; left: 0; top: 0; width: 860px; border-bottom: 1.3px solid var(--navy); padding-bottom: 10px; }
+.exhibit-head .sticker { position: absolute; right: 0; top: 0; }
+.exhibit-no { font: bold 13px/1 Arial, sans-serif; color: var(--orange) !important; text-transform: uppercase; letter-spacing: .1em; margin: 0 0 8px !important; }
+.exhibit-title { font: bold 18px/1.2 Arial, sans-serif; color: var(--navy) !important; margin: 0 !important; }
+.stats { position: absolute; left: 0; top: 100px; width: 860px; display: grid; grid-template-columns: repeat(3, 1fr); }
+.stat { padding: 0 28px; border-left: 1px solid var(--grey); }
+.stat:first-child { padding-left: 0; border-left: 0; }
+.stat .icon { margin-bottom: 18px; }
+.callout { position: absolute; left: 900px; top: 0; width: 279px; }
+.huge { font: bold 120px/1 Arial, sans-serif; color: var(--navy); letter-spacing: -.02em; }
+.huge small { font-size: 56px; }
+.huge.hl { color: var(--orange); }
+.lead { font: bold 20px/1.3 Arial, sans-serif; color: var(--navy) !important; margin: 12px 0 0 !important; }
+.callout-note { border-top: 3px solid var(--orange); padding-top: 14px; margin-top: 34px; }
+.callout-note .label { margin-bottom: 10px; }
+
 /* ---- Chunks: anything with data-step="n" appears on the nth click ---- */
 [data-step] { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
 [data-step].on { opacity: 1; transform: none; }
@@ -122,6 +179,18 @@ body.checking [data-step] { opacity: 1; transform: none; transition: none; }
 </style>
 </head>
 <body>
+<!-- Icon symbols: simple orange line icons, 24x24. Use with <svg class="icon" viewBox="0 0 24 24"><use href="#i-ok"/></svg>,
+     or <use href="#i-ok" x=".." y=".." width="34" height="34"/> inside a diagram. Add new ones in the same style. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="#F39A24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></g></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><g fill="none" stroke="#F39A24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></g></symbol>
+  <symbol id="i-merge" viewBox="0 0 24 24"><g fill="none" stroke="#F39A24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v4c0 4 7 5 7 9v5M19 3v4c0 4-7 5-7 9"/><path d="M9 18l3 3 3-3"/></g></symbol>
+  <symbol id="i-append" viewBox="0 0 24 24"><g fill="none" stroke="#F39A24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="5" rx="1"/><rect x="4" y="10" width="16" height="5" rx="1"/><path d="M12 17v6M9 20h6"/></g></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="#F39A24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></g></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><g fill="none" stroke="#F39A24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L2 21h20z"/><path d="M12 10v5M12 18v.5"/></g></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><g fill="none" stroke="#F39A24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></g></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><g fill="none" stroke="#F39A24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h13l-3 4 3 4H5"/></g></symbol>
+</defs></svg>
 <div id="viewport"><div id="deck">
 
 <!-- ============ COVER ============ -->
@@ -214,6 +283,58 @@ body.checking [data-step] { opacity: 1; transform: none; transition: none; }
   </div>
 </section>
 
+<!-- ============ LAYOUT B, STORYLINE: tracker + issue tree + Harvey balls + takeaway bar ============ -->
+<section class="slide" data-section="Method">
+  <h2 class="headline">Weather-only is the safest next test</h2>
+  <div class="content">
+    <div class="tracker"><span>Question</span><span class="on">Options</span><span>Evidence</span><span>Next steps</span><em class="sticker">Preliminary</em></div>
+    <svg class="tracker-body" width="1192" height="350" viewBox="0 0 1192 350">
+      <text x="1060" y="14" text-anchor="middle" font-size="13" font-weight="bold" fill="#7C858F" letter-spacing="1">CONFIDENCE</text>
+      <g data-step="1" data-anim="fade">
+        <rect x="0" y="130" width="250" height="110" rx="4" fill="#223041"/>
+        <text x="125" y="178" text-anchor="middle" font-size="18" font-weight="bold" fill="#EEECEC">Which inputs should</text>
+        <text x="125" y="202" text-anchor="middle" font-size="18" font-weight="bold" fill="#EEECEC">the next test add?</text>
+        <path d="M250 185H290" stroke="#223041" stroke-width="1.5"/>
+      </g>
+      <!-- Harvey ball: grey circle plus a navy wedge (quarter, half or full) -->
+      <g data-step="2" data-anim="fade">
+        <path class="draw" pathLength="1" d="M290 185V70H330" fill="none" stroke="#223041" stroke-width="1.5"/>
+        <rect x="330" y="30" width="600" height="80" rx="4" fill="#F4F5F6"/>
+        <circle cx="368" cy="70" r="16" fill="none" stroke="#F39A24" stroke-width="2"/>
+        <text x="368" y="76" text-anchor="middle" font-size="17" font-weight="bold" fill="#F39A24">1</text>
+        <text x="404" y="64" font-size="18" font-weight="bold" fill="#223041">Weather only</text>
+        <text x="404" y="88" font-size="15" fill="#566272">Smallest change and quick to run</text>
+        <circle cx="1060" cy="70" r="16" fill="#223041"/>
+        <text x="1088" y="76" font-size="16" fill="#566272">High</text>
+      </g>
+      <g data-step="3" data-anim="fade">
+        <path class="draw" pathLength="1" d="M290 185H330" fill="none" stroke="#223041" stroke-width="1.5"/>
+        <rect x="330" y="145" width="600" height="80" rx="4" fill="#F4F5F6"/>
+        <circle cx="368" cy="185" r="16" fill="none" stroke="#F39A24" stroke-width="2"/>
+        <text x="368" y="191" text-anchor="middle" font-size="17" font-weight="bold" fill="#F39A24">2</text>
+        <text x="404" y="179" font-size="18" font-weight="bold" fill="#223041">Weather and calendar</text>
+        <text x="404" y="203" font-size="15" fill="#566272">Moderate change; needs a holiday list</text>
+        <circle cx="1060" cy="185" r="16" fill="#F4F5F6" stroke="#223041" stroke-width="1.5"/>
+        <path d="M1060 185V169A16 16 0 0 1 1060 201Z" fill="#223041"/>
+        <text x="1088" y="191" font-size="16" fill="#566272">Medium</text>
+      </g>
+      <g data-step="4" data-anim="fade">
+        <path class="draw" pathLength="1" d="M290 185V300H330" fill="none" stroke="#223041" stroke-width="1.5"/>
+        <rect x="330" y="260" width="600" height="80" rx="4" fill="#F4F5F6"/>
+        <circle cx="368" cy="300" r="16" fill="none" stroke="#F39A24" stroke-width="2"/>
+        <text x="368" y="306" text-anchor="middle" font-size="17" font-weight="bold" fill="#F39A24">3</text>
+        <text x="404" y="294" font-size="18" font-weight="bold" fill="#223041">All candidate inputs</text>
+        <text x="404" y="318" font-size="15" fill="#566272">Largest change and hardest to explain</text>
+        <circle cx="1060" cy="300" r="16" fill="#F4F5F6" stroke="#223041" stroke-width="1.5"/>
+        <path d="M1060 300V284A16 16 0 0 1 1076 300Z" fill="#223041"/>
+        <text x="1088" y="306" font-size="16" fill="#566272">Low</text>
+      </g>
+    </svg>
+    <div class="takeaway" data-step="5" data-anim="fade"><span>Takeaway</span><p>Test weather first; add calendar inputs only if error stays high.</p></div>
+    <p class="source">Source: illustrative options for the template.</p>
+  </div>
+</section>
+
 <!-- ============ RESULTS: count-up number + growing bars ============ -->
 <section class="slide" data-section="Results">
   <h2 class="headline">Error fell by a third on the hardest days</h2>
@@ -279,6 +400,54 @@ body.checking [data-step] { opacity: 1; transform: none; transition: none; }
               d="M0 240C60 238 120 230 170 200S240 70 280 60S350 150 390 210S500 240 560 238"/>
         <text x="280" y="290" text-anchor="middle" font-size="13" fill="#566272">10:00 to 14:00</text>
       </svg>
+    </div>
+    <p class="source">Source: illustrative numbers for the template.</p>
+  </div>
+</section>
+
+<!-- ============ LAYOUT A, TWO-PART: list (or one chart) + navy so-what sidebar ============ -->
+<section class="slide" data-section="Results">
+  <h2 class="headline">Cloud cover drives most of the error</h2>
+  <div class="content">
+    <div class="part-main">
+      <div class="part-head"><p>Where the remaining forecast error comes from</p><span class="sticker">Preliminary</span></div>
+      <div class="point" data-step="1" data-anim="left"><span class="point-n">1</span><svg class="icon" viewBox="0 0 24 24"><use href="#i-alert"/></svg><div><p class="title">Cloudy days carry most error</p><p>Variable cloud is the hardest case to predict.</p></div></div>
+      <div class="point" data-step="2" data-anim="left"><span class="point-n">2</span><svg class="icon" viewBox="0 0 24 24"><use href="#i-ok"/></svg><div><p class="title">Calendar effects are handled</p><p>Weekday and holiday terms leave little bias.</p></div></div>
+      <div class="point" data-step="3" data-anim="left"><span class="point-n">3</span><svg class="icon" viewBox="0 0 24 24"><use href="#i-flag"/></svg><div><p class="title">Test a cloud input next</p><p>One new feature, one controlled comparison.</p></div></div>
+    </div>
+    <aside class="sowhat" data-step="4" data-anim="fade">
+      <p class="sowhat-tag">So what</p>
+      <p class="sowhat-msg">Better cloud inputs are the biggest lever.</p>
+      <p class="sowhat-sub">Calendar terms can stay.</p>
+    </aside>
+    <p class="source">Source: illustrative text for the template.</p>
+  </div>
+</section>
+
+<!-- ============ LAYOUT C, EXHIBIT: one exhibit + big callout number ============ -->
+<section class="slide" data-section="Results">
+  <h2 class="headline">Weather inputs deliver most of the gain</h2>
+  <div class="content">
+    <div class="exhibit-head"><p class="exhibit-no">Exhibit 1</p><p class="exhibit-title">Error reduction by input added, percentage points</p><span class="sticker">Preliminary</span></div>
+    <!-- Bar width = value x 25 px; the highlighted bar is orange, the rest grey -->
+    <svg style="position:absolute; left:0; top:70px" width="1192" height="380" viewBox="0 0 1192 380">
+      <line x1="170" y1="14" x2="170" y2="366" stroke="#7C858F" stroke-width="1"/>
+      <g data-step="1" data-anim="fade">
+        <text x="150" y="66" text-anchor="end" font-size="18" font-weight="bold" fill="#223041">Weather</text><rect class="barh" x="170" y="34" width="450" height="52" fill="#F39A24" style="--d:0s"/><text x="634" y="67" font-size="20" font-weight="bold" fill="#223041">18</text>
+        <text x="150" y="158" text-anchor="end" font-size="18" font-weight="bold" fill="#223041">+ Calendar</text><rect class="barh" x="170" y="126" width="225" height="52" fill="#7C858F" style="--d:.12s"/><text x="409" y="159" font-size="20" font-weight="bold" fill="#223041">9</text>
+        <text x="150" y="250" text-anchor="end" font-size="18" font-weight="bold" fill="#223041">+ Holidays</text><rect class="barh" x="170" y="218" width="100" height="52" fill="#7C858F" style="--d:.24s"/><text x="284" y="251" font-size="20" font-weight="bold" fill="#223041">4</text>
+        <text x="150" y="342" text-anchor="end" font-size="18" font-weight="bold" fill="#223041">+ Lags</text><rect class="barh" x="170" y="310" width="75" height="52" fill="#7C858F" style="--d:.36s"/><text x="259" y="343" font-size="20" font-weight="bold" fill="#223041">3</text>
+      </g>
+      <g data-step="2" data-anim="fade">
+        <circle cx="672" cy="60" r="4" fill="#223041"/>
+        <path class="draw" pathLength="1" d="M672 60H884" fill="none" stroke="#223041" stroke-width="1.5"/>
+      </g>
+    </svg>
+    <div class="callout" style="top:70px" data-step="2" data-anim="fade">
+      <div class="huge hl"><span class="count">18</span><small>pts</small></div>
+      <p class="lead">of the 34-point gain comes from weather alone</p>
+      <div class="callout-note" data-step="3" data-anim="fade"><p class="label">So what</p>
+        <p>Get weather inputs right first; the rest add little.</p></div>
     </div>
     <p class="source">Source: illustrative numbers for the template.</p>
   </div>
