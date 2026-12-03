@@ -6,7 +6,7 @@
 Rubber ducks, reviewers and the test writer must run on a different model family from the planner and builder. A skill cannot choose a model.
 
 ## Decision
-Ship Copilot custom agent files with `model`, `reasoning-effort: high` and `user-invocable: false`. install.ps1 links them into `~/.copilot/agents`. In Claude Code, fall back to two other Claude classes and say so.
+Ship Copilot custom agent files with `model`, `model-policy: preferred`, `reasoning-effort: high` and `user-invocable: false`. install.ps1 links them into `~/.copilot/agents`. In Claude Code, fall back to two other Claude classes and say so.
 
 ## Alternatives considered
 - **Ask in the skill text for "a different model".** Not enforceable; the agent usually reuses its own model.

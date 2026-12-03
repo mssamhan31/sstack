@@ -21,16 +21,16 @@ Stored in `1 - Operations/agents/` as `<name>.agent.md`. Each sets `model`, `rea
 |---|---|---|
 | duck-sol | GPT-6.2 Sol | read, search |
 | duck-neon | Gemini 4 Neon | read, search |
-| review-astra | GPT-6.2 Astra | read, search, execute |
-| review-carbon | Gemini 4 Carbon | read, search, execute |
+| review-astra | GPT-6.2 Astra | read, search, execute (to run checks; never edits) |
+| review-carbon | Gemini 4 Carbon | read, search, execute (to run checks; never edits) |
 | test-writer | GPT-6.2 Sol | read, search, edit, execute |
 
-Model IDs must match the IDs the Copilot model picker uses. Unverified IDs are listed as a risk in the plan.
+Use the runtime model IDs that the editor suggests when typing `model:`, with `model-policy: preferred` so a wrong ID never blocks autopilot. Each agent starts its reply by naming the model it runs on. After install, I run each agent once to confirm its model.
 
 ## Claude Code fallback
 
-Claude Code runs only Claude models. Skills say: use two Claude classes different from the main agent, for example Fable and Sonnet when the main agent is Opus. Never Haiku for review. The report says the fallback was used.
+Claude Code runs only Claude models, and the same fallback applies if a Copilot agent cannot start. The skill reads its own model from the system prompt and uses two other Claude classes, for example Fable and Sonnet when it is Opus. Never Haiku for review. The report says the fallback was used.
 
 ## Nested and parallel agents
 
-Skills ask for parallel subagents for independent work, and nested subagents where the tool supports it. VS Code's local agent mode needs the `chat.subagents.allowInvocationsFromSubagents` setting. The workflow doc names it. Nothing edits VS Code settings.
+Skills ask for parallel subagents for independent work. Level-2 skills run inline in the calling agent. Nesting is optional: it is documented only for VS Code's older local agent mode, through the `chat.subagents.allowInvocationsFromSubagents` setting. The workflow doc names it. Nothing edits VS Code settings.

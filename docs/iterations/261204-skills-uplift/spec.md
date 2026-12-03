@@ -18,4 +18,4 @@ I type a level-1 skill. `/design` interviews me, writes the iteration docs, logs
 
 - Every skill keeps one job and a clear stopping point.
 - Every HTML output follows `/html-deck`, except the product mockup.
-- Task docs keep a main body of 270 words or fewer, with an optional appendix.
+- Task docs keep a main body of 270 words or fewer, with an optional appendix. Detail files in `specs/` are exempt.

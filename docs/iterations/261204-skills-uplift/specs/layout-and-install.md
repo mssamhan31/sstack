@@ -24,7 +24,7 @@ docs/
 ## install.ps1
 
 - Also links each skill into `~/.copilot/skills`.
-- Links `1 - Operations/agents/` into `~/.copilot/agents`, once, the same safe way as instructions.
+- Links `~/.copilot/agents` itself to `1 - Operations/agents/`, the same safe way as skills. It never replaces a real folder.
 - Removes stale junctions for renamed skills (planning, rubber-duck) only if they are junctions.
 
 ## Repo docs
@@ -32,3 +32,4 @@ docs/
 - Skills README lists skills by level.
 - AI Coding Workflow.md describes the new flow, the model table and the nested-agent setting.
 - Repo README mentions agents and the docs layout in one line each, within 270 words.
+- sstack adopts the layout: `docs/status.md`, `docs/intent.md`, `docs/spec.md` and `docs/specs/` are created from this iteration.

@@ -16,4 +16,4 @@ Agents work on a feature branch, commit small and often, push and open a pull re
 The pull request is a single, reversible review point for me, and small commits make the history readable.
 
 ## Consequences
-The pre-push hook and gitleaks are the guard against leaks on every push.
+`/build` runs gitleaks before every push and stops if it is missing. In sstack, the pre-push hook adds a check for private names and paths.
