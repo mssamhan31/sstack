@@ -44,7 +44,7 @@ I work in the Agents window. Use subagents for independent work, in parallel. Le
 
 1. **Grill** me in rounds with [grilling](./skills/grilling/SKILL.md). Big decisions go to [adr](./skills/adr/SKILL.md). Answers are saved to `grilling.md`.
 2. **Pause** so I can switch to Opus high.
-3. **Write** [intent](./skills/intent/SKILL.md), [spec](./skills/spec/SKILL.md) (index plus `specs/`) and [plan](./skills/planning/SKILL.md). The plan makes gitleaks mandatory, plus ruff and pytest in Python repos.
+3. **Write** [intent](./skills/intent/SKILL.md), [spec](./skills/spec/SKILL.md) (index plus `specs/`) and [planning](./skills/planning/SKILL.md). The plan makes gitleaks mandatory, plus ruff and pytest in Python repos.
 4. **Challenge** with [rubberduck](./skills/rubberduck/SKILL.md): two cross-family agents report, the planner fixes, at most 3 rounds.
 5. **Show** with [mockup](./skills/mockup/SKILL.md): an explainer deck with the definition of done and what I should check, plus a product prototype if there is a user interface.
 6. **One approval** from me, then [handoff](./skills/handoff/SKILL.md).
