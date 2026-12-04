@@ -27,7 +27,7 @@ All HTML outputs from other skills (design explainer, built report, docs deck) u
 
 ## Start from the template
 
-Copy [template.html](./template.html) next to the deck's other files as `YYMMDD_<deck name>.html`. Replace the sample slides with your own. **Never edit the `<style>` chrome or the `<script>` engine to fix one slide.** If the engine is wrong, fix it in the template here.
+Copy [template.html](./template.html) next to the deck's other files as `YYMMDD_<deck name>.html`. The template is a **layout gallery, not a storyline**: each slide shows one layout and one page background, and its section label names the layout. Keep the slides whose layouts suit your message, delete the rest, and write your own content in the [running order](#running-order-and-headlines). Vary the layouts across a deck; avoid a run of look-alike card slides. **Never edit the `<style>` chrome or the `<script>` engine to fix one slide.** If the engine is wrong, fix it in the template here.
 
 The output is **one self-contained file**: inline CSS, JavaScript and SVG, with no CDN, web fonts or external links. It opens offline and can be emailed. While drafting, photos are plain file paths; [scripts/inline_photos.py](./scripts/inline_photos.py) embeds them at the end. Keep the file under about 5 MB.
 
@@ -62,7 +62,7 @@ The script draws the chrome: section label, header rule, footer rule, footer nav
 
 ## Slide layouts
 
-Pick a layout per slide to suit the message. Mixing them in one deck is fine. Each has an example in the template.
+Pick a layout per slide to suit the message. Mixing them in one deck is good. Each has an example in the template, named by its section label.
 
 | Layout | Use when the message is | Classes |
 |---|---|---|
@@ -71,10 +71,40 @@ Pick a layout per slide to suit the message. Mixing them in one deck is fine. Ea
 | **C. Exhibit** | One headline number or one exhibit | `exhibit-head` (`exhibit-no`, `exhibit-title`, `sticker`), the chart or `stats`/`stat` row, `callout` column with `huge` (`huge hl` for orange), `lead`, `callout-note` |
 | **D. Photo + points** | Context that a picture explains faster | `ctx` grid: `figure.photo` (or `photo framed`, with an orange block) with `figcaption` credit, then `point` rows |
 | **E. Options** | Two or three options to compare | `opts` grid of `opt card` (`opt card hl` for the recommended one, with a `sticker`), `opt-row` lines with Harvey balls, then a `takeaway` |
+| **Agenda** | Where we are in the talk | `split` page; `agenda` list of `li` (`no` + text in a `span`); `li.now` holds an `agenda-hl` bar as its own step; optional `panel-art` photo in the navy panel |
+| **Section divider** | A new part of the deck | `dark divider` page; `divider-no` (big orange number), the headline as the title, one line in `.content`; optional `divider-lines` SVG |
+| **Key message** | One statement to remember | `statement` (big text with an orange quote mark), then `facts` row of three `fact` items (icon + title + line) |
+| **Stat grid** | Several numbers that frame the problem | `statgrid` of six `statbox` items: `icon`, `num` with a `count` span (`num hl` for orange), one line |
+| **Progress rings** | Progress towards targets | SVG circles with `ring`, `pathLength="1"` and `style="--p:.72"`, a `count` tspan in the centre, labels below in `grid3` |
+| **Chevron process** | A process told left to right | `chevrons` grid of four columns: `chev-head` (`hl` for the current step) and `chev-body`; `bottomline` under it |
+| **Cycle** | A loop of repeating steps | SVG ring of numbered nodes joined by `draw` arcs, current node orange with `pulse`; `phases` list beside it, the current `phase` holding a `phase-hl` bar |
+| **Timeline** | Milestones over time | `tl`: SVG line with `draw` and dots (past grey, now orange with `pulse`, next hollow), `tl-cols` with `tl-date`, `tl-gap`, title, line (`past` greys a column) |
+| **Line chart** | A trend, with the part that matters lit | SVG line chart with `draw` curves (one per step), a tinted band, both axis titles, `legend`; `chart-side` callout with `huge` |
+| **Pyramid** | Answer first, then reasons and support | SVG pyramid built top to bottom with `bar` blocks and row labels; `pyr-card` beside it |
+| **2x2 matrix** | Ideas placed on two axes | SVG grid with one quadrant tinted, quadrant names, both axis titles, bubbles sized by a third measure (zoom in, staggered); `matrix-side` note |
+| **Two columns** | What we do and what it gives us | `twocol` with `tc-row` rows (`head` for the column titles); the left column is tinted |
+| **Next steps** | Asks with owners and dates | `asks`: `ask-head`, then `ask` rows (`ask-n`, title and line, `meta` owner, `meta` date) |
+| **Full-photo page** | A pause or a big claim | `dark` page with `<div class="bg-photo"><img class="kb" src="…"></div>` first, then a `statement`; credit in the `source` line |
 
 - Put the so-what, takeaway or callout in the last step.
-- Icons: `<svg class="icon" viewBox="0 0 24 24"><use href="#i-ok"/></svg>`. Symbols in the template: `i-pin`, `i-db`, `i-merge`, `i-append`, `i-shield`, `i-alert`, `i-ok`, `i-flag`, `i-sun`, `i-ramp`. Harvey balls: `<svg class="harvey" viewBox="0 0 20 20"><use href="#h4"/></svg>` with `h0`, `h2`, `h4`, `h6` or `h8`.
+- Icons: `<svg class="icon" viewBox="0 0 24 24"><use href="#i-ok"/></svg>`. Symbols in the template: `i-pin`, `i-db`, `i-merge`, `i-append`, `i-shield`, `i-alert`, `i-ok`, `i-flag`, `i-sun`, `i-ramp`, `i-target`, `i-home`, `i-people`, `i-bolt`. Harvey balls: `<svg class="harvey" viewBox="0 0 20 20"><use href="#h4"/></svg>` with `h0`, `h2`, `h4`, `h6` or `h8`.
 - For anything else, use the basic classes below (`card`, `grid3`, `insight` …).
+- To stagger items that share a step, give each `style="transition-delay:.1s"`, `.2s` and so on.
+
+## Page backgrounds
+
+White is the default. Change the page for one slide with a class on its `<section>`, so the deck can change colour part-way through:
+
+| Class | Page | Use for |
+|---|---|---|
+| (none) | White | Most slides |
+| `grey` | Light grey; cards turn white | A key message, options, a change of pace |
+| `dark` | Navy; headline, text and footer turn light | Timelines, next steps, anything that should stand out |
+| `dark divider` | Navy with a big orange number | Opening each part of the deck |
+| `split` | Navy panel on the left holding the title, white on the right | Agendas, a photo beside a list |
+| `dark` + `bg-photo` | Full photo under a navy tone | A pause or a big claim |
+
+Use navy pages sparingly, about one in four slides, so they keep their effect.
 
 ## Photos
 
@@ -95,7 +125,8 @@ Motion helpers run when their chunk appears. If they are not inside a step, they
 |---|---|---|---|
 | `draw` + `pathLength="1"` | SVG path or line | Line draws itself | Arrows, connectors, time-series curves |
 | `bar` / `barh` | SVG rect or div | Grows from base / left | Bar charts, progress |
-| `count` | span with final number as text | Counts up from 0 | One headline number per slide |
+| `count` | span (or SVG tspan) with final number as text | Counts up from 0 | Headline numbers, a stat grid |
+| `ring` | SVG circle with `pathLength="1"` and `--p` | Fills to `--p` of a full circle | Progress rings, donut shares |
 | `flow` | SVG path | Dashes move continuously | Feedback loops, data flowing |
 | `pulse` | SVG shape | Gentle continuous pulse | One point of attention |
 
@@ -123,6 +154,7 @@ These come from phd-deck. A 1280 × 720 px stage equals 13.333 × 7.5 in at 96 p
 
 - **PhD updates:** use the phd-deck running order: Cover, Update, Body (one section per thread), Discussion. The Discussion slides must ask the audience to decide or answer something.
 - **Everything else** (design explainers, built reports, docs decks): Cover, Context, Body, Decision, Appendix. The Decision slide asks the reader to decide or check something.
+- The template's section names (Openers, Numbers, Process and so on) only group the gallery. Real decks use the running order above.
 
 In both orders, the main slides number 3, 5 or 9, and the appendix holds the detail.
 
