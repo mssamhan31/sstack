@@ -5,26 +5,43 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Weekly PhD Update</title>
 <style>
-/* ---- Brand tokens: the only colours allowed on a slide ---- */
+/* ---- Brand tokens: the only colours allowed on a slide (phd-deck palette, plus white pages) ---- */
 :root {
   --navy: #223041; --orange: #F39A24; --slate: #566272; --grey: #7C858F;
-  --rule: #E3E1E1; --panel: #F4F5F6; --tint: #F6E5D0; --bg: #EEECEC;
+  --rule: #E3E1E1; --panel: #F4F5F6; --tint: #F6E5D0; --bg: #EEECEC; --white: #FFFFFF;
+  --toc-w: 264px;
 }
 
-/* ---- Stage: a fixed 1280x720 canvas (13.333 x 7.5 in at 96 px/in), scaled to fit ---- */
+/* ---- Stage: a fixed 1280x720 canvas (13.333 x 7.5 in at 96 px/in), scaled to fit beside the contents ---- */
 html, body { margin: 0; height: 100%; }
 body {
-  background: var(--navy); font-family: Arial, Helvetica, sans-serif;
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  overflow: hidden; -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  background: #1A2633; font-family: Arial, Helvetica, sans-serif;
+  display: flex; align-items: center; justify-content: center; box-sizing: border-box;
+  overflow: hidden; transition: padding-left .3s ease; -webkit-print-color-adjust: exact; print-color-adjust: exact;
 }
-#viewport { position: relative; box-shadow: 0 6px 30px rgba(0,0,0,.35); }
+body.toc-open:not(.fs) { padding-left: var(--toc-w); }
+#viewport { position: relative; box-shadow: 0 8px 36px rgba(0,0,0,.35); }
 #deck { position: absolute; top: 0; left: 0; width: 1280px; height: 720px; transform-origin: 0 0; }
-.slide { position: absolute; inset: 0; background: var(--bg); display: none; overflow: hidden; color: var(--slate); }
+.slide { position: absolute; inset: 0; background: var(--white); display: none; overflow: hidden; color: var(--slate); }
 .slide.current { display: block; animation: slide-in .35s ease; }
 @keyframes slide-in { from { opacity: 0; } to { opacity: 1; } }
 
-/* ---- Controls under the stage ---- */
+/* ---- Contents sidebar: built by the script from every slide's headline ---- */
+#toc { position: fixed; left: 0; top: 0; bottom: 0; width: var(--toc-w); box-sizing: border-box; padding: 22px 0; overflow-y: auto; z-index: 20;
+  background: var(--navy); color: #C4CBD3; font-size: 13px; transform: translateX(-100%); transition: transform .3s ease; }
+body.toc-open:not(.fs) #toc { transform: none; }
+.toc-head { display: flex; align-items: center; justify-content: space-between; padding: 0 16px 16px 22px; margin-bottom: 6px; border-bottom: 1px solid #33445A; }
+.toc-head b { font: bold 14px/1.25 Arial, sans-serif; color: var(--white); }
+.toc-head button { background: none; border: 0; color: #C4CBD3; font-size: 18px; cursor: pointer; padding: 2px 6px; }
+.toc-sec { margin: 16px 22px 6px; font: bold 11px/1 Arial, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--grey); }
+#toc ol { list-style: none; margin: 0; padding: 0; }
+#toc li { display: grid; grid-template-columns: 24px 1fr; gap: 6px; padding: 7px 16px 7px 19px; border-left: 3px solid transparent; cursor: pointer; line-height: 1.3; }
+#toc li:hover { background: #2B3B4F; }
+#toc li.on { border-left-color: var(--orange); background: #2B3B4F; color: var(--white); font-weight: bold; }
+.toc-n { color: var(--grey); }
+.toc-keys { margin: 22px 22px 0; padding-top: 14px; border-top: 1px solid #33445A; font-size: 11px; line-height: 1.6; color: var(--grey); }
+
+/* ---- Floating controls ---- */
 #controls { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 10; height: 44px; padding: 0 16px; border-radius: 22px; background: rgba(34,48,65,.92); box-shadow: 0 4px 16px rgba(0,0,0,.3); display: flex; align-items: center; gap: 14px; color: var(--bg); font-size: 13px; user-select: none; opacity: 0; pointer-events: none; transition: opacity .3s; }
 #controls.shown { opacity: 1; pointer-events: auto; }
 #controls button { background: none; border: 1px solid var(--grey); color: var(--bg); border-radius: 4px; width: 34px; height: 26px; cursor: pointer; font-size: 14px; }
@@ -46,15 +63,30 @@ body {
 .footer-nav a.active::before { content: ""; position: absolute; left: -13px; right: -13px; top: -13px; height: 4px; background: var(--orange); }
 .page { position: absolute; left: 1180px; top: 677px; width: 40px; text-align: right; font: 13px/1 Arial, sans-serif; color: var(--grey); }
 
-/* ---- Cover ---- */
-.cover-art { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; object-fit: cover; }
-.cover-panel { position: absolute; left: 0; top: 0; width: 1280px; height: 419px; background: var(--bg); }
-.cover p, .cover h1 { position: absolute; margin: 0; color: var(--navy); }
-.cover-kicker { left: 95px; top: 126px; font: bold 19px/1.2 Arial, sans-serif; }
-.cover-title { left: 95px; top: 158px; width: 900px; font: bold 54px/72px Arial, sans-serif; }
-.cover-project { left: 95px; top: 270px; font: 20px/1.3 Arial, sans-serif; }
-.cover-label { right: 80px; top: 274px; font: bold 17px/1.3 Arial, sans-serif; text-align: right; }
-.cover-date { right: 80px; top: 304px; font: 17px/1.3 Arial, sans-serif; text-align: right; }
+/* ---- Cover: photo on the right in black and white under a navy tone, looping brand curves ----
+   Variants: "cover full" (colour photo behind the whole slide) and "cover framed" (framed colour photo, orange block). */
+.cover { background: var(--navy); }
+.cover-photo { position: absolute; left: 520px; top: 0; width: 760px; height: 720px; overflow: hidden; }
+.cover-photo img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.05); }
+.cover-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #223041 0%, rgba(34,48,65,.6) 35%, rgba(34,48,65,.3) 100%); }
+.cover-lines { position: absolute; inset: 0; }
+.cover-text { position: absolute; left: 80px; top: 140px; width: 640px; }
+.cover-text p, .cover-text h1 { margin: 0; }
+.cover-kicker { font: bold 16px/1.2 Arial, sans-serif; color: var(--orange); margin-bottom: 18px !important; }
+.cover-title { font: bold 50px/1.14 Arial, sans-serif; color: var(--white); margin-bottom: 30px !important; }
+.cover-project { font: 20px/1.3 Arial, sans-serif; color: var(--rule); margin-bottom: 10px !important; }
+.cover-date { font: 15px/1.3 Arial, sans-serif; color: var(--bg); opacity: .65; }
+.cover-text::after { content: ""; display: block; width: 80px; height: 4px; background: var(--orange); margin-top: 28px; }
+.cover-label { position: absolute; right: 48px; top: 670px; margin: 0; font: bold 12px/1 Arial, sans-serif; color: var(--white); }
+.cover.full .cover-photo { left: 0; width: 1280px; }
+.cover.full .cover-photo img { filter: none; }
+.cover.full .cover-photo::after { background: linear-gradient(90deg, rgba(34,48,65,.96) 0%, rgba(34,48,65,.88) 42%, rgba(34,48,65,.15) 78%, rgba(34,48,65,0) 100%); }
+.cover.framed .cover-photo { left: 720px; top: 92px; width: 420px; height: 470px; }
+.cover.framed .cover-photo img { filter: none; }
+.cover.framed .cover-photo::after { display: none; }
+.cover.framed .cover-text { top: 116px; width: 590px; }
+.cover-block { position: absolute; left: 1060px; top: 40px; width: 140px; height: 150px; background: var(--orange); animation: cover-block 9s ease-in-out infinite; }
+@keyframes cover-block { 50% { transform: translate(18px, -14px); } }
 
 /* ---- Type and layout primitives ---- */
 /* :where() keeps these defaults at zero specificity so .title, .label etc. win. */
@@ -65,7 +97,7 @@ body {
 .card .label { color: var(--navy); }
 .title { font: bold 18px/1.25 Arial, sans-serif; color: var(--navy); margin: 0 0 10px; }
 .emph { font: bold 22px/1.25 Arial, sans-serif; color: var(--navy); margin: 0 0 10px; }
-.card { background: var(--panel); border-radius: 10px; padding: 28px 32px; box-sizing: border-box; }
+.card { background: var(--panel); border-radius: 8px; padding: 28px 32px; box-sizing: border-box; }
 .card.warm { background: var(--tint); }
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 23px; }
 .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 23px; }
@@ -80,14 +112,15 @@ svg text { font-family: Arial, Helvetica, sans-serif; }
 /* ---- Slide layouts: pick one per slide to suit the message (SKILL.md "Slide layouts") ---- */
 /* Icons are 24x24 line symbols defined once in the hidden <svg> before #viewport:
    <svg class="icon" viewBox="0 0 24 24"><use href="#i-ok"/></svg> */
-.icon { width: 34px; height: 34px; display: block; }
+.icon { width: 34px; height: 34px; display: block; color: var(--orange); }
+use[href^="#i-"] { color: var(--orange); } /* icons placed straight into a diagram stay orange too */
 .sticker { font: bold 12px/1 Arial, sans-serif; color: var(--orange); border: 1.5px solid var(--orange); border-radius: 3px; padding: 4px 8px; text-transform: uppercase; letter-spacing: .06em; }
 
 /* Layout A, two-part: main panel on the left, navy "so what" sidebar on the right */
 .part-main { position: absolute; left: 0; top: 0; width: 790px; height: 450px; }
 .part-head { display: flex; justify-content: space-between; align-items: center; border-bottom: 1.3px solid var(--navy); padding-bottom: 10px; }
 .part-head p { font: bold 17px/1.2 Arial, sans-serif; color: var(--navy); margin: 0; }
-.point { display: grid; grid-template-columns: 52px 58px 1fr; align-items: start; padding: 26px 0; border-bottom: 1px solid var(--grey); }
+.point { display: grid; grid-template-columns: 52px 58px 1fr; align-items: start; padding: 26px 0; border-bottom: 1px solid var(--rule); }
 .point .title { margin: 0 0 6px; }
 .point p:last-child { margin: 0; }
 .point-n { font: bold 32px/1 Arial, sans-serif; color: var(--orange); }
@@ -95,7 +128,7 @@ svg text { font-family: Arial, Helvetica, sans-serif; }
 .sowhat { position: absolute; left: 842px; top: 0; width: 337px; height: 450px; box-sizing: border-box; padding: 34px 32px; background: var(--navy); }
 .sowhat-tag { font: bold 15px/1 Arial, sans-serif; color: var(--orange) !important; text-transform: uppercase; letter-spacing: .05em; margin: 0 0 22px !important; }
 .sowhat-tag::after { content: ""; display: block; width: 40px; height: 3px; background: var(--orange); margin-top: 12px; }
-.sowhat-msg { font: bold 26px/1.3 Arial, sans-serif; color: var(--bg) !important; margin: 0 0 18px !important; }
+.sowhat-msg { font: bold 26px/1.3 Arial, sans-serif; color: var(--white) !important; margin: 0 0 18px !important; }
 .sowhat-sub { font-size: 17px; color: var(--rule) !important; }
 .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; margin-top: 90px; }
 .step { border-top: 2px solid var(--navy); padding-top: 14px; }
@@ -110,7 +143,7 @@ svg text { font-family: Arial, Helvetica, sans-serif; }
 .tracker span { width: 170px; height: 30px; display: flex; align-items: center; justify-content: center; font: bold 13px/1 Arial, sans-serif; color: var(--grey); background: var(--panel);
   clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%, 12px 50%); }
 .tracker span:first-child { clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%); }
-.tracker span.on { background: var(--navy); color: var(--bg); }
+.tracker span.on { background: var(--navy); color: var(--white); }
 .tracker .sticker { margin-left: auto; color: var(--navy); background: var(--tint); border: 0; padding: 6px 10px; }
 .tracker-body { position: absolute; left: 0; top: 46px; }
 .takeaway { position: absolute; left: 0; bottom: 30px; width: 1179px; height: 58px; box-sizing: border-box; padding: 0 24px; display: flex; align-items: center; gap: 22px; background: var(--tint); border-left: 6px solid var(--orange); }
@@ -134,6 +167,35 @@ svg text { font-family: Arial, Helvetica, sans-serif; }
 .callout-note { border-top: 3px solid var(--orange); padding-top: 14px; margin-top: 34px; }
 .callout-note .label { margin-bottom: 10px; }
 
+/* Layout D, photo + points: a photo on the left (plain, or "photo framed" with an orange block), points on the right */
+.ctx { display: grid; grid-template-columns: 520px 1fr; gap: 56px; height: 440px; }
+.photo { margin: 0; position: relative; height: 440px; }
+.photo img { position: relative; width: 100%; height: 100%; object-fit: cover; display: block; }
+.photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(34,48,65,.35), rgba(34,48,65,0) 45%); }
+.photo figcaption { position: absolute; left: 0; bottom: -22px; font-size: 11px; color: var(--grey); }
+.photo.framed::before { content: ""; position: absolute; left: -18px; top: 26px; width: 200px; bottom: -18px; background: var(--orange); }
+.photo.framed::after { display: none; }
+.photo.framed figcaption { left: 196px; }
+.ctx .point:first-child { padding-top: 6px; }
+
+/* Layout E, options: three option cards with Harvey balls; "hl" marks the recommended one */
+.opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+.opt { position: relative; height: 330px; padding: 26px 28px 20px; }
+.opt .sticker { position: absolute; right: 18px; top: 18px; }
+.opt-row { display: flex; justify-content: space-between; align-items: center; padding: 11px 0; border-top: 1px solid var(--rule); font-size: 15px; }
+.opt-row:first-of-type { margin-top: 18px; }
+.harvey { width: 20px; height: 20px; color: var(--navy); }
+.opt.hl { background: var(--navy); }
+.opt.hl p, .opt.hl span { color: var(--white) !important; }
+.opt.hl .label { color: var(--orange) !important; }
+.opt.hl .opt-row { border-color: #3A4B60; }
+.opt.hl .harvey { color: var(--orange); }
+
+/* Credits table for the appendix */
+table.credits { width: 100%; border-collapse: collapse; font-size: 14px; }
+.credits th { text-align: left; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--grey); border-bottom: 1.5px solid var(--navy); padding: 8px 10px 8px 0; }
+.credits td { border-bottom: 1px solid var(--rule); padding: 12px 10px 12px 0; color: var(--slate); vertical-align: top; }
+
 /* ---- Chunks: anything with data-step="n" appears on the nth click ---- */
 [data-step] { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
 [data-step].on { opacity: 1; transform: none; }
@@ -154,69 +216,81 @@ svg [data-step] { transform-box: fill-box; transform-origin: center; }
 .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 2.2s ease-in-out infinite; }
 @keyframes pulse { 50% { transform: scale(1.35); opacity: .55; } }
 
+/* ---- Cover loops: they run for as long as the cover is on screen ---- */
+.loop-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: loop-draw 9s ease-in-out infinite; animation-delay: var(--d, 0s); }
+@keyframes loop-draw { 0% { stroke-dashoffset: 1; opacity: 1; } 35% { stroke-dashoffset: 0; } 82% { stroke-dashoffset: 0; opacity: 1; } 96%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+.kb { animation: kb 20s ease-in-out infinite alternate; transform-origin: 60% 50%; }
+@keyframes kb { from { transform: scale(1); } to { transform: scale(1.1) translateX(-1.5%); } }
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before { animation: none !important; transition: none !important; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .loop-draw { stroke-dashoffset: 0; }
 }
 
 /* ---- Authoring check mode: every slide fully built so it can be measured ---- */
 body.checking .slide { display: block; animation: none; }
 body.checking [data-step] { opacity: 1; transform: none; transition: none; }
-#issues { position: fixed; top: 0; left: 0; right: 0; background: #b00020; color: #fff; font: 13px/1.4 monospace; padding: 8px 12px; white-space: pre-wrap; z-index: 9; }
+#issues { position: fixed; top: 0; left: 0; right: 0; background: #b00020; color: #fff; font: 13px/1.4 monospace; padding: 8px 12px; white-space: pre-wrap; z-index: 30; }
 
 /* ---- Print / PDF: one page per slide, every chunk shown ---- */
 @media print {
   @page { size: 13.333in 7.5in; margin: 0; }
-  body { display: block; background: none; overflow: visible; height: auto; }
-  #controls, #issues { display: none; }
+  body { display: block; background: none; overflow: visible; height: auto; padding: 0 !important; }
+  #controls, #issues, #toc { display: none; }
   #viewport { width: auto !important; height: auto !important; box-shadow: none; }
   #deck { position: static; transform: none !important; height: auto; }
   .slide { display: block !important; position: relative; width: 1280px; height: 720px; break-after: page; }
-  *, *::before { animation: none !important; transition: none !important; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
   [data-step] { opacity: 1 !important; transform: none !important; }
-  .draw { stroke-dashoffset: 0 !important; }
+  .draw, .loop-draw { stroke-dashoffset: 0 !important; opacity: 1 !important; }
   .bar, .barh { transform: none !important; }
 }
 </style>
 </head>
 <body>
-<!-- Icon symbols: simple orange line icons, 24x24. Use with <svg class="icon" viewBox="0 0 24 24"><use href="#i-ok"/></svg>,
-     or <use href="#i-ok" x=".." y=".." width="34" height="34"/> inside a diagram. Add new ones in the same style. -->
+<!-- Icon symbols: simple orange line icons, 24x24, coloured by the .icon class.
+     Use with <svg class="icon" viewBox="0 0 24 24"><use href="#i-ok"/></svg>, or <use href="#i-ok" x=".." y=".." width="34" height="34"/>
+     inside a diagram. Harvey balls h0 to h8 (empty, quarter, half, three quarters, full): <svg class="harvey" viewBox="0 0 20 20"><use href="#h4"/></svg>.
+     Add new ones in the same style. -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="#F39A24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></g></symbol>
-  <symbol id="i-db" viewBox="0 0 24 24"><g fill="none" stroke="#F39A24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></g></symbol>
-  <symbol id="i-merge" viewBox="0 0 24 24"><g fill="none" stroke="#F39A24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v4c0 4 7 5 7 9v5M19 3v4c0 4-7 5-7 9"/><path d="M9 18l3 3 3-3"/></g></symbol>
-  <symbol id="i-append" viewBox="0 0 24 24"><g fill="none" stroke="#F39A24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="5" rx="1"/><rect x="4" y="10" width="16" height="5" rx="1"/><path d="M12 17v6M9 20h6"/></g></symbol>
-  <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="#F39A24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></g></symbol>
-  <symbol id="i-alert" viewBox="0 0 24 24"><g fill="none" stroke="#F39A24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L2 21h20z"/><path d="M12 10v5M12 18v.5"/></g></symbol>
-  <symbol id="i-ok" viewBox="0 0 24 24"><g fill="none" stroke="#F39A24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></g></symbol>
-  <symbol id="i-flag" viewBox="0 0 24 24"><g fill="none" stroke="#F39A24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h13l-3 4 3 4H5"/></g></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></g></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></g></symbol>
+  <symbol id="i-merge" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3v4c0 4 7 5 7 9v5M19 3v4c0 4-7 5-7 9"/><path d="M9 18l3 3 3-3"/></g></symbol>
+  <symbol id="i-append" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="5" rx="1"/><rect x="4" y="10" width="16" height="5" rx="1"/><path d="M12 17v6M9 20h6"/></g></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></g></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L2 21h20z"/><path d="M12 10v5M12 18v.5"/></g></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></g></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h13l-3 4 3 4H5"/></g></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></symbol>
+  <symbol id="i-ramp" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M3 16c4 0 6-1 8-4s4-8 10-8"/><path d="M17 4h4v4"/></g></symbol>
+  <symbol id="h0" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+  <symbol id="h2" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.5A8.5 8.5 0 0 1 18.5 10H10z" fill="currentColor"/></symbol>
+  <symbol id="h4" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></symbol>
+  <symbol id="h6" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 1.5a8.5 8.5 0 1 1-8.5 8.5H10z" fill="currentColor"/></symbol>
+  <symbol id="h8" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9.25" fill="currentColor"/></symbol>
 </defs></svg>
+<aside id="toc" aria-label="Contents"></aside>
 <div id="viewport"><div id="deck">
 
 <!-- ============ COVER ============ -->
+<!-- Swap the photo by changing src to any image file (photos/ in this skill, or a downloaded stock photo),
+     then run scripts/inline_photos.py on the finished deck. Variants: class="slide cover full" or "slide cover framed"
+     (see the last two appendix slides). -->
 <section class="slide cover">
-  <!-- Default art: animated brand-colour curves. To use a photo instead, replace this svg with
-       <img class="cover-art" src="data:image/jpeg;base64,..." alt=""> (keep it under ~1 MB). -->
-  <svg class="cover-art" viewBox="0 0 1280 720" preserveAspectRatio="none" aria-hidden="true">
-    <rect width="1280" height="720" fill="#223041"/>
-    <g stroke="#566272" stroke-width="1" opacity=".5">
-      <path d="M0 480H1280M0 540H1280M0 600H1280M0 660H1280"/>
-      <path d="M160 419V720M320 419V720M480 419V720M640 419V720M800 419V720M960 419V720M1120 419V720"/>
-    </g>
-    <path class="draw" pathLength="1" fill="none" stroke="#EEECEC" stroke-width="3" style="--d:.2s"
-          d="M0 600C150 585 250 520 380 540S600 650 760 630S1000 490 1120 510S1260 570 1280 560"/>
-    <path class="draw" pathLength="1" fill="none" stroke="#F39A24" stroke-width="3" style="--d:.7s"
-          d="M0 630C160 620 260 570 400 590S620 690 780 665S1010 545 1130 555S1260 600 1280 595"/>
-    <path class="flow" fill="none" stroke="#7C858F" stroke-width="2"
-          d="M0 560C170 545 270 480 400 500S620 610 780 590S1010 455 1130 470S1260 525 1280 520"/>
+  <div class="cover-photo"><img class="kb" src="photos/pylon.jpg" alt=""></div>
+  <svg class="cover-lines" viewBox="0 0 1280 720" aria-hidden="true">
+    <path class="loop-draw" pathLength="1" fill="none" stroke="#EEECEC" stroke-width="3" d="M0 600C150 585 250 520 380 540S600 650 760 630S1000 490 1120 510S1260 570 1280 560"/>
+    <path class="loop-draw" pathLength="1" style="--d:.6s" fill="none" stroke="#F39A24" stroke-width="3" d="M0 630C160 620 260 570 400 590S620 690 780 665S1010 545 1130 555S1260 600 1280 595"/>
+    <path class="flow" fill="none" stroke="#7C858F" stroke-width="2" d="M0 560C170 545 270 480 400 500S620 610 780 590S1010 455 1130 470S1260 525 1280 520"/>
     <circle class="pulse" cx="760" cy="630" r="6" fill="#F39A24"/>
   </svg>
-  <div class="cover-panel"></div>
-  <p class="cover-kicker">Weekly PhD Update</p>
-  <h1 class="cover-title">A claim, not a label</h1>
-  <p class="cover-project">Industry PhD project line goes here</p>
+  <div class="cover-text">
+    <p class="cover-kicker">Weekly PhD Update</p>
+    <h1 class="cover-title">A claim, not a label: say what changed this week</h1>
+    <p class="cover-project">Industry PhD project line goes here</p>
+    <p class="cover-date">Sydney, 4 December 2026</p>
+  </div>
   <p class="cover-label">Weekly Progress</p>
-  <p class="cover-date">Sydney, 3 December 2026</p>
 </section>
 
 <!-- ============ UPDATE ============ -->
@@ -243,6 +317,19 @@ body.checking [data-step] { opacity: 1; transform: none; transition: none; }
       </div>
     </div>
   </div>
+</section>
+
+<!-- ============ LAYOUT D, PHOTO + POINTS: use "photo framed" for the orange-block frame ============ -->
+<section class="slide" data-section="Method">
+  <h2 class="headline">Rooftop solar now shapes the evening peak</h2>
+  <div class="content"><div class="ctx">
+    <figure class="photo framed" data-step="1" data-anim="fade"><img src="photos/panels.jpg" alt="Rows of solar panels"><figcaption>Photo: NASA / Frank Michaux, public domain</figcaption></figure>
+    <div>
+      <div class="point" data-step="2"><span class="point-n">1</span><svg class="icon" viewBox="0 0 24 24"><use href="#i-sun"/></svg><div><p class="title">Midday demand keeps falling</p><p>Rooftop solar meets more of the daytime load.</p></div></div>
+      <div class="point" data-step="3"><span class="point-n">2</span><svg class="icon" viewBox="0 0 24 24"><use href="#i-ramp"/></svg><div><p class="title">Evening ramps are steeper</p><p>Load climbs fast as solar drops away.</p></div></div>
+      <div class="point" data-step="4"><span class="point-n">3</span><svg class="icon" viewBox="0 0 24 24"><use href="#i-flag"/></svg><div><p class="title">Forecasts have to follow</p><p>Net-load models need weather and solar uptake.</p></div></div>
+    </div>
+  </div></div>
 </section>
 
 <!-- ============ METHOD: process diagram built step by step ============ -->
@@ -376,35 +463,6 @@ body.checking [data-step] { opacity: 1; transform: none; transition: none; }
   </div>
 </section>
 
-<!-- ============ RESULTS: numbered insights ============ -->
-<section class="slide" data-section="Results">
-  <h2 class="headline">Three things the errors tell us</h2>
-  <div class="content">
-    <div class="grid2" style="gap:60px">
-      <div>
-        <div class="insight" data-step="1" data-anim="left"><span class="n">1</span><div>
-          <p class="title">Errors cluster at midday</p>
-          <p>Most of the remaining error sits between 10:00 and 14:00.</p></div></div>
-        <div class="insight" data-step="2" data-anim="left"><span class="n">2</span><div>
-          <p class="title">Cloudy days are the hard case</p>
-          <p>Clear-sky days are already well predicted; variable cloud is not.</p></div></div>
-        <div class="insight" data-step="3" data-anim="left"><span class="n">3</span><div>
-          <p class="title">Weekends behave differently</p>
-          <p>A separate weekend term removes a consistent bias.</p></div></div>
-      </div>
-      <svg data-step="1" data-anim="fade" width="560" height="300" viewBox="0 0 560 300">
-        <text x="0" y="16" font-size="13" fill="#7C858F">Mean absolute error by hour (illustrative)</text>
-        <line x1="0" y1="270" x2="560" y2="270" stroke="#E3E1E1" stroke-width="2"/>
-        <rect x="190" y="30" width="180" height="240" fill="#F6E5D0"/>
-        <path class="draw" pathLength="1" fill="none" stroke="#223041" stroke-width="3" style="--d:.2s"
-              d="M0 240C60 238 120 230 170 200S240 70 280 60S350 150 390 210S500 240 560 238"/>
-        <text x="280" y="290" text-anchor="middle" font-size="13" fill="#566272">10:00 to 14:00</text>
-      </svg>
-    </div>
-    <p class="source">Source: illustrative numbers for the template.</p>
-  </div>
-</section>
-
 <!-- ============ LAYOUT A, TWO-PART: list (or one chart) + navy so-what sidebar ============ -->
 <section class="slide" data-section="Results">
   <h2 class="headline">Cloud cover drives most of the error</h2>
@@ -453,6 +511,28 @@ body.checking [data-step] { opacity: 1; transform: none; transition: none; }
   </div>
 </section>
 
+<!-- ============ LAYOUT E, OPTIONS: three cards with Harvey balls, the recommended one in navy ============ -->
+<section class="slide" data-section="Results">
+  <h2 class="headline">Option B gives the best return for effort</h2>
+  <div class="content">
+    <div class="opts">
+      <div class="opt card" data-step="1"><p class="label">Option A</p><p class="title">Tune today's model</p><p>Add solar uptake as a feature.</p>
+        <div class="opt-row"><span>Accuracy gain</span><svg class="harvey" viewBox="0 0 20 20"><use href="#h2"/></svg></div>
+        <div class="opt-row"><span>Effort</span><svg class="harvey" viewBox="0 0 20 20"><use href="#h2"/></svg></div>
+        <div class="opt-row"><span>Time to value</span><svg class="harvey" viewBox="0 0 20 20"><use href="#h8"/></svg></div></div>
+      <div class="opt card hl" data-step="2"><span class="sticker">Recommended</span><p class="label">Option B</p><p class="title">Net-load model</p><p>Model load and solar separately.</p>
+        <div class="opt-row"><span>Accuracy gain</span><svg class="harvey" viewBox="0 0 20 20"><use href="#h6"/></svg></div>
+        <div class="opt-row"><span>Effort</span><svg class="harvey" viewBox="0 0 20 20"><use href="#h4"/></svg></div>
+        <div class="opt-row"><span>Time to value</span><svg class="harvey" viewBox="0 0 20 20"><use href="#h6"/></svg></div></div>
+      <div class="opt card" data-step="3"><p class="label">Option C</p><p class="title">Full rebuild</p><p>New pipeline and new features.</p>
+        <div class="opt-row"><span>Accuracy gain</span><svg class="harvey" viewBox="0 0 20 20"><use href="#h8"/></svg></div>
+        <div class="opt-row"><span>Effort</span><svg class="harvey" viewBox="0 0 20 20"><use href="#h8"/></svg></div>
+        <div class="opt-row"><span>Time to value</span><svg class="harvey" viewBox="0 0 20 20"><use href="#h2"/></svg></div></div>
+    </div>
+    <div class="takeaway" data-step="4" data-anim="fade"><span>Takeaway</span><p>B gets most of the gain for half the effort of C.</p></div>
+  </div>
+</section>
+
 <!-- ============ DISCUSSION ============ -->
 <section class="slide" data-section="Discussion">
   <h2 class="headline">Three decisions needed today</h2>
@@ -477,9 +557,87 @@ body.checking [data-step] { opacity: 1; transform: none; transition: none; }
   </div>
 </section>
 
+<!-- ============ APPENDIX: numbered insights ============ -->
+<section class="slide" data-section="Appendix">
+  <h2 class="headline">Three things the errors tell us</h2>
+  <div class="content">
+    <div class="grid2" style="gap:60px">
+      <div>
+        <div class="insight" data-step="1" data-anim="left"><span class="n">1</span><div>
+          <p class="title">Errors cluster at midday</p>
+          <p>Most of the remaining error sits between 10:00 and 14:00.</p></div></div>
+        <div class="insight" data-step="2" data-anim="left"><span class="n">2</span><div>
+          <p class="title">Cloudy days are the hard case</p>
+          <p>Clear-sky days are already well predicted; variable cloud is not.</p></div></div>
+        <div class="insight" data-step="3" data-anim="left"><span class="n">3</span><div>
+          <p class="title">Weekends behave differently</p>
+          <p>A separate weekend term removes a consistent bias.</p></div></div>
+      </div>
+      <svg data-step="1" data-anim="fade" width="560" height="300" viewBox="0 0 560 300">
+        <text x="0" y="16" font-size="13" fill="#7C858F">Mean absolute error by hour (illustrative)</text>
+        <line x1="0" y1="270" x2="560" y2="270" stroke="#E3E1E1" stroke-width="2"/>
+        <rect x="190" y="30" width="180" height="240" fill="#F6E5D0"/>
+        <path class="draw" pathLength="1" fill="none" stroke="#223041" stroke-width="3" style="--d:.2s"
+              d="M0 240C60 238 120 230 170 200S240 70 280 60S350 150 390 210S500 240 560 238"/>
+        <text x="280" y="290" text-anchor="middle" font-size="13" fill="#566272">10:00 to 14:00</text>
+      </svg>
+    </div>
+    <p class="source">Source: illustrative numbers for the template.</p>
+  </div>
+</section>
+
+<!-- ============ APPENDIX: photo credits (every deck with photos ends with one) ============ -->
+<section class="slide" data-section="Appendix">
+  <h2 class="headline">Photo credits and licences</h2>
+  <div class="content">
+    <table class="credits">
+      <tr><th>Photo</th><th>Author</th><th>Licence</th><th>Source</th></tr>
+      <tr><td>Anchor pylon of a 750 kV power line</td><td>Novoklimov</td><td>CC0</td><td>Wikimedia Commons</td></tr>
+      <tr><td>Discovery Solar Energy Center panels</td><td>NASA / Frank Michaux</td><td>Public domain</td><td>Wikimedia Commons</td></tr>
+      <tr><td>Mount Majura Solar Farm, August 2024</td><td>MrMosely</td><td>CC0</td><td>Wikimedia Commons</td></tr>
+      <tr><td>Whitelee Wind Farm turbines</td><td>rachelalienergy</td><td>CC0</td><td>Wikimedia Commons</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ============ COVER VARIANT: full photo (delete from a real deck; one cover per deck) ============ -->
+<section class="slide cover full" data-section="Appendix">
+  <div class="cover-photo"><img class="kb" src="photos/solar-farm.jpg" alt=""></div>
+  <svg class="cover-lines" viewBox="0 0 1280 720" aria-hidden="true">
+    <path class="loop-draw" pathLength="1" fill="none" stroke="#F39A24" stroke-width="3" d="M80 610C180 600 240 560 320 575S440 640 540 630S700 540 790 548S920 600 1000 590S1160 520 1280 528"/>
+    <path class="loop-draw" pathLength="1" style="--d:.5s" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="2" d="M80 640C190 634 250 610 330 618S450 660 550 655S710 600 800 604S930 640 1010 634S1160 590 1280 594"/>
+    <circle class="pulse" cx="790" cy="548" r="6" fill="#F39A24"/>
+  </svg>
+  <div class="cover-text">
+    <p class="cover-kicker">Cover variant</p>
+    <h1 class="cover-title">Full photo: a bold opening for a talk</h1>
+    <p class="cover-project">class="slide cover full"</p>
+    <p class="cover-date">Sydney, 4 December 2026</p>
+  </div>
+  <p class="cover-label">Weekly Progress</p>
+</section>
+
+<!-- ============ COVER VARIANT: framed photo with an orange block (delete from a real deck) ============ -->
+<section class="slide cover framed" data-section="Appendix">
+  <svg class="cover-lines" viewBox="0 0 1280 720" aria-hidden="true">
+    <path class="loop-draw" pathLength="1" d="M80 470V560H330" fill="none" stroke="#F39A24" stroke-width="44"/>
+    <path class="loop-draw" pathLength="1" style="--d:.6s" d="M1180 0L980 720" fill="none" stroke="#F39A24" stroke-width="2"/>
+  </svg>
+  <div class="cover-block"></div>
+  <div class="cover-photo"><img class="kb" src="photos/wind-farm.jpg" alt=""></div>
+  <div class="cover-text">
+    <p class="cover-kicker">Cover variant</p>
+    <h1 class="cover-title">Framed photo: calm and formal</h1>
+    <p class="cover-project">class="slide cover framed"</p>
+    <p class="cover-date">Sydney, 4 December 2026</p>
+  </div>
+  <p class="cover-label">Weekly Progress</p>
+</section>
+
 </div></div>
 
 <div id="controls">
+  <button id="tocbtn" title="Contents (T)">&#9776;</button>
   <button id="prev" title="Previous (Left arrow)">&#8249;</button>
   <span id="where"></span>
   <span id="dots"></span>
@@ -488,10 +646,11 @@ body.checking [data-step] { opacity: 1; transform: none; transition: none; }
 </div>
 
 <script>
-/* Deck engine. Authors only write slides; this adds chrome, chunk stepping, motion and checks. */
+/* Deck engine. Authors only write slides; this adds chrome, the contents sidebar, chunk stepping, motion and checks. */
 (function () {
   const deck = document.getElementById('deck');
   const viewport = document.getElementById('viewport');
+  const toc = document.getElementById('toc');
   const slides = Array.from(document.querySelectorAll('.slide'));
   const sections = [];
   slides.forEach(s => { const n = s.dataset.section; if (n && !sections.includes(n)) sections.push(n); });
@@ -506,6 +665,21 @@ body.checking [data-step] { opacity: 1; transform: none; transition: none; }
       '<a data-go="' + n + '"' + (n === s.dataset.section ? ' class="active"' : '') + '>' + n + '</a>').join('') + '</nav>');
     add('<div class="page">' + (i + 1) + '</div>');
   });
+
+  // Contents sidebar: one entry per slide, grouped by section, built from the headlines.
+  let html = '<div class="toc-head"><b>' + document.title + '</b><button id="toc-close" title="Hide contents (T)">&#171;</button></div>', cur = null;
+  slides.forEach((sl, i) => {
+    const sec = sl.dataset.section || 'Start';
+    if (sec !== cur) { html += (cur === null ? '' : '</ol>') + '<p class="toc-sec">' + sec + '</p><ol>'; cur = sec; }
+    const h = sl.querySelector('.headline, .cover-title');
+    html += '<li data-i="' + i + '"><span class="toc-n">' + (i + 1) + '</span><span>' + (h ? h.textContent : 'Slide') + '</span></li>';
+  });
+  toc.innerHTML = html + '</ol><p class="toc-keys">T contents &middot; F full screen<br>&larr; &rarr; step &middot; Home / End</p>';
+  const tocItems = Array.from(toc.querySelectorAll('li'));
+  toc.addEventListener('click', e => { const li = e.target.closest('li[data-i]'); if (li) go(+li.dataset.i, 0); });
+  function setToc(open) { document.body.classList.toggle('toc-open', open); try { localStorage.setItem('deck-toc', open ? 'open' : 'closed'); } catch (e) {} fit(); }
+  function toggleToc() { setToc(!document.body.classList.contains('toc-open')); }
+  document.getElementById('toc-close').onclick = toggleToc;
 
   const stepsOf = s => Math.max(0, ...Array.from(s.querySelectorAll('[data-step]'), e => +e.dataset.step));
   const motion = Array.from(document.querySelectorAll('.draw, .bar, .barh, .count'));
@@ -540,10 +714,12 @@ body.checking [data-step] { opacity: 1; transform: none; transition: none; }
       if (!live) el.classList.remove('go');
       el._live = live;
     });
+    tocItems.forEach((li, i) => li.classList.toggle('on', i === s));
+    tocItems[s].scrollIntoView({ block: 'nearest' });
     const n = stepsOf(slides[s]);
     document.getElementById('where').textContent = (s + 1) + ' / ' + slides.length;
     document.getElementById('dots').innerHTML = Array.from({ length: n }, (_, i) => '<i' + (i < k ? ' class="on"' : '') + '></i>').join('');
-    history.replaceState(null, '', '#' + (s + 1) + '.' + k);
+    history.replaceState(null, '', location.search + '#' + (s + 1) + '.' + k);
   }
   function next() { if (k < stepsOf(slides[s])) k++; else if (s < slides.length - 1) { s++; k = 0; } show(); }
   function prev() { if (k > 0) k--; else if (s > 0) { s--; k = stepsOf(slides[s]); } show(); }
@@ -555,6 +731,7 @@ body.checking [data-step] { opacity: 1; transform: none; transition: none; }
     else if (e.key === 'Home') go(0, 0);
     else if (e.key === 'End') go(slides.length - 1, 99);
     else if (e.key === 'f' || e.key === 'F') toggleFull();
+    else if (e.key === 't' || e.key === 'T') toggleToc();
   });
   deck.addEventListener('click', e => {
     const a = e.target.closest('[data-go]');
@@ -564,6 +741,7 @@ body.checking [data-step] { opacity: 1; transform: none; transition: none; }
   document.getElementById('next').onclick = next;
   document.getElementById('prev').onclick = prev;
   document.getElementById('full').onclick = toggleFull;
+  document.getElementById('tocbtn').onclick = toggleToc;
   // Controls float over the slide: shown on mouse move, hidden after 2 s unless the pointer is on them.
   const bar = document.getElementById('controls');
   let hideTimer;
@@ -575,9 +753,12 @@ body.checking [data-step] { opacity: 1; transform: none; transition: none; }
   addEventListener('mousemove', peek);
   bar.addEventListener('mouseleave', peek);
   function toggleFull() { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+  // Full screen is for presenting: the contents hide and the slide takes the whole screen.
+  document.addEventListener('fullscreenchange', () => { document.body.classList.toggle('fs', !!document.fullscreenElement); fit(); });
 
   function fit() {
-    const sc = Math.min(innerWidth / 1280, innerHeight / 720);
+    const open = document.body.classList.contains('toc-open') && !document.body.classList.contains('fs');
+    const sc = Math.min((innerWidth - (open ? toc.offsetWidth : 0)) / 1280, innerHeight / 720);
     deck.style.transform = 'scale(' + sc + ')';
     viewport.style.width = 1280 * sc + 'px';
     viewport.style.height = 720 * sc + 'px';
@@ -585,7 +766,7 @@ body.checking [data-step] { opacity: 1; transform: none; transition: none; }
   }
   addEventListener('resize', fit);
 
-  // Layout check: headline wrap, content past the footer boundary, gaps in step numbers.
+  // Layout check: headline wrap, content past the footer boundary, gaps in step numbers, photos not embedded.
   function check() {
     const sc = fit(), issues = [];
     document.body.classList.add('checking');
@@ -603,6 +784,9 @@ body.checking [data-step] { opacity: 1; transform: none; transition: none; }
             issues.push(tag + 'overflows content area: <' + el.tagName.toLowerCase() + '> ' + (el.textContent || '').trim().slice(0, 40));
         });
       }
+      sl.querySelectorAll('img').forEach(im => {
+        if (!im.getAttribute('src').startsWith('data:')) issues.push(tag + 'photo not embedded (run scripts/inline_photos.py): ' + im.getAttribute('src'));
+      });
       const n = stepsOf(sl);
       for (let j = 1; j <= n; j++) if (!sl.querySelector('[data-step="' + j + '"]')) issues.push(tag + 'missing step ' + j);
     });
@@ -612,6 +796,11 @@ body.checking [data-step] { opacity: 1; transform: none; transition: none; }
     if (/[?&]check\b/.test(location.search))
       document.body.insertAdjacentHTML('beforeend', '<div id="issues">' + (issues.length ? issues.join('\n') : 'Deck check: no issues') + '</div>');
   }
+
+  // Contents open by default on wide screens; the reader's last choice wins; ?toc / ?notoc force it.
+  let saved = null;
+  try { saved = localStorage.getItem('deck-toc'); } catch (e) {}
+  setToc(/[?&]notoc\b/.test(location.search) ? false : /[?&]toc\b/.test(location.search) ? true : saved ? saved === 'open' : innerWidth > 1100);
 
   const m = /^#(\d+)(?:\.(\d+))?/.exec(location.hash);
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => {

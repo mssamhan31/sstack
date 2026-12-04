@@ -1,19 +1,20 @@
 ---
 name: html-deck
-description: Build a deck as one self-contained HTML file, with the same navy, orange and grey look as phd-deck, a 16:9 slide stage, next/previous buttons and page numbers. Each click reveals the next chunk of a slide, like PowerPoint build animations, and diagrams and charts can draw, grow or count up. Use when asked for an HTML deck, HTML slides, /html-deck, a stand-up or progress-update deck, a web or browser presentation, an animated deck, or a phd-deck in HTML instead of PowerPoint. Also use for any HTML output from another skill, such as a design explainer, a built report or a docs deck. Not for a product mockup or prototype.
+description: Build a deck as one self-contained HTML file, with the same navy, orange and grey look as phd-deck, a 16:9 slide stage, a contents sidebar, next/previous buttons, page numbers and a photo cover that animates in a loop. Each click reveals the next chunk of a slide, like PowerPoint build animations, and diagrams and charts can draw, grow or count up. Use when asked for an HTML deck, HTML slides, /html-deck, a stand-up or progress-update deck, a web or browser presentation, an animated deck, or a phd-deck in HTML instead of PowerPoint. Also use for any HTML output from another skill, such as a design explainer, a built report or a docs deck. Not for a product mockup or prototype.
 ---
 
 ## Non-negotiable (check every deck against this)
 
 1. **Always copy [template.html](./template.html).** Never hand-write a deck or its CSS/JS from scratch, even for a quick stand-up.
-2. **Always open with a cover slide** (`<section class="slide cover">`) with kicker, one-line claim title, project line, label and date.
+2. **Always open with a cover slide** (`<section class="slide cover">`, or the `full` or `framed` variant) with a photo, kicker, claim title, project line, label and date.
 3. **One small chunk per click.** Every content slide has 2–5 `data-step` chunks (max 6), each one idea. No slide shows everything at once.
 4. **Short text.** One-line action title (~45 characters); a card is a label, a title and one or two short lines.
-5. **A visual on every main slide:** an icon, a diagram or a chart. Give each card or flow step a small inline line icon (24×24 viewBox, orange `#F39A24` stroke, width 2, about 34 px, no fill; reuse the template's `#i-…` symbols) or a simple diagram. Keep icons plain, not decorative clip art. Use photographs only if the user supplies them, embedded as `data:` URIs; never hotlink.
+5. **A visual on every main slide:** an icon, a diagram or a chart. Give each card or flow step a small inline line icon (24×24 viewBox, orange `#F39A24` stroke, width 2, about 34 px, no fill; reuse the template's `#i-…` symbols) or a simple diagram. Keep icons plain, not decorative clip art. Photos are welcome where they help: see [Photos](#photos).
 6. **Before handing over:** the `?check` banner says "no issues", and you have looked at a screenshot of every slide at its last step (nothing wraps, overlaps or overflows).
 7. **Present without `?check`.** `?check` is for testing only; it puts a banner on the slide. Give the user the plain file path or URL, and reload any shared browser tab without `?check` before handing over.
 8. **Keep the floating controls.** The previous, next and full-screen buttons float over the slide, appear on mouse move and hide after 2 s, so the slide fills the screen. Do not put a fixed control bar under the stage.
 9. **3, 5 or 9 main slides, never more than 9.** The cover and appendix slides do not count. Detail that does not change the big picture, and decisions that hardly matter, go in an appendix section (`data-section="Appendix"`) after the main slides.
+10. **Embed photos before handing over:** run `scripts/inline_photos.py` on the finished deck, and credit every photo on an appendix credits slide.
 
 # HTML deck
 
@@ -28,7 +29,7 @@ All HTML outputs from other skills (design explainer, built report, docs deck) u
 
 Copy [template.html](./template.html) next to the deck's other files as `YYMMDD_<deck name>.html`. Replace the sample slides with your own. **Never edit the `<style>` chrome or the `<script>` engine to fix one slide.** If the engine is wrong, fix it in the template here.
 
-The output is **one self-contained file**: inline CSS, JavaScript and SVG, with no CDN, web fonts or external links. It opens offline and can be emailed. Embed images as `data:` URIs and keep the file under about 5 MB.
+The output is **one self-contained file**: inline CSS, JavaScript and SVG, with no CDN, web fonts or external links. It opens offline and can be emailed. While drafting, photos are plain file paths; [scripts/inline_photos.py](./scripts/inline_photos.py) embeds them at the end. Keep the file under about 5 MB.
 
 ## Authoring model
 
@@ -48,7 +49,7 @@ The script draws the chrome: section label, header rule, footer rule, footer nav
 - `data-section` sets the section label and the footer nav entry. Nav entries appear in order of first use. Follow the [running order](#running-order-and-headlines): for a PhD update, `Update` first and `Discussion` last; otherwise `Context` first and `Decision` last; `Appendix` always comes after the main slides. An optional `data-label` overrides the section label text.
 - `data-step="n"` makes an element appear on the nth click. Steps start at 1 with no gaps. Elements that share a number appear together. Elements without `data-step` are visible when the slide opens.
 - `data-anim` on a step sets its entrance. The default is fade up. Other values: `fade`, `left` or `zoom`.
-- The cover is `<section class="slide cover">` and has no chrome. Keep its kicker, title, project line, label and date. The default cover art is an animated SVG in brand colours. If the user supplies a photo, swap it for `<img class="cover-art" src="data:…">`.
+- The cover is `<section class="slide cover">` and has no chrome: a black-and-white photo on the right under a navy tone, with brand curves that draw, fade and redraw in a loop. Variants: `cover full` (colour photo behind the whole slide) and `cover framed` (framed colour photo with an orange block). Examples of both are the last two slides of the template; delete them from a real deck. Keep the kicker, title, project line, label and date inside `cover-text`.
 
 ### Chunking rules
 
@@ -68,10 +69,23 @@ Pick a layout per slide to suit the message. Mixing them in one deck is fine. Ea
 | **A. Two-part + so what** | One chart or list, plus what it means | `part-main` (left), `part-head` + `sticker`, `point` rows (`point-n`, `icon`, text) or `note` + chart, `steps`/`step` for a short process; `sowhat` navy sidebar with `sowhat-tag`, `sowhat-msg`, `sowhat-sub` |
 | **B. Storyline** | A multi-step argument, options to compare, or confidence levels | `tracker` (spans; `on` marks where you are; optional `sticker`), `tracker-body` SVG issue tree with Harvey balls, `takeaway` bar (`<span>Takeaway</span><p>…</p>`) |
 | **C. Exhibit** | One headline number or one exhibit | `exhibit-head` (`exhibit-no`, `exhibit-title`, `sticker`), the chart or `stats`/`stat` row, `callout` column with `huge` (`huge hl` for orange), `lead`, `callout-note` |
+| **D. Photo + points** | Context that a picture explains faster | `ctx` grid: `figure.photo` (or `photo framed`, with an orange block) with `figcaption` credit, then `point` rows |
+| **E. Options** | Two or three options to compare | `opts` grid of `opt card` (`opt card hl` for the recommended one, with a `sticker`), `opt-row` lines with Harvey balls, then a `takeaway` |
 
 - Put the so-what, takeaway or callout in the last step.
-- Icons: `<svg class="icon" viewBox="0 0 24 24"><use href="#i-ok"/></svg>`. Symbols in the template: `i-pin`, `i-db`, `i-merge`, `i-append`, `i-shield`, `i-alert`, `i-ok`, `i-flag`.
+- Icons: `<svg class="icon" viewBox="0 0 24 24"><use href="#i-ok"/></svg>`. Symbols in the template: `i-pin`, `i-db`, `i-merge`, `i-append`, `i-shield`, `i-alert`, `i-ok`, `i-flag`, `i-sun`, `i-ramp`. Harvey balls: `<svg class="harvey" viewBox="0 0 20 20"><use href="#h4"/></svg>` with `h0`, `h2`, `h4`, `h6` or `h8`.
 - For anything else, use the basic classes below (`card`, `grid3`, `insight` …).
+
+## Photos
+
+Any photo can be swapped in: point the `<img src="…">` at an image file, then run the embed script on the finished deck.
+
+- **Ready to use:** [photos/](./photos/) holds openly licensed energy photos (solar farm, panels, wind farm, pylons). The template's `photos/…` paths work from any deck folder. Credits are in [photos/CREDITS.md](./photos/CREDITS.md).
+- **New stock photos:** download them first; never hotlink. Use only CC0, public domain or CC BY photos from Wikimedia Commons, or photos under the Unsplash or Pexels licences. Record the author, licence and source in `photos/CREDITS.md` if the photo is worth reusing.
+- **Good photos:** real places and equipment that match the topic. No logos, no brand marks, no identifiable private people.
+- **Credit:** a `figcaption` under a content photo, and one row per photo on the appendix credits slide (`table.credits`).
+- **Embed:** `python scripts/inline_photos.py <deck.html>` shrinks each photo to 1600 px wide, saves it as JPEG and writes it into the deck. It refuses web links and missing files and changes nothing until every photo is found.
+- The cover photo sits under a navy tone, so any photo looks on-brand. Pick one with a calm area on the left for the title, or use `cover framed`.
 
 ## Motion catalogue
 
@@ -87,7 +101,7 @@ Motion helpers run when their chunk appears. If they are not inside a step, they
 
 Stagger with `style="--d:.2s"`. Rules:
 
-- At most **one continuous animation** (`flow` or `pulse`) per slide. Everything else plays once.
+- At most **one continuous animation** (`flow` or `pulse`) per slide. Everything else plays once. The cover is the exception: its `loop-draw` curves, slow photo zoom (`kb`) and pulse run for as long as it is on screen.
 - Motion lasts 1.2 s or less. Nobody should wait for a chunk.
 - Draw diagrams and charts as inline SVG with real data. Do not use screenshots of charts. Use a GIF or video only when the user supplies one, and it must have a static fallback for print.
 - Equations: render to SVG or PNG and embed them, as in phd-deck.
@@ -97,7 +111,7 @@ Stagger with `style="--d:.2s"`. Rules:
 
 These come from phd-deck. A 1280 × 720 px stage equals 13.333 × 7.5 in at 96 px per inch, so all phd-deck positions convert directly (1 pt = 1.333 px).
 
-- Colours: only the eight tokens in `:root`. Orange is an accent, not a body colour.
+- Colours: only the tokens in `:root`, the phd-deck palette plus white pages. Orange is an accent, not a body colour.
 - Font: Arial only, including SVG text.
 - Headline 42 px (31.5 pt) bold navy, one line, about 45 characters at most.
 - Body 17 px (12.75 pt) slate. Use dense 15 px only when necessary.
@@ -114,14 +128,15 @@ In both orders, the main slides number 3, 5 or 9, and the appendix holds the det
 
 ## Controls
 
-Right arrow, Space, Enter, Page Down or click: next chunk. Left arrow: back; going back from step 0 opens the previous slide fully built. Home and End jump to the first and last slide. F toggles full screen. The previous, next and full-screen buttons sit in a floating bar at the bottom: it appears when the mouse moves, stays while the pointer is on it, and hides after 2 s, so the slide uses the whole screen. Click a footer entry to jump to that section. The URL keeps `#slide.step`, so a refresh does not lose your place. Ctrl+P prints one slide per page with every chunk shown.
+The contents sidebar on the left lists every slide's headline by section and highlights the current one; click an entry to jump. T or the ☰ button toggles it; it opens by default on wide screens, remembers the reader's choice and hides in full screen. `?toc` or `?notoc` in the URL forces it. Right arrow, Space, Enter, Page Down or click: next chunk. Left arrow: back; going back from step 0 opens the previous slide fully built. Home and End jump to the first and last slide. F toggles full screen. The previous, next and full-screen buttons sit in a floating bar at the bottom: it appears when the mouse moves, stays while the pointer is on it, and hides after 2 s, so the slide uses the whole screen. Click a footer entry to jump to that section. The URL keeps `#slide.step`, so a refresh does not lose your place. Ctrl+P prints one slide per page with every chunk shown.
 
 ## Checks before delivery
 
-1. Open `file:///…/deck.html?check`. A banner lists headline overflow, content past the footer boundary and gaps in step numbers. It must say **no issues**.
-2. Step through every chunk in a browser. Look at each step, not only the last one.
-3. Render each slide fully built and view it. Headless Edge works: `msedge --headless=new --window-size=1280,764 --virtual-time-budget=4000 --screenshot=<png> "<file-url>#<slide>.<last step>"`. Headless captures can freeze mid-transition. If a slide looks faded or half drawn, confirm it in a real browser before calling it a bug.
-4. Print to PDF once. Each slide is one page and every chunk shows.
-5. Use the phd-deck final checks: sources for every number, one active footer entry, consecutive page numbers, and no private paths or data in the file.
-6. Check every chart in the screenshots: both axes have a readable title with units.
-7. Count the main slides: 3, 5 or 9 (the `?check` banner does not count them). Leave out the cover and the appendix.
+1. Run `python scripts/inline_photos.py <deck.html>` so every photo is inside the file.
+2. Open `file:///…/deck.html?check`. A banner lists headline overflow, content past the footer boundary, gaps in step numbers and photos not embedded. It must say **no issues**.
+3. Step through every chunk in a browser. Look at each step, not only the last one.
+4. Render each slide fully built and view it. Headless Edge works: `msedge --headless=new --window-size=1280,764 --virtual-time-budget=4000 --screenshot=<png> "<file-url>#<slide>.<last step>"`. Headless captures can freeze mid-transition. If a slide looks faded or half drawn, confirm it in a real browser before calling it a bug.
+5. Print to PDF once. Each slide is one page and every chunk shows.
+6. Use the phd-deck final checks: sources for every number, one active footer entry, consecutive page numbers, and no private paths or data in the file.
+7. Check every chart in the screenshots: both axes have a readable title with units.
+8. Count the main slides: 3, 5 or 9 (the `?check` banner does not count them). Leave out the cover and the appendix.
