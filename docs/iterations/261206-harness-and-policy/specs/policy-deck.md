@@ -5,7 +5,7 @@ File: `1 - Operations/personal_policy/personal_policy.html`. Built by copying th
 - **File name** `personal_policy.html`, not `YYMMDD_`, by my choice.
 - **Running order**: a reference deck, not a decision deck. Sections are Context, Policy, Trust, Workflow, Disclosure; no Decision slide.
 - **Links**: the sources slide may carry plain hyperlinks (no loaded external resources), split over "Sources 1 of n" slides if needed.
-- **Template comment**: delete the template's CSS comment that names the PhD deck, in the copy only.
+- **Template text**: in the copy only, set the `<title>` to "How I work with AI", rewrite the cover kicker and project line, and delete the CSS comment that names the other deck.
 
 ## Audience and voice
 
@@ -13,7 +13,7 @@ Public: anyone who asks how I use AI. First person. My first name on the cover. 
 
 **Never named:** a university or a degree, a thesis, an employer, a client or a customer. Use "papers and reports", "reviewers and supervisors", "confidential client or employer data".
 
-**Name check (after inlining):** `sh .githooks/pre-push` passes, and a whole-word grep for the degree, thesis and university words on the deck with `data:` URIs stripped finds nothing: `sed -E 's#data:[^"]+##g' personal_policy.html | grep -i -w -E '<words>'`. The hook holds the other banned names.
+**Name check (after inlining):** `sh .githooks/pre-push` passes, and a whole-word grep on the deck with `data:` URIs stripped finds nothing: `sed -E 's#data:[^"]+##g' personal_policy.html | grep -i -w -E 'phd|thesis|doctoral|university|degree'`. The hook holds the other banned names.
 
 ## Sources of content
 
@@ -29,7 +29,7 @@ Kicker "AI policy", claim title "How I work with AI", project line "What I deleg
 
 | # | Section | Headline (draft) | Chunks | Visual |
 |---|---|---|---|---|
-| 1 | Context | AI went from autocomplete to agents | Timeline with at most 8 dated points; inflection point (GPT-5.2 and Opus 4.5, late 2025) marked; share of new code written by AI; job ads, with the page's own qualifiers. If it does not fit, job ads move to an appendix slide. | Line-draw timeline, count-up numbers |
+| 1 | Context | AI went from autocomplete to agents | Timeline of 8 points: T1, T3, T4, T6, T8, T10, T11, T12; inflection point (GPT-5.2 and Opus 4.5, late 2025) marked; share of new code written by AI; job ads, with the page's own qualifiers. If it does not fit, job ads move to an appendix slide. | Line-draw timeline, count-up numbers |
 | 2 | Policy | AI is my partner, not my author or judge | What AI does; what stays mine; four red lines (original prose, confidential data, method and judgement, a human check before anything ships); checks scale with consequence. | Two-column split, icons |
 | 3 | Policy | Every idea goes through three questions | Idea. Do I need to do it? No: drop it. Yes: can AI do it end to end with checks I trust? Yes: delegate with checks. No: can AI make me faster? Yes: AI assists, I own it. No: I do it myself. | Flowchart drawn step by step |
 | 4 | Trust | Trust first, then parallel | Simon Willison (main): deliver code you have proven works; a strong test suite lets agents "fly"; review speed limits parallel agents. Matt Pocock: everyday agent skills; grilling a plan until every branch is settled. Lauren Tan: turn each correction into a deterministic check, so trust comes from the environment; the phrase "trust first, then parallel" is credited to her talk. One sourced role and line each; no employers. | Three person cards |
@@ -46,12 +46,12 @@ FAQ cover: how I use AI and what I delegate (2, 3); how I verify (5); my workflo
 1. Full delegation table: writing, coding, slides (from the delegation map, generalised).
 2. Verification by output type (from the delegation map section 5).
 3. Declaration wording (generic, repository).
-4. Sources: every fact on slides 1, 4 and 6 with its S-id, date and link.
+4. Sources: every fact on slides 1, 4 and 6 with its T-, R- or S-id, date and link. T2, T5, T7 and T9 are not used.
 5. Photo credits, and one line: "Built with AI assistance; the content and claims are mine."
 
 ## Fact trace (check)
 
-The built report lists each number and quote on slides 1, 4 and 6 against its S-id. Sources were checked on the page on 2026-12-06; news sites that block scripts are not re-fetched.
+The built report lists each date, number and quote on slides 1, 4 and 6 against its T-, R- or S-id. Sources were checked on the page on 2026-12-06; news sites that block scripts are not re-fetched.
 
 ## Appendix: sources
 
@@ -59,20 +59,20 @@ Checked on the page on 2026-12-06 unless marked. Only these facts go in the deck
 
 ### Timeline (slide 1)
 
-| Date | Event | Source |
-|---|---|---|
-| Jun 2017 | Transformer paper | https://arxiv.org/abs/1706.03762 |
-| May 2020 | GPT-3 | https://arxiv.org/abs/2005.14165 |
-| Jun 2021 | GitHub Copilot preview | https://github.blog/news-insights/product-news/introducing-github-copilot-ai-pair-programmer/ |
-| Nov 2022 | ChatGPT | https://openai.com/index/chatgpt/ |
-| Mar 2023 | GPT-4 | https://openai.com/index/gpt-4-research/ |
-| Jun 2024 | Claude 3.5 Sonnet: 64% on an internal agentic coding eval | https://www.anthropic.com/news/claude-3-5-sonnet |
-| Nov 2024 | Model Context Protocol | https://www.anthropic.com/news/model-context-protocol |
-| Feb 2025 | Claude Code preview | https://www.anthropic.com/news/claude-3-7-sonnet |
-| May 2025 | Claude 4; Claude Code generally available | https://www.anthropic.com/news/claude-4 |
-| Nov 2025 | Claude Opus 4.5; with GPT-5.2 (Dec 2025), the inflection point | https://www.anthropic.com/news/claude-opus-4-5 |
-| Feb 2026 | Opus 4.6: agent teams working in parallel | https://www.anthropic.com/news/claude-opus-4-6 |
-| Sep 2026 | Claude Opus 5.5 | https://www.anthropic.com/news/claude-opus-5-5 |
+| Id | Date | Event | Source |
+|---|---|---|---|
+| T1 | Jun 2017 | Transformer paper | https://arxiv.org/abs/1706.03762 |
+| T2 | May 2020 | GPT-3 | https://arxiv.org/abs/2005.14165 |
+| T3 | Jun 2021 | GitHub Copilot preview | https://github.blog/news-insights/product-news/introducing-github-copilot-ai-pair-programmer/ |
+| T4 | Nov 2022 | ChatGPT | https://openai.com/index/chatgpt/ |
+| T5 | Mar 2023 | GPT-4 | https://openai.com/index/gpt-4-research/ |
+| T6 | Jun 2024 | Claude 3.5 Sonnet: 64% on an internal agentic coding eval | https://www.anthropic.com/news/claude-3-5-sonnet |
+| T7 | Nov 2024 | Model Context Protocol | https://www.anthropic.com/news/model-context-protocol |
+| T8 | Feb 2025 | Claude Code preview | https://www.anthropic.com/news/claude-3-7-sonnet |
+| T9 | May 2025 | Claude 4; Claude Code generally available | https://www.anthropic.com/news/claude-4 |
+| T10 | Nov 2025 | Claude Opus 4.5; with GPT-5.2, the late-2025 inflection point (S1 to S3) | https://www.anthropic.com/news/claude-opus-4-5 |
+| T11 | Feb 2026 | Opus 4.6: agent teams working in parallel | https://www.anthropic.com/news/claude-opus-4-6 |
+| T12 | Sep 2026 | Claude Opus 5.5 | https://www.anthropic.com/news/claude-opus-5-5 |
 
 ### Inflection point (slide 1)
 

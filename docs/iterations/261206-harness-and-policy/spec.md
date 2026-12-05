@@ -15,7 +15,7 @@ An AI in any harness reads `ADOPT.md`, links or loads sstack's skills and instru
 ## Rules that apply everywhere
 
 - Australian spelling. Plain words.
-- No university, PhD, employer or customer names in any new or changed file. The pre-push hook blocks some of these.
+- No university, employer or customer names in any new or changed file (the hook's list). The deck has a stricter name check: see [specs/policy-deck.md](specs/policy-deck.md).
 - No facts from memory in the deck: each background claim is sourced.
 - Change only the files the plan lists.
 

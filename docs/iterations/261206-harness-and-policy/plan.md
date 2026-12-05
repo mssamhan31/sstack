@@ -14,16 +14,16 @@ A, B, C in parallel; D last. No two lanes share a file.
 | D Docs | Live docs; rename `agents.md`; README | `docs/intent.md`, `docs/spec.md`, `docs/specs/`, `docs/status.md`, `README.md` | 6 |
 
 ## Checks (proof in the built report)
-- Model names: grep GPT, Gemini, Astra, Carbon, Sol, Neon in the DoD 1 scope; each hit is marked as an example.
-- Adopt dry run: a fresh subagent reads only `ADOPT.md`, lists its steps per harness, and names anything it had to guess. Pass: matches the appendix list, no gaps.
-- Grep: `ADOPT.md` names `coding-standards.instructions.md` in the Claude Code and other-harness steps.
+- Model names: grep GPT, Gemini, Astra, Carbon, Sol, Neon, Fable, Sonnet, Haiku, Opus in the DoD 1 scope; each duck, reviewer or test-writer hit is marked as an example.
+- Adopt dry run: a fresh subagent reads only `ADOPT.md`, lists its steps per harness and names any guess. Pass: matches the appendix list.
+- `ADOPT.md` names `coding-standards.instructions.md` in all three harness steps.
 - Deck: `?check` "no issues"; a screenshot per slide at its last step; name check; fact trace.
-- Relative links resolve; README word counts within 270.
-- `gitleaks detect` and `sh .githooks/pre-push` pass, output pasted.
+- README has the `ADOPT.md` link and an `## AI use` heading; relative links resolve; README word counts within 270.
+- `gitleaks detect` and `sh .githooks/pre-push` pass.
 
 ## Stops and review
 1. After the last commit, before any push: stop. I read the deck locally.
-2. Then push, open the PR, and review: two reviewers per the model rule (Copilot: Astra and Carbon; Claude Code: Fable and Sonnet when Opus builds), read-only, at most 3 rounds.
+2. Then push, open the PR, and review: two reviewers per the model rule (Copilot: Astra and Carbon; Claude Code: Fable and Sonnet), at most 3 rounds.
 
 ## Appendix
 
