@@ -1,38 +1,44 @@
 # Plan: harness-and-policy
 
 ## Outcome
-See [intent.md](intent.md). Docs, config and one HTML deck: fitting checks, no new code, so no TDD. Pushes and opens a PR.
+See [intent.md](intent.md). Docs and one HTML deck: no code, so no TDD.
 
 ## Lanes
-A, B and C in parallel; D last, as it describes their output.
+A, B, C in parallel; D last. No two lanes share a file.
 
-| Lane | Goal | Files owned | Done when | DoD |
-|---|---|---|---|---|
-| A Harness | Model rule wording; `ADOPT.md`; README line | workflow doc; rubberduck, planning, build, multi-agent-review skills; `ADOPT.md`; `README.md` | [specs/harness.md](specs/harness.md) met; adopt dry run passes | 1, 2 |
-| B Standards | Coding standards file | `instructions/coding-standards.instructions.md` | [specs/coding-standards.md](specs/coding-standards.md) met | 3 |
-| C Deck | Public AI policy deck | `1 - Operations/personal_policy/` | [specs/policy-deck.md](specs/policy-deck.md) met; deck checks pass | 4, 5 |
-| D Docs | Live docs; pre-commit config | `docs/intent.md`, `docs/spec.md`, `docs/specs/`, `docs/status.md`, `.pre-commit-config.yaml` | Live docs match | 6, 7 |
+| Lane | Goal | Files owned | DoD |
+|---|---|---|---|
+| A Harness | Model rule wording; `ADOPT.md` | workflow doc; rubberduck, planning, build, multi-agent-review skills; `skills/README.md`; `ADOPT.md` | 1, 2 |
+| B Standards | Coding standards file | `instructions/coding-standards.instructions.md` | 3 |
+| C Deck | Public AI policy deck | `1 - Operations/personal_policy/` | 4, 5 |
+| D Docs | Live docs; rename `agents.md`; README | `docs/intent.md`, `docs/spec.md`, `docs/specs/`, `docs/status.md`, `README.md` | 6 |
 
 ## Checks (proof in the built report)
-- Model names: every GPT, Gemini, Astra, Carbon, Sol or Neon hit outside `agents/` is marked as an example.
-- Adopt dry run: a fresh subagent reads only `ADOPT.md` and lists the steps for Copilot, Claude Code and another harness.
-- Deck: `?check` "no issues"; screenshot of each slide at its last step; banned-name grep empty; each fact traced to a source.
-- Links resolve; README word counts within 270.
-- gitleaks and the pre-push hook pass.
-- Manual, for you: open the deck and read it front to back.
+- Model names: grep GPT, Gemini, Astra, Carbon, Sol, Neon in the DoD 1 scope; each hit is marked as an example.
+- Adopt dry run: a fresh subagent reads only `ADOPT.md`, lists its steps per harness, and names anything it had to guess. Pass: matches the appendix list, no gaps.
+- Grep: `ADOPT.md` names `coding-standards.instructions.md` in the Claude Code and other-harness steps.
+- Deck: `?check` "no issues"; a screenshot per slide at its last step; name check; fact trace.
+- Relative links resolve; README word counts within 270.
+- `gitleaks detect` and `sh .githooks/pre-push` pass, output pasted.
 
-## Review
-Two Claude classes other than the builder's (Fable and Sonnet when Opus builds), read-only, at most 3 rounds.
+## Stops and review
+1. After the last commit, before any push: stop. I read the deck locally.
+2. Then push, open the PR, and review: two reviewers per the model rule (Copilot: Astra and Carbon; Claude Code: Fable and Sonnet when Opus builds), read-only, at most 3 rounds.
 
 ## Appendix
 
+### Manual, for me
+- Add the `@` import line to my `~/.claude/CLAUDE.md`.
+- Run `/rubberduck` once in Copilot and once in Claude Code.
+
+### Expected adopt steps
+Get the repo; look for clashes and ask; run `install.ps1` (Windows) and report skips; Claude Code: ask, then add the `@` import; other harness: link skills (and agents for Copilot), add the standards file; name duck and reviewer models; list skills; read the workflow.
+
 ### Assumptions
-- gitleaks 8.30.1 is installed.
-- `.pre-commit-config.yaml` is missing, so the planning skill's rule adds one running gitleaks and ruff (the repo has one Python script). No pytest hook: the script's test is unchanged.
-- The deck reuses the html-deck template's four licensed energy photos; no new photos.
-- "git tree" in the pyramid means git worktrees.
-- Claude Code loads extra instruction files through `@path` imports in the user's `CLAUDE.md`.
+- gitleaks 8.30.1 and ruff are installed. Python is untouched, so ruff and pytest are not run.
+- No `.pre-commit-config.yaml`: `install.ps1` sets `core.hooksPath`, which `pre-commit install` refuses, and pre-commit is not installed. The pre-push hook and gitleaks run explicitly instead.
+- The deck reuses the template's licensed energy photos.
 
 ### Risks
-- Inlined photo base64 can match the hook's banned words by chance (for example "unsw" in random text). If the hook hits, re-encode or swap that photo; never weaken the hook.
-- Background facts age fast; each carries its date.
+- Inlined base64 can match banned words by chance. The name check strips `data:` URIs; if the hook hits, re-encode that photo. Never weaken the hook.
+- Background facts age; each carries its date.

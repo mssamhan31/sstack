@@ -1,18 +1,25 @@
 # Policy deck
 
-File: `1 - Operations/personal_policy/personal_policy.html`. The name is my choice and overrides html-deck's `YYMMDD_` naming. Built by copying the html-deck template and following every html-deck rule (cover, 9 main slides, 2 to 5 chunks per slide, a visual per slide, appendix, `?check`, screenshots, photos inlined and credited).
+File: `1 - Operations/personal_policy/personal_policy.html`. Built by copying the html-deck template and following its rules (cover, 9 main slides, 2 to 5 chunks per slide, a visual per slide, headlines about 45 characters, appendix, `?check`, screenshots, photos inlined and credited), with these stated overrides:
+
+- **File name** `personal_policy.html`, not `YYMMDD_`, by my choice.
+- **Running order**: a reference deck, not a decision deck. Sections are Context, Policy, Trust, Workflow, Disclosure; no Decision slide.
+- **Links**: the sources slide may carry plain hyperlinks (no loaded external resources), split over "Sources 1 of n" slides if needed.
+- **Template comment**: delete the template's CSS comment that names the PhD deck, in the copy only.
 
 ## Audience and voice
 
 Public: anyone who asks how I use AI. First person. My first name on the cover. Must still make sense after my current job and study end.
 
-**Never named:** a university, a PhD or thesis, an employer, a client or a customer. Use "papers and reports", "my reviewers and supervisors", "confidential client or employer data". Check: `grep -i -E "phd|unsw|ausgrid|thesis|university"` on the deck finds nothing.
+**Never named:** a university or a degree, a thesis, an employer, a client or a customer. Use "papers and reports", "reviewers and supervisors", "confidential client or employer data".
+
+**Name check (after inlining):** `sh .githooks/pre-push` passes, and a whole-word grep for the degree, thesis and university words on the deck with `data:` URIs stripped finds nothing: `sed -E 's#data:[^"]+##g' personal_policy.html | grep -i -w -E '<words>'`. The hook holds the other banned names.
 
 ## Sources of content
 
-- `3 - Reference/Claude/Configs/ai-delegation-map.md`: the split, red lines, verification protocol, disclosure position. Generalise its PhD and industry-partner wording.
+- `3 - Reference/Claude/Configs/ai-delegation-map.md`: the split, red lines, verification protocol, disclosure position, generalised.
 - `3 - Reference/Claude/Configs/ai-declaration-templates.md`: disclosure wording.
-- Research facts: [Appendix: sources](#appendix-sources) below. Only those facts may appear.
+- Research facts: [Appendix: sources](#appendix-sources). Only those facts may appear.
 
 ## Cover
 
@@ -20,27 +27,31 @@ Kicker "AI policy", claim title "How I work with AI", project line "What I deleg
 
 ## Main slides
 
-| # | Section | Headline (draft) | Chunks |
-|---|---|---|---|
-| 1 | Background | AI went from autocomplete to agents | Timeline (line-draw) with 8 to 12 dated points; inflection point marked; big-tech share of AI-written code; job-ad trend. Each fact sourced. |
-| 2 | My split | AI is my partner, not my author or judge | What AI does; what stays mine; four red lines (original prose, confidential data, method and judgement, the final human read); checks scale with consequence. |
-| 3 | Decision flow | Every idea goes through three questions | Flowchart: Idea. Do I need to do it? No: drop it. Yes: can AI do it end to end with checks I trust? Yes: delegate with checks. No: can AI make me faster? Yes: AI assists, I own it. No: I do it myself. |
-| 4 | Who I follow | Trust first, then parallel | Simon Willison (main): deliver code you have proven works; a strong test suite lets agents "fly"; review speed is the limit on parallel agents. Matt Pocock: everyday agent skills, grilling a plan until every branch is settled. Lauren Tan: turn each correction into a deterministic check, so trust comes from the environment. "Trust first, then parallel" is shown as my summary, drawing on Willison and Tan. Each person gets one sourced line; no employers named. |
-| 5 | Pyramid of trust | Machines check first, people check last | Base, deterministic: tests first (TDD), gitleaks, ruff, hooks, least privilege, git worktrees, ADRs. Middle, AI rules and independent checks: alignment through grilling, written rules, an independent model checking with Playwright. Top, human: spot checks and pull request approval. Draws bottom-up. |
-| 6 | Coding | AI writes the code; I own the spec and the checks | Design (grill, intent, spec, plan, rubber duck), Build (tests first, guardrails, ADRs, build), Review (fresh independent AI, Playwright, human spot check). "Adapted from Anthropic's Claude Code best practices" with link; may quote S12 to S14. |
-| 7 | Writing | I write every original sentence | I draft. AI does prewriting (outline, structure, pressure-test), editing, manual jobs (formatting, references, cross-references). AI reviews against a checklist built from a log of past reviewer and supervisor feedback. |
-| 8 | Slides | I give a template and an intent; AI builds | Template plus intent in; AI drafts and lays out; I check every number and claim. |
-| 9 | Disclosure | I say what AI did before anyone asks | Disclose specifically; standing wording; venue rules checked each time; repositories get an "AI use" section. |
+| # | Section | Headline (draft) | Chunks | Visual |
+|---|---|---|---|---|
+| 1 | Context | AI went from autocomplete to agents | Timeline with at most 8 dated points; inflection point (GPT-5.2 and Opus 4.5, late 2025) marked; share of new code written by AI; job ads, with the page's own qualifiers. If it does not fit, job ads move to an appendix slide. | Line-draw timeline, count-up numbers |
+| 2 | Policy | AI is my partner, not my author or judge | What AI does; what stays mine; four red lines (original prose, confidential data, method and judgement, a human check before anything ships); checks scale with consequence. | Two-column split, icons |
+| 3 | Policy | Every idea goes through three questions | Idea. Do I need to do it? No: drop it. Yes: can AI do it end to end with checks I trust? Yes: delegate with checks. No: can AI make me faster? Yes: AI assists, I own it. No: I do it myself. | Flowchart drawn step by step |
+| 4 | Trust | Trust first, then parallel | Simon Willison (main): deliver code you have proven works; a strong test suite lets agents "fly"; review speed limits parallel agents. Matt Pocock: everyday agent skills; grilling a plan until every branch is settled. Lauren Tan: turn each correction into a deterministic check, so trust comes from the environment; the phrase "trust first, then parallel" is credited to her talk. One sourced role and line each; no employers. | Three person cards |
+| 5 | Trust | Machines check first, people last | Base, deterministic guardrails: tests first, gitleaks, ruff, hooks, least privilege, git worktrees, ADRs. Middle, AI rules and independent checks: alignment through grilling, written rules, an independent model checking the result in a browser with Playwright. Top, human: spot checks and pull request approval. | Pyramid drawn bottom-up |
+| 6 | Workflow | AI writes code; I own spec and checks | Design (grill, intent, spec, plan, rubber duck), Build (tests first, guardrails, ADRs, build), Review (fresh independent AI, Playwright, human spot check, PR approval). "Adapted from Anthropic's Claude Code best practices", quoting S12 to S14. | Three-phase flow |
+| 7 | Workflow | I write every sentence of my papers | I draft. AI does prewriting (outline, structure, pressure-test), editing, manual jobs (formatting, references, cross-references). AI reviews against a checklist built from a log of past reviewer and supervisor feedback. I read it front to back. | Who-does-what bar |
+| 8 | Workflow | A template and an intent; AI builds | Template plus intent in; AI drafts and lays out; I check every number and claim. | Input, build, check flow |
+| 9 | Disclosure | I say what AI did before anyone asks | Disclose specifically; standing wording; venue rules checked each time; repositories get an "AI use" section. | Quote card |
 
 FAQ cover: how I use AI and what I delegate (2, 3); how I verify (5); my workflow (6); coding, writing, slides (6, 7, 8).
 
 ## Appendix slides
 
 1. Full delegation table: writing, coding, slides (from the delegation map, generalised).
-2. Verification by output type (from the delegation map §5).
+2. Verification by output type (from the delegation map section 5).
 3. Declaration wording (generic, repository).
-4. Sources: every fact on slides 1, 4 and 6 with title, date and link.
-5. Photo credits.
+4. Sources: every fact on slides 1, 4 and 6 with its S-id, date and link.
+5. Photo credits, and one line: "Built with AI assistance; the content and claims are mine."
+
+## Fact trace (check)
+
+The built report lists each number and quote on slides 1, 4 and 6 against its S-id. Sources were checked on the page on 2026-12-06; news sites that block scripts are not re-fetched.
 
 ## Appendix: sources
 
@@ -59,7 +70,7 @@ Checked on the page on 2026-12-06 unless marked. Only these facts go in the deck
 | Nov 2024 | Model Context Protocol | https://www.anthropic.com/news/model-context-protocol |
 | Feb 2025 | Claude Code preview | https://www.anthropic.com/news/claude-3-7-sonnet |
 | May 2025 | Claude 4; Claude Code generally available | https://www.anthropic.com/news/claude-4 |
-| Nov 2025 | Claude Opus 4.5 (inflection point) | https://www.anthropic.com/news/claude-opus-4-5 |
+| Nov 2025 | Claude Opus 4.5; with GPT-5.2 (Dec 2025), the inflection point | https://www.anthropic.com/news/claude-opus-4-5 |
 | Feb 2026 | Opus 4.6: agent teams working in parallel | https://www.anthropic.com/news/claude-opus-4-6 |
 | Sep 2026 | Claude Opus 5.5 | https://www.anthropic.com/news/claude-opus-5-5 |
 
@@ -77,14 +88,17 @@ Checked on the page on 2026-12-06 unless marked. Only these facts go in the deck
 
 ### Job ads (slide 1)
 
-- S7 Indeed, 14 May 2026: over 47% of software development postings mention AI; software postings about 30% below Feb 2020. https://hiringlab.indeed.com/2026/05/14/us-labor-market-snapshot-april-2026/
-- S8 Indeed, 23 Jul 2026: entry-level postings down 7.5% year on year; entry level is 4.5% of software development postings. https://hiringlab.indeed.com/2026/07/23/the-labor-market-is-tilting-toward-seniority/
+- S7 Indeed, 14 May 2026: over 47% of software development postings mention AI; software development and IT roles about 30% below Feb 2020. No cause is claimed. https://hiringlab.indeed.com/2026/05/14/us-labor-market-snapshot-april-2026/
+- S8 Indeed, 23 Jul 2026: all entry-level postings down 7.5% year on year as of May 2026; entry level is 4.5% of software development postings. https://hiringlab.indeed.com/2026/07/23/the-labor-market-is-tilting-toward-seniority/
 
 ### People (slide 4)
+
+- R1 Roles, checked on the page: Willison, "an independent open source developer who writes about LLMs, coding agents and AI security", co-creator of Django (https://simonwillison.net/about/). Pocock teaches AI engineering full-time (https://www.mattpocock.com/). Tan is on the React Compiler core team (https://github.com/poteto).
 
 - S9 Willison: "Your job is to deliver code you have proven to work" https://simonwillison.net/2025/Dec/18/code-proven-to-work/ ; "robust, comprehensive and stable test suite agentic coding tools can fly with it" https://simonwillison.net/2025/Oct/7/vibe-engineering/ ; "the natural bottleneck on all of this is how fast I can review the results" https://simonwillison.net/2025/Oct/5/parallel-coding-agents/
 - S10 Pocock: "agent skills that I use every day to do real engineering - not vibe coding"; grill-me interviews "until every branch of the design tree is resolved". https://github.com/mattpocock/skills
 - S11 Tan, talk "All Code Is Slop (Except Mine)", around Nov 2026: corrections become deterministic checks; trust comes from investing in the agent's environment. Paraphrase only (auto transcript). https://www.youtube.com/watch?v=O_zcc6Xl12g
+- S11b "Trust first, then parallel" as the summary of her talk: https://redreamality.com/blog/lauren-tan-poteto-trust-before-parallel/ (a third-party write-up).
 
 ### Anthropic guidance (slide 6)
 

@@ -16,11 +16,11 @@ Agreed 2026-12-06, one round.
 4. **Adopt:** root `ADOPT.md`, linked from README, written for an AI to follow: detect harness, run `install.ps1` on Windows or link by hand elsewhere, then read the workflow. User-level, not per project. No bash installer.
 5. **Working standards:** new `1 - Operations/instructions/coding-standards.instructions.md`, about 10 rules: small single-purpose modules, pure logic with I/O at the edges, no hidden global state, config apart from code, fail loudly with clear errors, logging at boundaries, a test per module. Separate from `repo-standards.md`.
 6. **Public:** sstack is public. Commit the deck file; GitHub Pages is a later iteration.
-7. **Naming:** general document, usable after the PhD. No UNSW, PhD or employer names. Use generic roles (for example "reviewer and supervisor feedback").
+7. **Naming:** general document, usable after my current study and job. No university, degree or employer names. Use generic roles (for example "reviewer and supervisor feedback").
 8. **Voice:** first person, name on the cover.
 9. **Deck outline, 9 main slides:** background; summary of what I delegate and red lines; decision flowchart; who I follow (Simon Willison first, "trust, then parallel", plus Matt Pocock and Lauren Tan); pyramid of trust; coding (Design, Build, Review); writing; slides; disclosure. FAQs are answered across slides 2, 5 and 6. Appendix: full delegation table, declaration templates, sources.
 10. **Inflection point:** chosen from cited sources and shown at the approval.
-11. **People:** Lauren Tan is confirmed as one of the three. Verify each person's role and that "trust, then parallel" is fairly drawn from Willison's writing; if not his phrase, present it as my summary.
+11. **People:** Lauren Tan is confirmed as one of the three. Verify each person's role. Research found the phrase "trust first, then parallel" comes from a write-up of Tan's talk, so the deck credits her for it; Willison stays the main influence.
 12. **Coding loop:** "my Design, Build, Review loop, adapted from Anthropic's guidance", with a checked link.
 
 ## Out of scope
