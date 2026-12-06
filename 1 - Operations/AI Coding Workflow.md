@@ -8,6 +8,21 @@ If the change fits in one sentence: skip the iteration folder. State the goal, t
 
 Everything else goes through the three phases.
 
+## Size
+
+Every iteration is small, medium or big, and the size sets the ceremony ([ADR 0006](../docs/adr/0006-iteration-size-classes.md)). Start one with [/samhan-mode](./skills/samhan-mode/SKILL.md), which records the size. If no size is given, the agent asks; it never assumes one.
+
+| Size | Grilling | Rubberduck | Reviewers | Rounds | Effort |
+|---|---|---|---|---|---|
+| Small | ≤3 questions | skip | 1 | 1, no re-review | medium |
+| Medium | ≤6 questions | 1 duck | 1 | 1, no re-review | medium |
+| Big | as needed | 2 ducks | 2 | ≤2 | high |
+
+- Every size keeps the fresh test writer, the model rule below, and a reviewer from a class other than the main agent's.
+- Small skips the explainer deck: I approve from a short chat summary of the definition of done and the plan.
+- Medium and big add a Playwright review of anything with a page, and git worktrees as an option for parallel lanes.
+- Effort is a stated default where the harness cannot set it.
+
 ## Docs layout (every repo)
 
 ```text
@@ -25,16 +40,20 @@ Main body limit: 270 words for intent, spec, plan and handoff. Detail goes in an
 
 ## Models
 
+The rule ([ADR 0005](../docs/adr/0005-harness-neutral-model-rule.md)): ducks, reviewers and the test writer run on a model family other than the planner's or builder's; if the harness has only one family, other classes in it, never the smallest. The names below are examples.
+
+### Example defaults
+
 | Phase | Model | Effort |
 |---|---|---|
 | Design, up to the end of grilling | Opus | medium |
-| Design, after grilling | Opus | high |
+| Design, after grilling | Opus | by size |
 | Rubber ducks | GPT-6.2 Sol and Gemini 4 Neon | high |
-| Build, orchestrator and builders | Opus | high |
+| Build, orchestrator and builders | Opus | by size |
 | Test writer | GPT-6.2 Sol | high |
 | Review | GPT-6.2 Astra and Gemini 4 Carbon | high |
 
-I switch the main chat model myself. The [custom agents](./agents/) pin the subagent models; `install.ps1` links them. In Claude Code, which runs only Claude models, skills use two other Claude classes instead and the report says so.
+I switch the main chat model myself. In Copilot, the [custom agents](./agents/) pin the subagent models; `install.ps1` links them. In Claude Code, which runs only Claude models, skills use other Claude classes instead (for example Fable and Sonnet when I am on Opus) and the report says so.
 
 ## Agents
 
@@ -42,19 +61,19 @@ I work in the Agents window. Use subagents for independent work, in parallel. Le
 
 ## Design: `/design`
 
-1. **Grill** me in rounds with [grilling](./skills/grilling/SKILL.md). Big decisions go to [adr](./skills/adr/SKILL.md). Answers are saved to `grilling.md`.
-2. **Pause** so I can switch to Opus high.
+1. **Grill** me in rounds with [grilling](./skills/grilling/SKILL.md), within the size's question cap. Big decisions go to [adr](./skills/adr/SKILL.md). Answers are saved to `grilling.md`.
+2. **Pause** so I can switch model and effort (for example Opus high for a big change).
 3. **Write** [intent](./skills/intent/SKILL.md), [spec](./skills/spec/SKILL.md) (index plus `specs/`) and [planning](./skills/planning/SKILL.md). The plan makes gitleaks mandatory, plus ruff and pytest in Python repos.
-4. **Challenge** with [rubberduck](./skills/rubberduck/SKILL.md): two cross-family agents report, the planner fixes, at most 3 rounds.
-5. **Show** with [mockup](./skills/mockup/SKILL.md): an explainer deck with the definition of done and what I should check, plus a product prototype if there is a user interface.
+4. **Challenge** with [rubberduck](./skills/rubberduck/SKILL.md): skipped for small; 1 cross-family duck, one pass, for medium; 2 ducks, at most 2 rounds, for big. The planner fixes.
+5. **Show** with [mockup](./skills/mockup/SKILL.md): an explainer deck with the definition of done and what I should check (not for small), plus a product prototype if there is a user interface.
 6. **One approval** from me, then [handoff](./skills/handoff/SKILL.md).
 
 ## Build: `/build`
 
 1. A fresh test writer writes failing tests with [tdd](./skills/tdd/SKILL.md): red, green, refactor; a reproducing test per bug; about 70% coverage as a rule of thumb. No tests for work with no code behaviour.
-2. Other agents build in parallel lanes. The orchestrator commits small and often on a feature branch.
+2. Other agents build in parallel lanes (medium and big: git worktrees as an option). The orchestrator commits small and often on a feature branch.
 3. Live docs are updated, gitleaks runs, the branch is pushed and a PR opened. Agents never push to main or merge.
-4. Astra and Carbon review, at most 3 rounds ([multi-agent-review](./skills/multi-agent-review/SKILL.md) for high-risk changes).
+4. Reviewers from other families review, by size: 1 reviewer, one pass, for small and medium; 2 reviewers, at most 2 rounds, for big (Copilot example: Astra and Carbon). Medium and big: an independent agent opens anything with a page in a browser with Playwright and checks it. [multi-agent-review](./skills/multi-agent-review/SKILL.md) for high-risk changes.
 5. [built-report](./skills/built-report/SKILL.md) gives me an HTML report: what I asked, what was built, checks with proof, decisions made, and open decisions and manual checks ranked by MoSCoW.
 
 Every activity is judged on output for effort: skip checks or features that serve no definition-of-done item.

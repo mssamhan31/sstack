@@ -15,16 +15,29 @@ All files go in `docs/iterations/YYMMDD-<slug>/`, with today's date and a short 
 
 If the change fits in one sentence, skip the iteration folder and the steps below. State the goal, the done-when and the check in chat, then build. ADRs still apply if a big decision is made.
 
+## Size
+
+Every iteration is small, medium or big ([ADR 0006](../../../docs/adr/0006-iteration-size-classes.md)). Read it from the `Size:` line at the top of `grilling.md` (written by [samhan-mode](../samhan-mode/SKILL.md)). If no size is given, ask; never assume one.
+
+| | Small | Medium | Big |
+|---|---|---|---|
+| Grilling | ≤3 questions | ≤6 questions | as needed |
+| Rubberduck | skip | 1 duck, one pass | 2 ducks, ≤2 rounds |
+| Explainer deck | skip: approve from a chat summary | yes | yes |
+| Effort | medium | medium | high |
+
+Where the harness cannot set effort, state the size's effort as the default and go on.
+
 ## Steps
 
-1. **Grilling.** Interview me in rounds with [grilling](../grilling/SKILL.md). Record each big, non-obvious decision with [adr](../adr/SKILL.md) as it is made. Save the agreed answers to `grilling.md` in the iteration folder, so a new chat can pick up.
-2. **Pause.** Tell me to switch to Opus high. Continue when I reply. This is a hand-over, not an approval.
+1. **Grilling.** Interview me in rounds with [grilling](../grilling/SKILL.md), within the size's question cap. Record each big, non-obvious decision with [adr](../adr/SKILL.md) as it is made. Save the agreed answers to `grilling.md` in the iteration folder, so a new chat can pick up.
+2. **Pause.** Tell me to switch to the size's effort on the main model (for example Opus high for big). Continue when I reply. This is a hand-over, not an approval.
 3. **Intent.** Write `intent.md` with [intent](../intent/SKILL.md).
 4. **Spec.** Write `spec.md` and `specs/` with [spec](../spec/SKILL.md).
 5. **Plan.** Write `plan.md` with [planning](../planning/SKILL.md).
-6. **Rubberduck.** Challenge the docs with [rubberduck](../rubberduck/SKILL.md): two cross-family agents report, you fix, at most 3 rounds. Stop early at a clean round. Carry the remaining items, each with your recommendation, into the explainer's priorities slide, so I decide them at the one approval.
-7. **Mockup.** Once, after the last duck round, make the explainer deck and, if there is a user interface, the prototype with [mockup](../mockup/SKILL.md).
-8. **One approval.** Give me the paths of the explainer deck and the prototype. I approve or send changes. If I send changes, update the affected docs and HTML files, then ask again. Do not start Build without my approval.
+6. **Rubberduck.** By size, with [rubberduck](../rubberduck/SKILL.md): small skips it; medium gets 1 cross-family duck, one pass; big gets 2 ducks, at most 2 rounds, stopping early at a clean round. You fix. Carry the remaining items, each with your recommendation, into the explainer's priorities slide (small: the chat summary), so I decide them at the one approval.
+7. **Mockup.** Once, after the last duck round, make the explainer deck (not for small) and, if there is a user interface, the prototype with [mockup](../mockup/SKILL.md).
+8. **One approval.** Give me the paths of the explainer deck and the prototype. For small, give me a short chat summary of the definition of done and the plan instead of the deck. I approve or send changes. If I send changes, update the affected docs and HTML files, then ask again. Do not start Build without my approval.
 9. **Handoff.** Write `handoff.md` with [handoff](../handoff/SKILL.md). It names `/build`.
 10. **Status.** Update `docs/status.md`: one line for this iteration, giving the phase and the next step. Create the file if it is missing.
 11. **Commit.** On a feature branch (never main), commit the iteration folder, `docs/adr/` and `docs/status.md`, so Build starts from them.
