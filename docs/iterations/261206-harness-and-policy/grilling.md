@@ -27,3 +27,7 @@ Agreed 2026-12-06, one round.
 
 - `docs/status.md` stale uplift line (noted, not touched unless the status step rewrites it).
 - GitHub Pages, bash installer, testing harnesses other than Copilot and Claude Code.
+
+## Approval, 2026-12-06
+
+All six Decision items accepted. Item 2 changed: Playwright and worktrees join the routine for medium and big changes (see [261206-iteration-size](../261206-iteration-size/grilling.md)), so the deck shows them as current practice, not "adding next".
