@@ -7,7 +7,7 @@ Short index. Read a detail file only when you work on that part.
 | Skill levels | Level 1 and level 2 skills, what each does, who calls whom | [specs/skills.md](specs/skills.md) |
 | Design flow | `/design` steps, outputs, approval gate | [specs/design-flow.md](specs/design-flow.md) |
 | Build flow | `/build`, `/tdd`, commits, review, `/built-report` | [specs/build-flow.md](specs/build-flow.md) |
-| Agents and models | Copilot custom agents, model per phase, Claude Code fallback | [specs/agents.md](specs/agents.md) |
+| Agents and models | Copilot custom agents, model per phase, Claude Code fallback | [specs/models-and-agents.md](specs/models-and-agents.md) |
 | Docs layout and instructions | Default `docs/` layout, personal instructions, install | [specs/layout-and-install.md](specs/layout-and-install.md) |
 
 ## Behaviour in one paragraph

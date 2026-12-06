@@ -19,7 +19,7 @@ Write `plan.md` in the iteration folder `docs/iterations/YYMMDD-<slug>/`: the fa
    - gitleaks in every repo.
    - ruff and pytest when the repo has Python.
    - If the repo has no `.pre-commit-config.yaml`, the plan adds one that runs these checks.
-3. **Cross-family review before mine.** Two reviewers from different model families review the finished build: the Astra and Carbon agents (`review-astra`, `review-carbon`). In Claude Code, use two Claude classes other than the builder's, never Haiku. At most 3 rounds. Use [multi-agent-review](../multi-agent-review/SKILL.md) for high-risk changes.
+3. **Cross-family review before mine.** Reviewers follow the model rule ([ADR 0005](../../../docs/adr/0005-harness-neutral-model-rule.md)): a model family other than the builder's; if the harness has only one family, other classes in it, never the smallest (for example Haiku). The reviewer is always a class other than the main agent's. By size ([ADR 0006](../../../docs/adr/0006-iteration-size-classes.md)): small and medium get 1 reviewer, one pass, no re-review; big gets 2 reviewers, at most 2 rounds. Copilot example: `review-astra` and `review-carbon`. Claude Code example: Fable and Sonnet when the builder is Opus. Use [multi-agent-review](../multi-agent-review/SKILL.md) for high-risk changes.
 4. **Most efficient route.** Pick the path with the best return for the time.
    - Fastest relevant tests while building.
    - Slow or full suites once at the end, only if the change touches them.
@@ -52,7 +52,7 @@ Write `plan.md` in the iteration folder `docs/iterations/YYMMDD-<slug>/`: the fa
 - Proof to collect (test output, screenshots):
 
 ## Review
-- Astra and Carbon (or the Claude Code fallback), max 3 rounds. Report is Incomplete if a blocking defect remains.
+- Size: <small | medium | big>. Reviewers per the model rule (for example Astra and Carbon in Copilot): <1, one pass | 2, max 2 rounds>. Report is Incomplete if a blocking defect remains.
 
 ## Risks
 ```

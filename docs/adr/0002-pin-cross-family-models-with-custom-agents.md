@@ -1,6 +1,6 @@
 # 0002: Pin cross-family models with Copilot custom agents
 
-**Status:** Accepted, 2026-12-04
+**Status:** Accepted, 2026-12-04. Refined by [0005](0005-harness-neutral-model-rule.md): the rule is harness-neutral; these agents are the Copilot way to meet it.
 
 ## Context
 Rubber ducks, reviewers and the test writer must run on a different model family from the planner and builder. A skill cannot choose a model.
