@@ -6,6 +6,7 @@ Every skill is its own folder under `1 - Operations/skills/` and can be called b
 
 | Skill | Job | Calls |
 |---|---|---|
+| samhan-mode | Start an iteration from a size and an intent | design |
 | design | Run the whole Design phase to one approval | grilling, intent, adr, spec, planning, mockup, rubberduck, handoff |
 | grilling | Interview me in rounds until no decision is assumed | adr |
 | build | Build an approved plan in autopilot | tdd, adr, multi-agent-review, built-report |
@@ -22,7 +23,7 @@ Every skill is its own folder under `1 - Operations/skills/` and can be called b
 | planning | Lanes, tests, mandatory checks, review | `plan.md` |
 | adr | Record a big, non-obvious decision | `docs/adr/NNNN-title.md` |
 | mockup | Explainer deck plus product prototype | two HTML files |
-| rubberduck | Two cross-family read-only challengers, at most 3 rounds | findings to the planner |
+| rubberduck | Cross-family read-only challengers, per the size | findings to the planner |
 | tdd | Red, green, refactor; bug reproduction | failing tests |
 | built-report | HTML report after a build | one html-deck |
 | multi-agent-review | Several reviewers for high-risk changes | findings |
@@ -33,9 +34,10 @@ Every skill is its own folder under `1 - Operations/skills/` and can be called b
 - **mockup:** File 1 is an html-deck: outcome, definition of done, spec summary, plan summary, then my priorities to check as the last (Decision) slide, including items the rubberduck left open. File 2 is a standalone HTML prototype in the product's own look, clickable where it helps. It is not a deck. If there is no user interface, file 2 is skipped and file 1 says so.
 - **html-deck:** 3, 5 or 9 main slides, never more than 9. Cover and appendix do not count. Detail that does not change the big picture goes in the appendix. Add a general running order (Cover, Context, Body, Decision, Appendix) beside the PhD one. Every main slide has a visual. Use motion wherever it helps explain.
 - **planning:** gitleaks is mandatory in every repo. ruff and pytest are mandatory when the repo has Python. The plan adds a `.pre-commit-config.yaml` that runs them, if the repo has none.
-- **rubberduck:** two read-only agents, each from a family other than the planner's, run in parallel. They report. The planner fixes. At most 3 rounds, then remaining items go to me.
+- **rubberduck:** read-only agents that follow the model rule ([models-and-agents.md](models-and-agents.md)) run in parallel: none for small, 1 duck for one pass for medium, 2 ducks for at most 2 rounds for big ([ADR 0006](../adr/0006-iteration-size-classes.md)). They report. The planner fixes. Remaining items go to me.
 - **tdd:** red, green, refactor. Every new feature and every bug fix starts with a failing test. A bug gets a test that reproduces it. About 70% coverage of what matters is a rule of thumb, not a gate. Every test maps to a definition-of-done item or a bug. No tautological tests. Work with no code behaviour gets a fitting check instead of tests.
 - **adr:** context, decision, alternatives considered, why this one, consequences. Only for big, non-obvious, hard-to-reverse decisions. Used during grilling and by build agents that decide something in autopilot.
 - **built-report:** see [build-flow.md](build-flow.md).
 - **grilling:** stays general. Writing `intent.md` moves to the intent skill.
 - **tutor:** copied in from my claude.ai skills, unchanged.
+- **samhan-mode:** asks for a missing size or intent, checks the branch, records the size at the top of `grilling.md`, then runs `/design` at that size.

@@ -16,7 +16,9 @@ cd sstack
 
 `install.ps1` links the skills, custom agents and personal instructions into the folders Copilot and Claude Code load from, and turns on the pre-push check. Edits in this repo are live everywhere.
 
-1. Follow the [AI Coding Workflow](./1%20-%20Operations/AI%20Coding%20Workflow.md): fast path, or `/design`, `/build`, then review the PR. It also sets the default `docs/` layout for every repo.
+Using an AI agent? Point it at [ADOPT.md](ADOPT.md).
+
+1. Follow the [AI Coding Workflow](./1%20-%20Operations/AI%20Coding%20Workflow.md): fast path, or start with `/samhan-mode` plus a size (small, medium or big) and an intent, then `/build`, then review the PR. It also sets the default `docs/` layout for every repo.
 2. The [personal instructions](./1%20-%20Operations/instructions/personal.instructions.md) apply to every project.
 3. Use the [skills](./1%20-%20Operations/skills/README.md).
 
@@ -35,6 +37,10 @@ Documentation only. No credentials, personal information, local paths, or confid
 ## Tests
 
 A pre-push hook (`.githooks/pre-push`) blocks a push if any tracked file has secrets, local paths, private email addresses or banned names, or if a README is over 270 words. `install.ps1` turns it on.
+
+## AI use
+
+Written with generative AI tools. I set the direction, reviewed every change and own the content.
 
 ## Licence
 
