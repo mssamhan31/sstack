@@ -14,7 +14,7 @@ If the repo is not on disk, clone `https://github.com/mssamhan31/sstack.git` int
 
 ## 3. Look before linking
 
-List any existing entries with sstack's skill names (the folders in `1 - Operations/skills/`) in `~/.agents/skills`, `~/.claude/skills` and `~/.copilot/skills`, and list `~/.copilot/agents` and `~/.copilot/instructions/sstack`. `install.ps1` replaces a junction that points elsewhere and skips a real folder. If anything exists, show it to the user and ask before going on. The user's yes here covers the links made in steps 4 and 6.
+List any existing entries with sstack's skill names (the folders in `1 - Operations/skills/`) in `~/.agents/skills`, `~/.claude/skills` and `~/.copilot/skills`, plus the retired name `rubber-duck`, and list `~/.copilot/agents` and `~/.copilot/instructions/sstack`. Re-pointing or removing a junction is the only deletion `install.ps1` makes. `install.ps1` replaces a junction that points elsewhere and skips a real folder. If anything exists, show it to the user and ask before going on. The user's yes here covers the links made in steps 4 and 6.
 
 ## 4. Windows, Copilot or Claude Code
 
