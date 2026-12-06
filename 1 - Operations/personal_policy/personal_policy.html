@@ -431,7 +431,7 @@ body.checking [data-step] { opacity: 1; transform: none; transition: none; }
         <div class="tl-col past" data-step="1" style="padding:0 8px"><p class="tl-date">Jun 2024</p><div class="tl-gap"></div><p class="title">Claude 3.5 Sonnet</p><p style="font-size:14px">64% on an internal agentic coding eval</p></div>
         <div class="tl-col" data-step="2" style="padding:0 8px"><p class="tl-date">Feb 2025</p><div class="tl-gap"></div><p class="title">Claude Code preview</p></div>
         <div class="tl-col" data-step="2" style="padding:0 8px"><p class="tl-date">Nov 2025</p><div class="tl-gap"></div><p class="title">Claude Opus 4.5</p><p style="font-size:14px">With GPT-5.2: the inflection point</p></div>
-        <div class="tl-col" data-step="2" style="padding:0 8px"><p class="tl-date">Feb 2026</p><div class="tl-gap"></div><p class="title">Opus 4.6</p><p style="font-size:14px">Agent teams working in parallel</p></div>
+        <div class="tl-col" data-step="2" style="padding:0 8px"><p class="tl-date">Feb 2026</p><div class="tl-gap"></div><p class="title">Opus 4.6</p><p style="font-size:14px">Parallel agent teams</p></div>
         <div class="tl-col" data-step="2" style="padding:0 8px"><p class="tl-date">Sep 2026</p><div class="tl-gap"></div><p class="title">Claude Opus 5.5</p></div>
       </div>
     </div>
@@ -441,7 +441,7 @@ body.checking [data-step] { opacity: 1; transform: none; transition: none; }
         <p style="font:bold 19px/1.25 Arial,sans-serif; color:#223041">&ldquo;GPT-5.2 and Opus 4.5 in November represent an inflection point&rdquo;</p>
         <p style="font-size:14px; color:#7C858F; margin-bottom:10px">Simon Willison, Jan 2026</p>
         <p style="font-size:15px">&ldquo;Opus 4.5 was the first model I had used with Claude Code where the default result was generally the right thing.&rdquo; <span style="color:#7C858F">Willison, Nov 2026</span></p>
-        <p style="font-size:15px; margin:0">Martin Fowler calls it the &ldquo;November Inflection&rdquo; (May 2026).</p>
+        <p style="font-size:15px; margin:0">Martin Fowler: the &ldquo;November Inflection&rdquo; (May 2026).</p>
       </div>
       <div class="card" data-step="4" style="padding:20px 26px">
         <p class="label">Share of new code written by AI</p>
@@ -461,23 +461,22 @@ body.checking [data-step] { opacity: 1; transform: none; transition: none; }
   <h2 class="headline">AI is my partner, not my author or judge</h2>
   <div class="content">
     <div class="grid2">
-      <div class="card warm" data-step="1" data-anim="left" style="padding:22px 28px">
+      <div class="card warm" data-step="1" data-anim="left" style="padding:30px 32px">
         <div style="display:flex; gap:14px; align-items:center; margin-bottom:12px"><svg class="icon" viewBox="0 0 24 24"><use href="#i-bolt"/></svg><p class="title" style="margin:0">What AI does</p></div>
-        <ul><li>Brainstorms and explores with me</li><li>Edits and reviews my work</li><li>Writes code against my spec</li><li>Builds slides and figures</li></ul>
+        <ul><li>Brainstorms and explores</li><li>Edits and reviews</li><li>Writes code to my spec</li><li>Builds slides and figures</li></ul>
       </div>
-      <div class="card" data-step="2" style="padding:22px 28px">
+      <div class="card" data-step="2" style="padding:30px 32px">
         <div style="display:flex; gap:14px; align-items:center; margin-bottom:12px"><svg class="icon" viewBox="0 0 24 24"><use href="#i-pen"/></svg><p class="title" style="margin:0">What stays mine</p></div>
-        <ul><li>Every original sentence</li><li>The method and the judgement</li><li>Every number that ships</li><li>The message of every slide</li></ul>
+        <ul><li><b>Intent</b>: what to do, and why</li><li><b>Judgement</b>: method and every decision</li><li><b>Taste</b>: what good looks like</li><li><b>Accountability</b>: I answer for what ships</li></ul>
       </div>
     </div>
-    <p class="label" data-step="3" style="margin-top:22px">Four red lines</p>
-    <div class="grid3" style="grid-template-columns:repeat(4,1fr); gap:20px">
-      <div class="fact" data-step="3" style="transition-delay:0s"><svg class="icon" viewBox="0 0 24 24"><use href="#i-pen"/></svg><div><p class="title" style="margin-bottom:4px">Original prose</p><p style="font-size:15px">AI edits my sentences; it never writes them.</p></div></div>
-      <div class="fact" data-step="3" style="transition-delay:.1s"><svg class="icon" viewBox="0 0 24 24"><use href="#i-lock"/></svg><div><p class="title" style="margin-bottom:4px">Confidential data</p><p style="font-size:15px">Only synthetic, aggregated or public data goes in.</p></div></div>
-      <div class="fact" data-step="3" style="transition-delay:.2s"><svg class="icon" viewBox="0 0 24 24"><use href="#i-target"/></svg><div><p class="title" style="margin-bottom:4px">Method and judgement</p><p style="font-size:15px">AI can argue with me; it does not decide.</p></div></div>
-      <div class="fact" data-step="3" style="transition-delay:.3s"><svg class="icon" viewBox="0 0 24 24"><use href="#i-ok"/></svg><div><p class="title" style="margin-bottom:4px">A human check</p><p style="font-size:15px">I read everything in full before it ships.</p></div></div>
+    <p class="label" data-step="3" style="margin-top:40px">Three red lines</p>
+    <div class="grid3" style="gap:20px">
+      <div class="fact" data-step="3" style="transition-delay:0s"><svg class="icon" viewBox="0 0 24 24"><use href="#i-pen"/></svg><div><p class="title" style="margin-bottom:4px">Original prose</p><p style="font-size:17px">AI edits my sentences, never writes them.</p></div></div>
+      <div class="fact" data-step="3" style="transition-delay:.1s"><svg class="icon" viewBox="0 0 24 24"><use href="#i-lock"/></svg><div><p class="title" style="margin-bottom:4px">Confidential data</p><p style="font-size:17px">Synthetic, aggregated or public data only.</p></div></div>
+      <div class="fact" data-step="3" style="transition-delay:.2s"><svg class="icon" viewBox="0 0 24 24"><use href="#i-target"/></svg><div><p class="title" style="margin-bottom:4px">Method and judgement</p><p style="font-size:17px">AI argues; it never decides.</p></div></div>
     </div>
-    <div class="takeaway" data-step="4" data-anim="fade"><span>Rule</span><p>Checks scale with consequence: the costlier a mistake, the harder I check.</p></div>
+    <div class="takeaway" data-step="4" data-anim="fade"><span>Rule</span><p>The costlier a mistake, the harder I check.</p></div>
   </div>
 </section>
 
@@ -525,7 +524,7 @@ body.checking [data-step] { opacity: 1; transform: none; transition: none; }
         </g>
       </g>
     </svg>
-    <div class="takeaway" data-step="4" data-anim="fade"><span>Order</span><p>Need comes first: work I can drop never reaches AI or me.</p></div>
+    <div class="takeaway" data-step="4" data-anim="fade"><span>Order</span><p>Need first: work I can drop never reaches AI or me.</p></div>
   </div>
 </section>
 
@@ -534,7 +533,7 @@ body.checking [data-step] { opacity: 1; transform: none; transition: none; }
   <h2 class="headline">Trust first, then parallel</h2>
   <div class="content">
     <div class="card" data-step="1" style="position:absolute; left:0; top:0; width:600px; height:392px; padding:24px 30px">
-      <div style="display:flex; gap:14px; align-items:center"><svg class="icon" viewBox="0 0 24 24"><use href="#i-people"/></svg><div><p class="title" style="margin:0">Simon Willison</p><p style="font-size:14px; color:#7C858F; margin:2px 0 0">Independent open source developer who writes about LLMs, coding agents and AI security; co-creator of Django</p></div></div>
+      <div style="display:flex; gap:14px; align-items:center"><svg class="icon" viewBox="0 0 24 24"><use href="#i-people"/></svg><div><p class="title" style="margin:0">Simon Willison</p><p style="font-size:14px; color:#7C858F; margin:2px 0 0">Independent developer; writes on LLMs, agents, AI security; Django co&#8209;creator</p></div></div>
       <div style="border-top:1px solid #E3E1E1; margin-top:16px; padding-top:14px"><p class="label" style="margin-bottom:6px">Proof</p><p style="font:bold 18px/1.3 Arial,sans-serif; color:#223041">&ldquo;Your job is to deliver code you have proven to work&rdquo;</p></div>
       <div data-step="2" style="border-top:1px solid #E3E1E1; margin-top:12px; padding-top:14px"><p class="label" style="margin-bottom:6px">Tests</p><p>&ldquo;robust, comprehensive and stable test suite agentic coding tools can fly with it&rdquo;</p></div>
       <div data-step="2" style="border-top:1px solid #E3E1E1; margin-top:12px; padding-top:14px; transition-delay:.15s"><p class="label" style="margin-bottom:6px">Review speed</p><p>&ldquo;the natural bottleneck on all of this is how fast I can review the results&rdquo;</p></div>
@@ -546,10 +545,10 @@ body.checking [data-step] { opacity: 1; transform: none; transition: none; }
     </div>
     <div class="card" data-step="4" style="position:absolute; left:624px; top:206px; width:568px; height:186px; padding:22px 28px">
       <div style="display:flex; gap:14px; align-items:center; margin-bottom:12px"><svg class="icon" viewBox="0 0 24 24"><use href="#i-people"/></svg><div><p class="title" style="margin:0">Lauren Tan</p><p style="font-size:14px; color:#7C858F; margin:2px 0 0">On the React Compiler core team</p></div></div>
-      <p style="font-size:15px">Turn each correction into a deterministic check, so trust comes from investing in the agent's environment.</p>
+      <p style="font-size:15px">Turn each correction into a deterministic check; trust comes from the agent's environment.</p>
       <p style="font-size:13px; color:#7C858F; margin:0">My paraphrase of her talk &ldquo;All Code Is Slop (Except Mine)&rdquo;.</p>
     </div>
-    <div class="takeaway" data-step="5" data-anim="fade" style="bottom:28px"><span>So</span><p>Earn trust with checks first; only then run agents in parallel.</p></div>
+    <div class="takeaway" data-step="5" data-anim="fade" style="bottom:28px"><span>So</span><p>Earn trust with checks; then run agents in parallel.</p></div>
     <p class="source">&ldquo;Trust first, then parallel&rdquo; is credited to Lauren Tan's talk. Sources: R1, S9, S10, S11, S11b in the appendix.</p>
   </div>
 </section>
@@ -565,18 +564,18 @@ body.checking [data-step] { opacity: 1; transform: none; transition: none; }
     </svg>
     <div data-step="3" data-anim="left" style="position:absolute; left:640px; top:10px; width:552px">
       <p class="title" style="margin-bottom:4px">Human: last and smallest</p>
-      <p>Spot checks, and I approve every pull request.</p>
+      <p>Spot checks; I approve every pull request.</p>
     </div>
     <div data-step="2" data-anim="left" style="position:absolute; left:640px; top:128px; width:552px">
       <p class="title" style="margin-bottom:4px">AI rules and independent checks</p>
-      <p>Grilling for alignment; written rules; an independent model checks the result in a browser with Playwright <span class="pill">medium and big changes</span></p>
+      <p>Grilling; written rules; an independent model checks pages with Playwright <span class="pill">medium and big changes</span></p>
     </div>
     <div data-step="1" data-anim="left" style="position:absolute; left:640px; top:258px; width:552px">
       <p class="title" style="margin-bottom:4px">Deterministic guardrails</p>
       <p>Tests first &middot; gitleaks &middot; ruff &middot; hooks &middot; least privilege &middot; ADRs</p>
       <p>Git worktrees for parallel work <span class="pill">medium and big changes</span></p>
     </div>
-    <div class="takeaway" data-step="4" data-anim="fade" style="bottom:20px"><span>So</span><p>Machines catch the routine errors; my time goes to judgement.</p></div>
+    <div class="takeaway" data-step="4" data-anim="fade" style="bottom:20px"><span>So</span><p>Machines catch routine errors; I keep the judgement.</p></div>
   </div>
 </section>
 
@@ -586,7 +585,7 @@ body.checking [data-step] { opacity: 1; transform: none; transition: none; }
   <div class="content">
     <div class="chevrons" style="grid-template-columns:repeat(3,1fr)">
       <div data-step="1" data-anim="left"><div class="chev-head">Design</div><div class="chev-body">
-        <p><b>Grill</b> the idea until it is clear</p><p>Write the <b>intent, spec and plan</b></p><p><b>Rubber duck</b>: another model challenges it</p>
+        <p><b>Grill</b> the idea until clear</p><p>Write the <b>intent, spec and plan</b></p><p><b>Rubber duck</b>: another model challenges it</p>
         <div class="card warm" style="padding:14px 18px; margin-top:16px"><p style="font-size:15px; margin:0">&ldquo;Interview me until you could write the spec, then write it to SPEC.md.&rdquo;</p></div></div></div>
       <div data-step="2" data-anim="left"><div class="chev-head">Build</div><div class="chev-body">
         <p><b>Tests first</b>, then code</p><p><b>Guardrails</b> run on every change</p><p><b>ADRs</b> record big decisions; AI <b>builds</b></p>
@@ -616,9 +615,9 @@ body.checking [data-step] { opacity: 1; transform: none; transition: none; }
       <div style="display:flex; flex-direction:column; justify-content:center; gap:6px"><svg class="icon" viewBox="0 0 24 24"><use href="#i-bolt"/></svg><p class="title" style="margin:0">AI</p></div>
       <div class="card warm" data-step="1" style="padding:14px 16px; border-left:5px solid #F39A24"><p style="font-size:15px; margin:0">Outline, structure, pressure-test my plan</p></div>
       <div class="card" data-step="1" style="padding:14px 16px; border:1.5px dashed #E3E1E1; background:#FFFFFF"><p style="font-size:15px; margin:0; color:#7C858F">Nothing</p></div>
-      <div class="card warm" data-step="2" style="padding:14px 16px; border-left:5px solid #F39A24"><p style="font-size:15px; margin:0">Suggests edits and explains them</p></div>
+      <div class="card warm" data-step="2" style="padding:14px 16px; border-left:5px solid #F39A24"><p style="font-size:15px; margin:0">Suggests and explains edits</p></div>
       <div class="card warm" data-step="2" style="padding:14px 16px; border-left:5px solid #F39A24; transition-delay:.1s"><p style="font-size:15px; margin:0">Formatting, references, cross-references</p></div>
-      <div class="card warm" data-step="3" style="padding:14px 16px; border-left:5px solid #F39A24"><p style="font-size:15px; margin:0">Checks the draft against my checklist</p></div>
+      <div class="card warm" data-step="3" style="padding:14px 16px; border-left:5px solid #F39A24"><p style="font-size:15px; margin:0">Checks draft against my checklist</p></div>
       <div class="card" data-step="4" style="padding:14px 16px; border:1.5px dashed #E3E1E1; background:#FFFFFF"><p style="font-size:15px; margin:0; color:#7C858F">Nothing</p></div>
 
       <div style="display:flex; flex-direction:column; justify-content:center; gap:6px"><svg class="icon" viewBox="0 0 24 24"><use href="#i-pen"/></svg><p class="title" style="margin:0">Me</p></div>
@@ -630,7 +629,7 @@ body.checking [data-step] { opacity: 1; transform: none; transition: none; }
       <div class="card" data-step="4" style="padding:14px 16px; background:#223041"><p style="font-size:15px; margin:0; color:#FFFFFF; font-weight:bold">Read it front to back</p></div>
     </div>
     <div class="callout-note" data-step="3" style="position:absolute; left:108px; top:320px; width:1084px; margin:0">
-      <p style="margin:0"><b style="color:#223041">The checklist</b> is built from a log of past reviewer and supervisor feedback, so each review looks for the problems I have had before.</p>
+      <p style="margin:0"><b style="color:#223041">The checklist</b> comes from a log of past reviewer and supervisor feedback, so reviews target my known problems.</p>
     </div>
   </div>
 </section>
@@ -642,17 +641,17 @@ body.checking [data-step] { opacity: 1; transform: none; transition: none; }
     <div style="display:grid; grid-template-columns:340px 86px 340px 86px 340px; align-items:center; height:300px">
       <div class="card" data-step="1" style="height:236px; padding:26px 28px">
         <div style="display:flex; gap:10px; margin-bottom:16px"><svg class="icon" viewBox="0 0 24 24"><use href="#i-append"/></svg><svg class="icon" viewBox="0 0 24 24"><use href="#i-target"/></svg></div>
-        <p class="label">In</p><p class="title">A template and an intent</p><p>The template sets the look; the intent says who it is for and what they should take away.</p>
+        <p class="label">In</p><p class="title">A template and an intent</p><p>Template sets the look; intent sets the audience and takeaway.</p>
       </div>
       <svg data-step="2" data-anim="fade" width="86" height="40" viewBox="0 0 86 40"><path class="flow" d="M10 20H70" stroke="#F39A24" stroke-width="3" fill="none"/><path d="M68 10L80 20L68 30" stroke="#F39A24" stroke-width="3" fill="none"/></svg>
       <div class="card" data-step="2" style="height:236px; padding:26px 28px">
         <div style="display:flex; gap:10px; margin-bottom:16px"><svg class="icon" viewBox="0 0 24 24"><use href="#i-bolt"/></svg></div>
-        <p class="label">Build</p><p class="title">AI drafts and lays out</p><p>Structure, slide text, figures and layout, from material I have already decided.</p>
+        <p class="label">Build</p><p class="title">AI drafts and lays out</p><p>Structure, text, figures and layout, from content I have decided.</p>
       </div>
       <svg data-step="3" data-anim="fade" width="86" height="40" viewBox="0 0 86 40"><path d="M10 20H70" stroke="#F39A24" stroke-width="3" fill="none"/><path d="M68 10L80 20L68 30" stroke="#F39A24" stroke-width="3" fill="none"/></svg>
       <div class="card" data-step="3" style="height:236px; padding:26px 28px">
         <div style="display:flex; gap:10px; margin-bottom:16px"><svg class="icon" viewBox="0 0 24 24"><use href="#i-ok"/></svg></div>
-        <p class="label">Check</p><p class="title">I check every number and claim</p><p>Each figure traced to its source, then a front-to-back read before it goes out.</p>
+        <p class="label">Check</p><p class="title">I check every number and claim</p><p>Each figure traced to its source; a front-to-back read before release.</p>
       </div>
     </div>
     <div class="takeaway" data-step="4" data-anim="fade"><span>Example</span><p>This deck was made the same way.</p></div>
@@ -668,9 +667,9 @@ body.checking [data-step] { opacity: 1; transform: none; transition: none; }
       <p class="statement" style="font-size:23px !important; line-height:1.4 !important; padding-left:56px; margin-top:24px">In preparing this work I used AI assistance for [specific tasks]. All AI-assisted content was reviewed and verified by me. The final output reflects my own understanding, expertise and intended meaning, and I retain full responsibility for its accuracy and presentation.</p>
     </div>
     <div style="position:absolute; left:710px; top:0; width:482px">
-      <div class="point" data-step="1" style="grid-template-columns:58px 1fr; padding:20px 0"><svg class="icon" viewBox="0 0 24 24"><use href="#i-flag"/></svg><div><p class="title">Specific, and unasked</p><p>Which tasks AI did, and how I checked them.</p></div></div>
-      <div class="point" data-step="3" style="grid-template-columns:58px 1fr; padding:20px 0"><svg class="icon" viewBox="0 0 24 24"><use href="#i-shield"/></svg><div><p class="title">Venue rules, checked every time</p><p>Where a venue is silent, I still disclose.</p></div></div>
-      <div class="point" data-step="4" style="grid-template-columns:58px 1fr; padding:20px 0"><svg class="icon" viewBox="0 0 24 24"><use href="#i-code"/></svg><div><p class="title">An &ldquo;AI use&rdquo; section in repositories</p><p>One paragraph at the foot of the README.</p></div></div>
+      <div class="point" data-step="1" style="grid-template-columns:58px 1fr; padding:20px 0"><svg class="icon" viewBox="0 0 24 24"><use href="#i-flag"/></svg><div><p class="title">Specific, and unasked</p><p>Which tasks, and how I checked.</p></div></div>
+      <div class="point" data-step="3" style="grid-template-columns:58px 1fr; padding:20px 0"><svg class="icon" viewBox="0 0 24 24"><use href="#i-shield"/></svg><div><p class="title">Venue rules, checked every time</p><p>Venue silent? I still disclose.</p></div></div>
+      <div class="point" data-step="4" style="grid-template-columns:58px 1fr; padding:20px 0"><svg class="icon" viewBox="0 0 24 24"><use href="#i-code"/></svg><div><p class="title">An &ldquo;AI use&rdquo; section in repositories</p><p>One paragraph, foot of the README.</p></div></div>
     </div>
   </div>
 </section>
@@ -681,9 +680,9 @@ body.checking [data-step] { opacity: 1; transform: none; transition: none; }
   <div class="content">
     <table class="credits" style="font-size:15px; table-layout:fixed">
       <tr><th style="width:110px">Area</th><th>AI does</th><th style="width:300px">Stays mine</th><th style="width:330px">How I check</th></tr>
-      <tr data-step="1"><td><b style="color:#223041">Writing</b></td><td>Ideas, literature search and triage, sentence-level editing, formatting and cross-references, review against my checklist</td><td>Every original sentence; the argument; what to act on</td><td>Every citation opened; every edit understood; a full read after each AI review</td></tr>
-      <tr data-step="2"><td><b style="color:#223041">Coding</b></td><td>Brainstorming, planning, writing the code, documentation, review</td><td>The method, the judgement, the validation, every number that ships</td><td>Run on real data against a known-good result; I read and edit the plan before any code</td></tr>
-      <tr data-step="3"><td><b style="color:#223041">Slides</b></td><td>Structure, build, figures, polish</td><td>The message, and every claim on every slide</td><td>Each figure and claim traced to its source; a front-to-back read</td></tr>
+      <tr data-step="1"><td><b style="color:#223041">Writing</b></td><td>Ideas, literature triage, sentence edits, formatting, cross-references, checklist review</td><td>Intent (the argument); every sentence; judgement on edits</td><td>Every citation opened; every edit understood; full read after AI review</td></tr>
+      <tr data-step="2"><td><b style="color:#223041">Coding</b></td><td>Brainstorming, planning, code, documentation, review</td><td>Intent; method and validation judgement; accountability for every number</td><td>Real-data run against a known-good result; I edit the plan before any code</td></tr>
+      <tr data-step="3"><td><b style="color:#223041">Slides</b></td><td>Structure, build, figures, polish</td><td>Intent (the message); taste; accountability for every claim</td><td>Each figure and claim traced to source; front-to-back read</td></tr>
     </table>
     <p class="source">Source: my AI delegation map, generalised for a public audience.</p>
   </div>
@@ -694,12 +693,12 @@ body.checking [data-step] { opacity: 1; transform: none; transition: none; }
   <div class="content">
     <table class="credits" style="font-size:15px; table-layout:fixed">
       <tr><th style="width:280px">Output</th><th>Check</th></tr>
-      <tr data-step="1"><td><b style="color:#223041">Citation or quotation</b></td><td>Open the source. Confirm the quotation word for word and that it supports my claim.</td></tr>
-      <tr data-step="1"><td><b style="color:#223041">Number, table, figure</b></td><td>Reproduce it from the source data, or reconcile it against an independently computed value.</td></tr>
-      <tr data-step="2"><td><b style="color:#223041">Code</b></td><td>Run it on real data and compare against a known-good result. Tests that only the AI wrote are not evidence.</td></tr>
-      <tr data-step="2"><td><b style="color:#223041">Method or approach</b></td><td>Find the primary source before adopting it. Plausible reasoning is not a reference.</td></tr>
-      <tr data-step="3"><td><b style="color:#223041">Prose edit</b></td><td>Understand why the change is right. If I cannot explain the rule, the edit does not go in.</td></tr>
-      <tr data-step="3"><td><b style="color:#223041">Anything high-stakes</b></td><td>All of the above, plus a front-to-back read with the AI closed.</td></tr>
+      <tr data-step="1"><td><b style="color:#223041">Citation or quotation</b></td><td>Open the source; confirm it word for word and that it supports my claim.</td></tr>
+      <tr data-step="1"><td><b style="color:#223041">Number, table, figure</b></td><td>Reproduce from source data, or reconcile with an independent value.</td></tr>
+      <tr data-step="2"><td><b style="color:#223041">Code</b></td><td>Run on real data against a known-good result. AI-only tests are not evidence.</td></tr>
+      <tr data-step="2"><td><b style="color:#223041">Method or approach</b></td><td>Find the primary source first. Plausible reasoning is not a reference.</td></tr>
+      <tr data-step="3"><td><b style="color:#223041">Prose edit</b></td><td>Know why it is right. If I cannot explain the rule, it does not go in.</td></tr>
+      <tr data-step="3"><td><b style="color:#223041">Anything high-stakes</b></td><td>All of the above, plus a front-to-back read with AI closed.</td></tr>
     </table>
     <p class="source">Source: my AI delegation map, verification protocol, generalised.</p>
   </div>
@@ -718,7 +717,7 @@ body.checking [data-step] { opacity: 1; transform: none; transition: none; }
         <p style="font-size:18px; line-height:1.4">&ldquo;Parts of this repository were written with AI assistance against specifications written by the author. The methodology, the validation design and every reported number are the author's own, and all AI-assisted code was run against a known-good result before being committed. The author takes full responsibility for the contents of this repository.&rdquo;</p>
       </div>
     </div>
-    <p data-step="3" style="margin-top:26px">Where a venue has its own template or asks me to name the tool, I follow it.</p>
+    <p data-step="3" style="margin-top:26px">If a venue has a template or asks me to name the tool, I follow it.</p>
     <p class="source">Source: my AI declaration templates.</p>
   </div>
 </section>
@@ -732,7 +731,7 @@ body.checking [data-step] { opacity: 1; transform: none; transition: none; }
       <div class="statbox" data-step="2"><svg class="icon" viewBox="0 0 24 24"><use href="#i-people"/></svg><div class="num"><span class="count">7.5</span><small>%</small></div><p>fall in all entry-level postings, year on year, as of May 2026 (Indeed, Jul 2026)</p></div>
       <div class="statbox" data-step="2" style="transition-delay:.1s"><svg class="icon" viewBox="0 0 24 24"><use href="#i-target"/></svg><div class="num"><span class="count">4.5</span><small>%</small></div><p>of software development postings are entry level (same report)</p></div>
     </div>
-    <div class="takeaway" data-step="3" data-anim="fade"><span>Caution</span><p>Indeed does not claim a cause; I do not either.</p></div>
+    <div class="takeaway" data-step="3" data-anim="fade"><span>Caution</span><p>Indeed claims no cause; nor do I.</p></div>
     <p class="source">Sources: S7 (Indeed Hiring Lab, 14 May 2026), S8 (Indeed Hiring Lab, 23 Jul 2026).</p>
   </div>
 </section>
