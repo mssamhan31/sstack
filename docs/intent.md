@@ -6,7 +6,7 @@ One place for my AI coding workflow: skills, custom agents, personal instruction
 
 ## What it must do
 
-1. Give me a few level-1 skills (samhan-mode, design, grilling, build, handoff, html-deck, tutor) that call level-2 skills, which I can also call by name.
+1. Give me a few level-1 skills (samhan-mode, design, grilling, build, handoff, html-deck, paper-figure, tutor) that call level-2 skills, which I can also call by name.
 2. Run Design to one approval, and Build to a pull request and an HTML built report, with tests first and cross-family rubber ducks and reviewers. Each iteration is sized small, medium or big, and the size sets the ceremony.
 3. Work in any agent harness: an agent follows `ADOPT.md`, and skills state the model rule with model names only as examples.
 4. Carry my coding standards, and a public deck on how I use AI.
