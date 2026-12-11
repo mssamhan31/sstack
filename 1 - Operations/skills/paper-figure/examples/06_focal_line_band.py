@@ -15,8 +15,9 @@ from style import PALETTE, apply_style, save_figure_with_caption  # noqa: E402
 
 OUT_DIR = Path(os.environ.get("PAPER_FIGURE_OUT") or Path(__file__).resolve().parent)
 CAPTION = (
-    "Mean summer net load for 200 households (synthetic data). Battery control "
-    "flattens the evening peak; the shaded band shows the 10th to 90th percentile."
+    "Illustrative summer net load for an average household (synthetic data). Battery "
+    "control flattens the evening peak; the shaded band shows an illustrative spread "
+    "across households."
 )
 
 

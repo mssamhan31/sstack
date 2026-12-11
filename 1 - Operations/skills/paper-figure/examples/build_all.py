@@ -2,7 +2,8 @@
 
 Runs every ``NN_*.py`` script into a temporary staging folder, checks that each
 PNG decodes with Pillow and each ``_caption.txt`` is non-blank UTF-8, and only
-then copies the outputs into this folder. Exits non-zero on any failure.
+then copies the outputs into ``PAPER_FIGURE_OUT`` if set, otherwise this folder.
+Exits non-zero on any failure.
 
 Usage: ``python build_all.py``
 """
@@ -19,6 +20,7 @@ from pathlib import Path
 from PIL import Image
 
 HERE = Path(__file__).resolve().parent
+DEST = Path(os.environ.get("PAPER_FIGURE_OUT") or HERE)
 EXPECTED = 18
 
 
@@ -64,9 +66,10 @@ def main() -> None:
                 fail(f"{caption.name} is blank")
             outputs += [png, caption]
 
+        DEST.mkdir(parents=True, exist_ok=True)
         for path in outputs:
-            shutil.copy2(path, HERE / path.name)
-    print(f"build_all: OK - {EXPECTED} PNGs and {EXPECTED} captions written to {HERE.name}/")
+            shutil.copy2(path, DEST / path.name)
+    print(f"build_all: OK - {EXPECTED} PNGs and {EXPECTED} captions written to {DEST}")
 
 
 if __name__ == "__main__":

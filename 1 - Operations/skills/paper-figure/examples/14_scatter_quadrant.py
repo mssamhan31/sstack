@@ -25,9 +25,11 @@ def main() -> None:
     apply_style()
     p = PALETTE
     rng = np.random.default_rng(14)
-    size = rng.uniform(2, 12, 120)
-    selfc = 78 - 3.6 * size + rng.normal(0, 6, size.size)
     outliers = {"Home 17": (10.8, 72), "Home 42": (9.6, 66), "Home 88": (11.5, 61)}
+    size = rng.uniform(2, 12, 120 - len(outliers))
+    selfc = 78 - 3.6 * size + rng.normal(0, 6, size.size)
+    all_size = np.r_[size, [x for x, _ in outliers.values()]]
+    all_selfc = np.r_[selfc, [y for _, y in outliers.values()]]
     x_split, y_split = 7, 55
 
     fig, ax = plt.subplots(figsize=(6.5, 4.2))
@@ -36,7 +38,7 @@ def main() -> None:
     ax.axvline(x_split, color=p["rule"], lw=1, zorder=0)
     ax.axhline(y_split, color=p["rule"], lw=1, zorder=0)
     ax.scatter(size, selfc, s=22, color=p["slate"], alpha=0.7, lw=0)
-    coef = np.polyfit(size, selfc, 1)
+    coef = np.polyfit(all_size, all_selfc, 1)
     xs = np.array([2, 12.5])
     ax.plot(xs, np.polyval(coef, xs), color=p["navy"], lw=1.6, ls="--")
     ax.text(12.6, np.polyval(coef, 12.5), f"Trend {coef[0]:.1f} pp/kW", va="center",

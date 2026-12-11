@@ -30,7 +30,7 @@ The same tokens as [html-deck](../html-deck/SKILL.md), via `PALETTE`:
 
 ## Typography
 
-Arial, falling back to DejaVu Sans or Helvetica. Minimum sizes at print scale: ticks 10 pt, axis labels 11 pt, panel titles 13 pt, direct annotations 10 pt. Save at 300 dpi (the helper default).
+Arial, falling back to DejaVu Sans or Helvetica. Minimum sizes at print scale: ticks 10 pt, axis labels 11 pt, panel titles 13 pt, direct annotations 10 pt. Save at 300 dpi (the helper default). The bundled examples pass `dpi=200` only to keep the repository small.
 
 ## Editorial rules
 

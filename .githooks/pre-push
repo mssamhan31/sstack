@@ -22,6 +22,14 @@ if [ -n "$hits" ]; then
   fail=1
 fi
 
+# Compiled Python embeds the local path it was built from, which the text scan above cannot see.
+bytecode=$(git ls-files '*.pyc' '*.pyo' '*__pycache__/*')
+if [ -n "$bytecode" ]; then
+  echo "pre-push: blocked. Compiled Python files are tracked:"
+  echo "$bytecode"
+  fail=1
+fi
+
 long=$(git ls-files '*README.md' | while IFS= read -r f; do
   w=$(wc -w < "$f")
   [ "$w" -gt 270 ] && echo "$f: $w words (max 270)"
