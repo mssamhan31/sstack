@@ -89,9 +89,14 @@ def test_agenda_after_cover_is_visible_on_arrival(template):
     current = [body for attrs, body in items if "now" in classes(attrs)]
     assert len(current) == 1
     assert any("agenda-hl" in classes(attrs) for attrs in re.findall(r"<[\w-]+\b([^>]*)>", current[0]))
-    assert not re.search(r"<[\w-]+[^>]*\sdata-step(?=\s|=|/?>)", agenda[0][0], re.I), (
-        "Agenda entries must not wait for a click"
+    assert not re.search(r"<[\w-]+[^>]*\sdata-step(?=\s|=|/?>)", slide_sections[1]["body"], re.I), (
+        "Agenda slide must appear all at once without data-step"
     )
+    for slide in slide_sections:
+        if "divider" in classes(slide["attrs"]):
+            assert not re.search(r"<[\w-]+[^>]*\sdata-step(?=\s|=|/?>)", slide["body"], re.I), (
+                "Section divider slides must appear all at once without data-step"
+            )
 
 
 def test_slide_divider_and_contrast_backgrounds(template, css):
