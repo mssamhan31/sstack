@@ -10,7 +10,7 @@ description: Build a deck as one self-contained HTML file, with the same navy, o
 3. **Agenda right after the cover, a divider before every section.** The agenda lists 3 to 5 discussion points (ideally 3), one highlighted. Each section opens with a `dark divider` or `orange divider` slide. Both the agenda and section dividers appear all at once on arrival (no `data-step` split).
 4. **One small chunk per click.** Every content slide has 2–5 `data-step` chunks (max 6), each one idea. Chunks appear crisply, with no fade. No slide shows everything at once.
 5. **Short, scannable text.** One-line action title (~45 characters); aim for ≤60 body words per content slide, using 2–5 word labels and chips over prose sentences.
-6. **Asymmetric hierarchy and a visual on every main slide.** Prefer asymmetric splits (e.g. 60/40, 1 hero + 2 supporting, wider highlighted card) over equal flat boxes, with one clear focal element in navy or orange. Include an icon, diagram or chart (24×24 viewBox, orange `#F39A24` stroke, width 2, about 34 px, no fill; reuse `#i-…` symbols). Keep icons plain, not decorative clip art. Photos are welcome where they help: see [Photos](#photos).
+6. **Visual-first priority and asymmetric hierarchy.** Prioritise high-visual, low-text layouts in this order: **Charts → Frameworks → Numbers → Process** (prefer geometric diagrams like 2x2 matrix, pyramid and storyline over text columns; only use text-heavier layouts when a visual cannot carry the point). Prefer asymmetric splits (60/40, 1 hero + 2 supporting, wider highlighted card) over equal flat boxes, with one focal element in navy or orange. Include an icon, diagram or chart (24×24 viewBox, orange `#F39A24` stroke, width 2, about 34 px, no fill; reuse `#i-…` symbols). Keep icons plain, not decorative clip art. Photos are welcome where they help: see [Photos](#photos).
 7. **Vary the page and the layout.** Most slides sit on the default light grey page; every deck has at least one `dark` (navy) and one `orange` slide. Never use the same layout on two content slides in a row.
 8. **Before handing over:** the `?check` banner says "no issues", and you have looked at a screenshot of every slide at its last step (nothing wraps, overlaps or overflows).
 9. **Present without `?check`.** `?check` is for testing only; it puts a banner on the slide. Give the user the plain file path or URL, and reload any shared browser tab without `?check` before handing over.
@@ -64,29 +64,29 @@ The script draws the chrome: section label, header rule, footer rule, footer nav
 
 ## Slide layouts
 
-Pick a layout per slide to suit the message. Mixing them in one deck is good. Each has an example in the template, named by its section label.
+The template catalogue is sorted by visual priority (**most visual, least text first**): **Charts → Frameworks → Numbers → Process**. Reach for charts and geometric diagrams first; fall back to text-heavier layouts only when the message genuinely needs them. Mix layouts in one deck and never repeat one twice in a row. Each has an example in the template, named by its section label.
 
-| Layout | Use when the message is | Classes |
-|---|---|---|
-| **A. Two-part + so what** | One chart or list, plus what it means | `part-main` (left), `part-head` + `sticker`, `point` rows (`point-n`, `icon`, text) or `note` + chart, `steps`/`step` for a short process; `sowhat` navy sidebar with `sowhat-tag`, `sowhat-msg`, `sowhat-sub` |
-| **B. Storyline** | A multi-step argument, options to compare, or confidence levels | `tracker` (spans; `on` marks where you are; optional `sticker`), `tracker-body` SVG issue tree with Harvey balls, `takeaway` bar (`<span>Takeaway</span><p>…</p>`) |
-| **C. Exhibit** | One headline number or one exhibit | `exhibit-head` (`exhibit-no`, `exhibit-title`, `sticker`), the chart or `stats`/`stat` row, `callout` column with `huge` (`huge hl` for orange), `lead`, `callout-note` |
-| **D. Photo + points** | Context that a picture explains faster | `ctx` grid: `figure.photo` (or `photo framed`, with an orange block), then `point` rows |
-| **E. Options** | Two or three options to compare | `opts` asymmetric flex row of `opt card` (`opt card hl` is wider and elevated in navy for the recommended option, with a `sticker`), `opt-row` lines with Harvey balls, then a `takeaway` |
-| **Agenda** (mandatory, slide 2) | Where we are in the talk | `split` page; `agenda` list of 3 to 5 `li` (`no` + text in a `span`); `li.now` holds an `agenda-hl` bar; no `data-step`, so it all shows on arrival; optional `panel-art` photo in the navy panel |
-| **Section divider** (mandatory per section) | A new part of the deck | `dark divider` or `orange divider` page; `divider-no` (big number), the headline as the title, one line in `.content`; optional `divider-lines` SVG; no `data-step`, so it all shows on arrival |
-| **Key message** | One billboard punchline to remember | `orange` page; `km-hero` centred `km-hero-rule` + short `km-hero-text` (≤12 words), then `km-hero-pills` row of 3 white `km-hero-pill` icon badges |
-| **Stat grid** | Up to 3 numbers that frame the problem | `stat-asym` (max 3 numbers): 1 dominant navy `stat-hero` card with `stat-num` (`count` span), `stat-delta` and inline SVG curve, beside 2 stacked `stat-mini` cards |
-| **Progress rings** | Progress towards targets | SVG circles with `ring`, `pathLength="1"` and `style="--p:.72"`, a `count` tspan in the centre, labels below in `grid3` |
-| **Process track** | A process told left to right | `track-wrap`: horizontal SVG pipeline with `flow` line and 4 numbered nodes (focal node orange with `pulse`), above `track-cards` of `track-card` (`hl` for focus), 2-word `track-chips` and `track-out` deliverable |
-| **Cycle** | A loop of repeating steps | SVG ring of numbered nodes joined by `draw` arcs, current node orange with `pulse`; `phases` list beside it, the current `phase` holding a `phase-hl` bar |
-| **Timeline** | Milestones over time | `tl`: SVG line with `draw` and dots (past grey, now orange with `pulse`, next hollow), `tl-cols` with `tl-date`, `tl-gap`, title, line (`past` greys a column) |
-| **Line chart** | A trend, with the part that matters lit | SVG line chart with `draw` curves (one per step), a tinted band, both axis titles, `legend`; `chart-side` callout with `huge` |
-| **Pyramid** | Answer first, then reasons and support | SVG pyramid built top to bottom with `bar` blocks and row labels; `pyr-card` beside it |
-| **2x2 matrix** | Ideas placed on two axes | SVG grid with one quadrant tinted, quadrant names, both axis titles, bubbles sized by a third measure (zoom in, staggered); `matrix-side` note |
-| **Two columns** | What we do and what it gives us | `twocol` with `tc-row` rows (`head` for the column titles); the left column is tinted |
-| **Next steps** | Asks with owners and dates | `asks`: `ask-head`, then `ask` rows (`ask-n`, title and line, `meta` owner, `meta` date) |
-| **Full-photo page** | A pause or a big claim | `dark` page with `<div class="bg-photo"><img class="kb" src="…"></div>` first, then a `statement` |
+| Layout | Priority / group | Use when the message is | Classes |
+|---|---|---|---|
+| **Agenda** (mandatory, slide 2) | Openers | Where we are in the talk | `split` page; `agenda` list of 3 to 5 `li` (`no` + text in a `span`); `li.now` holds an `agenda-hl` bar; no `data-step`, so it all shows on arrival; optional `panel-art` photo in the navy panel |
+| **Section divider** (mandatory per section) | Openers | A new part of the deck | `dark divider` or `orange divider` page; `divider-no` (big number), the headline as the title, one line in `.content`; optional `divider-lines` SVG; no `data-step`, so it all shows on arrival |
+| **Key message** | Openers | One billboard punchline to remember | `orange` page; `km-hero` centred `km-hero-rule` + short `km-hero-text` (≤12 words), then `km-hero-pills` row of 3 white `km-hero-pill` icon badges |
+| **D. Photo + points** | Openers | Context that a picture explains faster | `ctx` grid: `figure.photo` (or `photo framed`, with an orange block), then `point` rows |
+| **C. Exhibit** | 1. Charts | One headline number or one exhibit | `exhibit-head` (`exhibit-no`, `exhibit-title`, `sticker`), the chart or `stats`/`stat` row, `callout` column with `huge` (`huge hl` for orange), `lead`, `callout-note` |
+| **Line chart** | 1. Charts | A trend, with the part that matters lit | SVG line chart with `draw` curves (one per step), a tinted band, both axis titles, `legend`; `chart-side` callout with `huge` |
+| **2x2 matrix** | 2. Frameworks | Ideas placed on two axes | SVG grid with one quadrant tinted, quadrant names, both axis titles, bubbles sized by a third measure (zoom in, staggered); `matrix-side` note |
+| **Pyramid** | 2. Frameworks | Answer first, then reasons and support | SVG pyramid built top to bottom with `bar` blocks and row labels; `pyr-card` beside it |
+| **B. Storyline** | 2. Frameworks | A multi-step argument, options to compare, or confidence levels | `tracker` (spans; `on` marks where you are; optional `sticker`), `tracker-body` SVG issue tree with Harvey balls, `takeaway` bar (`<span>Takeaway</span><p>…</p>`) |
+| **E. Options** | 2. Frameworks | Two or three options to compare | `opts` asymmetric flex row of `opt card` (`opt card hl` is wider and elevated in navy for the recommended option, with a `sticker`), `opt-row` lines with Harvey balls, then a `takeaway` |
+| **A. Two-part + so what** | 2. Frameworks | One chart or list, plus what it means | `part-main` (left), `part-head` + `sticker`, `point` rows (`point-n`, `icon`, text) or `note` + chart, `steps`/`step` for a short process; `sowhat` navy sidebar with `sowhat-tag`, `sowhat-msg`, `sowhat-sub` |
+| **Two columns** | 2. Frameworks | What we do and what it gives us | `twocol` with `tc-row` rows (`head` for the column titles); the left column is tinted |
+| **Stat grid** | 3. Numbers | Up to 3 numbers that frame the problem | `stat-asym` (max 3 numbers): 1 dominant navy `stat-hero` card with `stat-num` (`count` span), `stat-delta` and inline SVG curve, beside 2 stacked `stat-mini` cards |
+| **Progress rings** | 3. Numbers | Progress towards targets | SVG circles with `ring`, `pathLength="1"` and `style="--p:.72"`, a `count` tspan in the centre, labels below in `grid3` |
+| **Process track** | 4. Process | A process told left to right | `track-wrap`: horizontal SVG pipeline with `flow` line and 4 numbered nodes (focal node orange with `pulse`), above `track-cards` of `track-card` (`hl` for focus), 2-word `track-chips` and `track-out` deliverable |
+| **Cycle** | 4. Process | A loop of repeating steps | SVG ring of numbered nodes joined by `draw` arcs, current node orange with `pulse`; `phases` list beside it, the current `phase` holding a `phase-hl` bar |
+| **Timeline** | 4. Process | Milestones over time | `tl`: SVG line with `draw` and dots (past grey, now orange with `pulse`, next hollow), `tl-cols` with `tl-date`, `tl-gap`, title, line (`past` greys a column) |
+| **Full-photo page** | Closers | A pause or a big claim | `dark` page with `<div class="bg-photo"><img class="kb" src="…"></div>` first, then a `statement` |
+| **Next steps** | Closers | Asks with owners and dates | `asks`: `ask-head`, then `ask` rows (`ask-n`, title and line, `meta` owner, `meta` date) |
 
 - Put the so-what, takeaway or callout in the last step.
 - Icons: `<svg class="icon" viewBox="0 0 24 24"><use href="#i-ok"/></svg>`. Symbols in the template: `i-pin`, `i-db`, `i-merge`, `i-append`, `i-shield`, `i-alert`, `i-ok`, `i-flag`, `i-sun`, `i-ramp`, `i-target`, `i-home`, `i-people`, `i-bolt`. Harvey balls: `<svg class="harvey" viewBox="0 0 20 20"><use href="#h4"/></svg>` with `h0`, `h2`, `h4`, `h6` or `h8`.
