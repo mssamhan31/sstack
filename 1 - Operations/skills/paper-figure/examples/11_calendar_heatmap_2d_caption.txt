@@ -1,0 +1,1 @@
+Hourly household load across one year (synthetic data, southern hemisphere). Evening demand is highest in winter, with a second band on hot summer afternoons.

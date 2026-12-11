@@ -1,0 +1,1 @@
+Distribution of annual bill savings for 150 households per tariff (synthetic data). Clouds show density, bars the interquartile range and dots the medians; the dynamic tariff has the highest median saving.

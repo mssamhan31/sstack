@@ -4,21 +4,24 @@
 
 fail=0
 
-hits=$(git grep -n -I -i -E \
-  -e '[a-z]:\\\\users\\\\' \
-  -e '[a-z]:\\\\my drive' \
-  -e 'BEGIN [A-Z ]*PRIVATE KEY' \
-  -e 'dapi[0-9a-f]{32}' \
-  -e 'gh[pousr]_[A-Za-z0-9]{30,}' \
-  -e '\bz[0-9]{7}\b' \
-  -e 'ausgrid' \
-  -e 'unsw' \
-  -e '[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}' \
-  -- ':!.githooks' | grep -v -i 'noreply')
+pat='[a-z]:\\\\users\\\\|[a-z]:\\\\my drive|BEGIN [A-Z ]*PRIVATE KEY|dapi[0-9a-f]{32}|gh[pousr]_[A-Za-z0-9]{30,}|\bz[0-9]{7}\b|ausgrid|unsw|[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}'
+
+# Embedded base64 images (decks, reports) can spell banned words by chance, so drop them before re-testing a hit.
+hits=$(git grep -n -I -i -E -e "$pat" -- ':!.githooks' \
+  | sed -E 's#data:[a-z]+/[a-z0-9.+-]+;base64,[A-Za-z0-9+/=]+##g' \
+  | grep -i -E -e "$pat" | grep -v -i 'noreply')
 
 if [ -n "$hits" ]; then
   echo "pre-push: blocked. Private or banned content found:"
   echo "$hits"
+  fail=1
+fi
+
+# Compiled Python embeds the local path it was built from, which the text scan above cannot see.
+bytecode=$(git ls-files '*.pyc' '*.pyo' '*__pycache__/*')
+if [ -n "$bytecode" ]; then
+  echo "pre-push: blocked. Compiled Python files are tracked:"
+  echo "$bytecode"
   fail=1
 fi
 

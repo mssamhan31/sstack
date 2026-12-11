@@ -1,0 +1,1 @@
+Illustrative summer net load for an average household (synthetic data). Battery control flattens the evening peak; the shaded band shows an illustrative spread across households.

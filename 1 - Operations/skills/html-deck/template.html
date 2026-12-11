@@ -22,7 +22,7 @@ body {
 body.toc-open:not(.fs) { padding-left: var(--toc-w); }
 #viewport { position: relative; box-shadow: 0 8px 36px rgba(0,0,0,.35); }
 #deck { position: absolute; top: 0; left: 0; width: 1280px; height: 720px; transform-origin: 0 0; }
-.slide { position: absolute; inset: 0; background: var(--white); display: none; overflow: hidden; color: var(--slate); }
+.slide { position: absolute; inset: 0; background: var(--panel); display: none; overflow: hidden; color: var(--slate); }
 .slide.current { display: block; animation: slide-in .35s ease; }
 @keyframes slide-in { from { opacity: 0; } to { opacity: 1; } }
 
@@ -97,7 +97,7 @@ body.toc-open:not(.fs) #toc { transform: none; }
 .card .label { color: var(--navy); }
 .title { font: bold 18px/1.25 Arial, sans-serif; color: var(--navy); margin: 0 0 10px; }
 .emph { font: bold 22px/1.25 Arial, sans-serif; color: var(--navy); margin: 0 0 10px; }
-.card { background: var(--panel); border-radius: 8px; padding: 28px 32px; box-sizing: border-box; }
+.card { background: var(--white); border-radius: 8px; padding: 28px 32px; box-sizing: border-box; }
 .card.warm { background: var(--tint); }
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 23px; }
 .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 23px; }
@@ -140,7 +140,7 @@ use[href^="#i-"] { color: var(--orange); } /* icons placed straight into a diagr
 
 /* Layout B, storyline: tracker across the top, issue tree with Harvey balls, takeaway bar at the bottom */
 .tracker { position: absolute; left: 0; top: 0; width: 1179px; height: 30px; display: flex; gap: 4px; align-items: center; }
-.tracker span { width: 170px; height: 30px; display: flex; align-items: center; justify-content: center; font: bold 13px/1 Arial, sans-serif; color: var(--grey); background: var(--panel);
+.tracker span { width: 170px; height: 30px; display: flex; align-items: center; justify-content: center; font: bold 13px/1 Arial, sans-serif; color: var(--grey); background: var(--white);
   clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%, 12px 50%); }
 .tracker span:first-child { clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%); }
 .tracker span.on { background: var(--navy); color: var(--white); }
@@ -172,37 +172,30 @@ use[href^="#i-"] { color: var(--orange); } /* icons placed straight into a diagr
 .photo { margin: 0; position: relative; height: 440px; }
 .photo img { position: relative; width: 100%; height: 100%; object-fit: cover; display: block; }
 .photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(34,48,65,.35), rgba(34,48,65,0) 45%); }
-.photo figcaption { position: absolute; left: 0; bottom: -22px; font-size: 11px; color: var(--grey); }
 .photo.framed::before { content: ""; position: absolute; left: -18px; top: 26px; width: 200px; bottom: -18px; background: var(--orange); }
 .photo.framed::after { display: none; }
-.photo.framed figcaption { left: 196px; }
 .ctx .point:first-child { padding-top: 6px; }
 
 /* Layout E, options: three option cards with Harvey balls; "hl" marks the recommended one */
-.opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
-.opt { position: relative; height: 330px; padding: 26px 28px 20px; }
+.opts { display: flex; gap: 26px; align-items: stretch; }
+.opt { position: relative; flex: 1; height: 330px; padding: 26px 28px 20px; }
 .opt .sticker { position: absolute; right: 18px; top: 18px; }
 .opt-row { display: flex; justify-content: space-between; align-items: center; padding: 11px 0; border-top: 1px solid var(--rule); font-size: 15px; }
 .opt-row:first-of-type { margin-top: 18px; }
 .harvey { width: 20px; height: 20px; color: var(--navy); }
-.opt.hl { background: var(--navy); }
+.opt.hl { flex: 1.28; background: var(--navy); box-shadow: 0 6px 20px rgba(34,48,65,.18); }
 .opt.hl p, .opt.hl span { color: var(--white) !important; }
 .opt.hl .label { color: var(--orange) !important; }
 .opt.hl .opt-row { border-color: #3A4B60; }
 .opt.hl .harvey { color: var(--orange); }
 
-/* Credits table for the appendix */
-table.credits { width: 100%; border-collapse: collapse; font-size: 14px; }
-.credits th { text-align: left; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--grey); border-bottom: 1.5px solid var(--navy); padding: 8px 10px 8px 0; }
-.credits td { border-bottom: 1px solid var(--rule); padding: 12px 10px 12px 0; color: var(--slate); vertical-align: top; }
-
-
-/* ---- Page backgrounds: white by default. Add one class to the <section> to change it for that slide:
-   "grey" (light grey page), "dark" (navy page, chrome turns light), "split" (navy panel on the left holding the title),
-   "divider" (with "dark": a section break), or put a <div class="bg-photo"><img></div> first inside a "dark" slide. ---- */
+/* ---- Page backgrounds: light grey by default, with white cards. Add one class to the <section> to change it for that slide:
+   "white" (pure white page, cards turn grey), "dark" (navy page, chrome turns light), "orange" (orange page, navy text),
+   "split" (navy panel on the left holding the title), "divider" (with "dark" or "orange": a section break),
+   or put a <div class="bg-photo"><img></div> first inside a "dark" slide. ---- */
 .section-label, .headline, .header-rule, .content, .footer-rule, .footer-nav, .page { z-index: 1; }
-.slide.grey { background: var(--bg); }
-.slide.grey .card:not(.hl) { background: var(--white); }
+.slide.white { background: var(--white); }
+.slide.white .card:not(.hl):not(.warm), .slide.white .tracker span:not(.on) { background: var(--panel); }
 .slide.dark { background: var(--navy); }
 .slide.dark .headline, .slide.dark .title, .slide.dark .emph, .slide.dark .big, .slide.dark .huge:not(.hl) { color: var(--white); }
 .slide.dark .lead, .slide.dark .exhibit-title { color: var(--white) !important; }
@@ -213,6 +206,20 @@ table.credits { width: 100%; border-collapse: collapse; font-size: 14px; }
 .slide.dark .card { background: rgba(255,255,255,.07); }
 .slide.dark .card .label { color: var(--orange); }
 .slide.dark .takeaway p { color: var(--navy); }
+/* Orange page: navy text and chrome only. Never put white text straight on orange. */
+.slide.orange { background: var(--orange); color: var(--navy); }
+.slide.orange .headline, .slide.orange .section-label, .slide.orange .label, .slide.orange .page { color: var(--navy); }
+.slide.orange :where(.content) p, .slide.orange :where(.content) li { color: var(--navy); }
+.slide.orange .source { color: var(--navy) !important; }
+.slide.orange .header-rule, .slide.orange .footer-rule { background: var(--navy); }
+.slide.orange .footer-nav a { color: var(--navy); }
+.slide.orange .footer-nav a.active { color: var(--navy); }
+.slide.orange .footer-nav a.active::before { background: var(--navy); }
+.slide.orange .icon, .slide.orange use[href^="#i-"] { color: var(--navy); }
+.slide.orange .card:not(.hl) { background: var(--white); }
+.slide.orange .statement::before { color: var(--navy); }
+.slide.orange .fact { border-top-color: var(--navy); }
+.slide.orange .divider-no { color: var(--navy); }
 .slide.split::before { content: ""; position: absolute; left: 0; top: 0; width: 440px; height: 720px; background: var(--navy); }
 .slide.split .section-label { left: 56px; top: 60px; }
 .slide.split .headline { left: 56px; top: 90px; width: 340px; height: auto; white-space: normal; font-size: 46px; line-height: 1.12; color: var(--white); }
@@ -241,31 +248,43 @@ table.credits { width: 100%; border-collapse: collapse; font-size: 14px; }
 .agenda-hl, .phase-hl { position: absolute; inset: 0; background: var(--tint); border-left: 6px solid var(--orange); }
 .agenda li > :not(.agenda-hl), .phase > :not(.phase-hl) { position: relative; }
 
-/* Key message: one big statement, then three short facts */
+/* Key message: billboard hero statement + icon pills (plus .statement/.facts for full-photo pages) */
 .statement { position: relative; padding-left: 70px; font: bold 38px/1.25 Arial, sans-serif !important; color: var(--navy) !important; max-width: 1000px; }
 .statement::before { content: "\201C"; position: absolute; left: 0; top: -18px; font: bold 110px/1 Georgia, serif; color: var(--orange); }
 .slide.dark .statement { color: var(--white) !important; }
 .facts { position: absolute; left: 70px; bottom: 30px; width: 1060px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
 .fact { border-top: 3px solid var(--orange); padding-top: 16px; display: grid; grid-template-columns: 50px 1fr; }
+.km-hero { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; height: 430px; }
+.km-hero-rule { width: 84px; height: 5px; background: var(--navy); margin: 0 auto 28px; }
+.km-hero-text { font: bold 52px/1.18 Arial, sans-serif !important; color: var(--navy) !important; max-width: 960px; margin: 0 0 42px !important; }
+.km-hero-pills { display: flex; gap: 18px; justify-content: center; }
+.km-hero-pill { display: inline-flex; align-items: center; gap: 10px; background: var(--white); color: var(--navy) !important; font: bold 16px/1 Arial, sans-serif; padding: 14px 22px; border-radius: 6px; box-shadow: 0 2px 8px rgba(34,48,65,.12); }
+.km-hero-pill .icon { width: 20px; height: 20px; color: var(--navy) !important; }
 
-/* Stat grid: icon, a number that counts up, one line */
-.statgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px 48px; }
-.statbox .icon { margin-bottom: 10px; }
-.statbox .num { font: bold 62px/1 Arial, sans-serif; color: var(--navy); letter-spacing: -.02em; }
-.statbox .num small { font-size: 32px; }
-.statbox .num.hl { color: var(--orange); }
-.statbox p { margin-top: 8px !important; }
+/* Stat grid (max 3 numbers): asymmetric 1 hero + 2 supporting cards */
+.stat-asym { display: grid; grid-template-columns: 670px 1fr; gap: 28px; height: 390px; }
+.stat-hero { background: var(--navy); border-radius: 6px; padding: 34px 38px; border-top: 6px solid var(--orange); display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 6px 20px rgba(34,48,65,.14); }
+.stat-hero-top { display: flex; justify-content: space-between; align-items: center; }
+.stat-delta { font: bold 13px/1 Arial, sans-serif; padding: 6px 10px; border-radius: 4px; background: rgba(243,154,36,.18); color: var(--orange); }
+.stat-num { font: bold 56px/1 Arial, sans-serif; color: var(--navy); letter-spacing: -.03em; }
+.stat-num small { font-size: 30px; }
+.stat-hero .stat-num { font-size: 96px; color: var(--orange); margin: 0; }
+.stat-hero .stat-num small { font-size: 42px; }
+.stat-hero .title { font-size: 24px; color: var(--white) !important; margin: 8px 0 0 !important; }
+.stat-stack { display: grid; grid-template-rows: 1fr 1fr; gap: 24px; }
+.stat-mini { background: var(--white); border-radius: 6px; padding: 24px 28px; border-left: 5px solid var(--navy); display: flex; align-items: center; gap: 24px; box-shadow: 0 2px 8px rgba(34,48,65,.06); }
+.stat-mini .stat-num { min-width: 150px; }
 
-/* Chevron banner: a process told left to right */
-.chevrons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-.chev-head { height: 92px; box-sizing: border-box; display: flex; align-items: center; padding: 0 44px 0 40px; background: var(--navy); color: var(--white); font: bold 19px/1.25 Arial, sans-serif;
-  clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 50%, calc(100% - 26px) 100%, 0 100%, 26px 50%); }
-.chevrons > div:first-child .chev-head { padding-left: 24px; clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 50%, calc(100% - 26px) 100%, 0 100%); }
-.chev-head.hl { background: var(--orange); }
-.chev-body { padding: 22px 26px 0 28px; }
-.chev-body p { margin-bottom: 12px !important; }
-.chev-body b { color: var(--navy); }
-.bottomline { position: absolute; left: 0; bottom: 34px; width: 1192px; border-top: 1.5px solid var(--navy); padding-top: 16px; text-align: center; font: bold 20px/1.2 Arial, sans-serif !important; color: var(--navy) !important; }
+/* Process track: connected milestone nodes + scannable deliverable cards */
+.track-wrap { position: relative; height: 420px; }
+.track-cards { position: absolute; left: 0; top: 150px; width: 1192px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.track-card { background: var(--white); border-radius: 6px; padding: 22px 22px 18px; border-top: 4px solid var(--navy); display: flex; flex-direction: column; justify-content: space-between; height: 250px; box-sizing: border-box; box-shadow: 0 2px 8px rgba(34,48,65,.06); }
+.track-card.hl { border-top-color: var(--orange); box-shadow: 0 4px 14px rgba(243,154,36,.18); }
+.track-card .title { font-size: 19px; margin: 0 0 14px !important; }
+.track-chips { display: flex; flex-direction: column; gap: 8px; }
+.track-chip { font: 15px/1.25 Arial, sans-serif; color: var(--slate); background: var(--panel); padding: 8px 12px; border-radius: 4px; }
+.track-out { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--rule); font: bold 13px/1 Arial, sans-serif; color: var(--navy); letter-spacing: .03em; }
+.track-out span { color: var(--orange); margin-right: 6px; }
 
 /* Cycle: steps round a ring, with a phase list beside it */
 .phases { position: absolute; left: 640px; top: 20px; width: 552px; }
@@ -297,7 +316,7 @@ table.credits { width: 100%; border-collapse: collapse; font-size: 14px; }
 
 /* Two columns: question on a tinted left column, answer on the right */
 .twocol { position: relative; }
-.twocol::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 400px; background: var(--panel); }
+.twocol::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 400px; background: var(--white); }
 .tc-row { position: relative; display: grid; grid-template-columns: 400px 1fr; border-bottom: 1px solid var(--rule); }
 .tc-row > * { padding: 16px 26px; margin: 0 !important; }
 .tc-row.head > * { font: bold 26px/1.15 Arial, sans-serif !important; color: var(--navy) !important; padding-top: 22px; padding-bottom: 18px; }
@@ -310,13 +329,13 @@ table.credits { width: 100%; border-collapse: collapse; font-size: 14px; }
 .ask .meta { font-size: 15px !important; color: var(--grey) !important; margin: 0 !important; }
 .ask-head { display: grid; grid-template-columns: 80px 1fr 220px 160px; padding-bottom: 10px; border-bottom: 1.5px solid var(--orange); font: bold 12px/1 Arial, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--grey); }
 
-/* ---- Chunks: anything with data-step="n" appears on the nth click ---- */
-[data-step] { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
-[data-step].on { opacity: 1; transform: none; }
-[data-step][data-anim="fade"] { transform: none; }
-[data-step][data-anim="left"] { transform: translateX(-28px); }
-[data-step][data-anim="zoom"] { transform: scale(.94); }
-[data-step][data-anim].on { transform: none; }
+/* ---- Chunks: anything with data-step="n" appears on the nth click, crisply, with no fade ----
+   Charts and diagrams inside a chunk still draw, grow or count up (motion helpers below).
+   data-anim="zoom" is the one optional entrance, for a diagram accent only. */
+[data-step] { visibility: hidden; opacity: 0; transition: none; }
+[data-step].on { visibility: visible; opacity: 1; }
+[data-step][data-anim="zoom"] { transform: scale(.94); transition: opacity .35s ease, transform .35s ease; }
+[data-step][data-anim="zoom"].on { transform: none; }
 svg [data-step] { transform-box: fill-box; transform-origin: center; }
 
 /* ---- Motion helpers: they run when their chunk (or slide) appears ---- */
@@ -332,8 +351,11 @@ svg [data-step] { transform-box: fill-box; transform-origin: center; }
 @keyframes flow { to { stroke-dashoffset: -14; } }
 .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 2.2s ease-in-out infinite; }
 @keyframes pulse { 50% { transform: scale(1.35); opacity: .55; } }
+.bob { transform-box: fill-box; animation: bob 3s ease-in-out infinite; animation-delay: var(--d, 0s); }
+@keyframes bob { 50% { transform: translateY(-6px); } }
 
-/* ---- Cover loops: they run for as long as the cover is on screen ---- */
+/* ---- Perpetual loops (flow, pulse, bob, loop-draw, kb): they run for as long as their slide is on screen.
+   Use them on any slide where calm, repeating motion explains a concept (data flowing, a live point, a cycle). ---- */
 .loop-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: loop-draw 9s ease-in-out infinite; animation-delay: var(--d, 0s); }
 @keyframes loop-draw { 0% { stroke-dashoffset: 1; opacity: 1; } 35% { stroke-dashoffset: 0; } 82% { stroke-dashoffset: 0; opacity: 1; } 96%, 100% { stroke-dashoffset: 0; opacity: 0; } }
 .kb { animation: kb 20s ease-in-out infinite alternate; transform-origin: 60% 50%; }
@@ -341,12 +363,13 @@ svg [data-step] { transform-box: fill-box; transform-origin: center; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+  .flow, .pulse, .bob, .loop-draw, .kb { animation: none !important; }
   .loop-draw { stroke-dashoffset: 0; }
 }
 
 /* ---- Authoring check mode: every slide fully built so it can be measured ---- */
 body.checking .slide { display: block; animation: none; }
-body.checking [data-step] { opacity: 1; transform: none; transition: none; }
+body.checking [data-step] { visibility: visible; opacity: 1; transform: none; transition: none; }
 #issues { position: fixed; top: 0; left: 0; right: 0; background: #b00020; color: #fff; font: 13px/1.4 monospace; padding: 8px 12px; white-space: pre-wrap; z-index: 30; }
 
 /* ---- Print / PDF: one page per slide, every chunk shown ---- */
@@ -358,7 +381,7 @@ body.checking [data-step] { opacity: 1; transform: none; transition: none; }
   #deck { position: static; transform: none !important; height: auto; }
   .slide { display: block !important; position: relative; width: 1280px; height: 720px; break-after: page; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  [data-step] { opacity: 1 !important; transform: none !important; }
+  [data-step] { visibility: visible !important; opacity: 1 !important; transform: none !important; }
   .draw, .loop-draw, .ring { stroke-dashoffset: 0 !important; opacity: 1 !important; }
   .bar, .barh { transform: none !important; }
 }
@@ -415,84 +438,278 @@ body.checking [data-step] { opacity: 1; transform: none; transition: none; }
 </section>
 
 <!-- ===================================================================================
-     LAYOUT GALLERY. This is not a storyline: each slide shows one layout and one page background.
-     Pick the layouts a deck needs, copy them, and follow the running order in SKILL.md.
-     The section label (data-label) names the layout; a real deck uses its own section names.
+     EXAMPLE SLIDES: a layout catalogue, sorted by visual priority (most visual, least text first):
+     Charts -> Frameworks -> Numbers -> Process -> Closers. Not a storyline or a slide order to copy.
+     For every slide in your deck, prefer charts and geometric diagrams over text-heavy layouts,
+     and never use the same layout on two content slides in a row.
+     Every deck keeps: cover, agenda right after it, a divider before each section, and grey, navy and orange pages.
      =================================================================================== -->
 
-<!-- ============ AGENDA on a split page: title in the navy panel, current item lit ============ -->
-<section class="slide split" data-section="Openers" data-label="Agenda">
+<!-- ============ AGENDA (mandatory, right after the cover): 3 to 5 points, the current one lit, all visible on arrival ============ -->
+<section class="slide split" data-label="Agenda">
   <h2 class="headline">Today's discussion</h2>
   <div class="panel-art"><img src="photos/solar-farm.jpg" alt="Solar farm"></div>
   <div class="content">
     <ol class="agenda">
-      <li data-step="1" style="transition-delay:0s"><span class="no">1</span><span>Where the evening peak is heading</span></li>
-      <li class="now" data-step="1" style="transition-delay:.08s"><span class="agenda-hl" data-step="2" data-anim="left"></span><span class="no">2</span><span>What the new model changes</span></li>
-      <li data-step="1" style="transition-delay:.16s"><span class="no">3</span><span>Results on the hardest days</span></li>
-      <li data-step="1" style="transition-delay:.24s"><span class="no">4</span><span>Options and their cost</span></li>
-      <li data-step="1" style="transition-delay:.32s"><span class="no">5</span><span>Decisions for today</span></li>
+      <li><span class="no">1</span><span>Where the evening peak is heading</span></li>
+      <li class="now"><span class="agenda-hl"></span><span class="no">2</span><span>What the new model changes</span></li>
+      <li><span class="no">3</span><span>Options and decisions for today</span></li>
     </ol>
   </div>
 </section>
 
-<!-- ============ SECTION DIVIDER on a navy page ============ -->
-<section class="slide dark divider" data-section="Openers" data-label="Section divider">
-  <svg class="divider-lines" width="560" height="720" viewBox="0 0 560 720" aria-hidden="true">
-    <path class="draw" pathLength="1" fill="none" stroke="#F39A24" stroke-width="3" d="M560 120C420 180 380 300 300 360S120 470 0 560"/>
-    <path class="draw" pathLength="1" style="--d:.3s" fill="none" stroke="#EEECEC" stroke-opacity=".5" stroke-width="2" d="M560 200C440 250 400 360 320 420S140 520 0 610"/>
-    <path class="flow" fill="none" stroke="#7C858F" stroke-width="2" d="M560 40C410 110 360 240 280 300S100 400 0 500"/>
-  </svg>
-  <p class="divider-no">02</p>
-  <h2 class="headline">What the new model changes</h2>
+<!-- ============ LAYOUT C, EXHIBIT: one exhibit + big callout number ============ -->
+<section class="slide" data-section="Charts" data-label="Exhibit and callout">
+  <h2 class="headline">Weather inputs deliver most of the gain</h2>
   <div class="content">
-    <p data-step="1" style="font-size:22px; max-width:640px">A navy page marks a new part of the deck. Keep it to a number, a title and one line.</p>
-  </div>
-</section>
-
-<!-- ============ KEY MESSAGE on a grey page: one statement, then three facts ============ -->
-<section class="slide grey" data-section="Openers" data-label="Key message">
-  <h2 class="headline">One message the audience should remember</h2>
-  <div class="content">
-    <p class="statement" data-step="1">Solar has moved the hardest hour of the day from noon to the evening, and our forecasts have to move with it.</p>
-    <div class="facts">
-      <div class="fact" data-step="2" style="transition-delay:0s"><svg class="icon" viewBox="0 0 24 24"><use href="#i-sun"/></svg><div><p class="title">Midday is easy</p><p>Solar covers most daytime load.</p></div></div>
-      <div class="fact" data-step="2" style="transition-delay:.1s"><svg class="icon" viewBox="0 0 24 24"><use href="#i-ramp"/></svg><div><p class="title">Evenings are steep</p><p>Load climbs as solar fades.</p></div></div>
-      <div class="fact" data-step="2" style="transition-delay:.2s"><svg class="icon" viewBox="0 0 24 24"><use href="#i-target"/></svg><div><p class="title">Errors cost most then</p><p>The peak sets network limits.</p></div></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ PHOTO + POINTS (layout D): "photo framed" adds the orange block ============ -->
-<section class="slide" data-section="Openers" data-label="Photo and points">
-  <h2 class="headline">Rooftop solar now shapes the evening peak</h2>
-  <div class="content"><div class="ctx">
-    <figure class="photo framed" data-step="1" data-anim="fade"><img src="photos/panels.jpg" alt="Rows of solar panels"><figcaption>Photo: NASA / Frank Michaux, public domain</figcaption></figure>
-    <div>
-      <div class="point" data-step="2"><span class="point-n">1</span><svg class="icon" viewBox="0 0 24 24"><use href="#i-sun"/></svg><div><p class="title">Midday demand keeps falling</p><p>Rooftop solar meets more of the daytime load.</p></div></div>
-      <div class="point" data-step="3"><span class="point-n">2</span><svg class="icon" viewBox="0 0 24 24"><use href="#i-ramp"/></svg><div><p class="title">Evening ramps are steeper</p><p>Load climbs fast as solar drops away.</p></div></div>
-      <div class="point" data-step="4"><span class="point-n">3</span><svg class="icon" viewBox="0 0 24 24"><use href="#i-flag"/></svg><div><p class="title">Forecasts have to follow</p><p>Net-load models need weather and solar uptake.</p></div></div>
-    </div>
-  </div></div>
-</section>
-
-<!-- ============ STAT GRID: six numbers that count up ============ -->
-<section class="slide" data-section="Numbers" data-label="Stat grid">
-  <h2 class="headline">Six numbers that frame the problem</h2>
-  <div class="content">
-    <div class="statgrid">
-      <div class="statbox" data-step="1"><svg class="icon" viewBox="0 0 24 24"><use href="#i-home"/></svg><div class="num"><span class="count">34</span><small>%</small></div><p>of homes have rooftop solar</p></div>
-      <div class="statbox" data-step="1" style="transition-delay:.1s"><svg class="icon" viewBox="0 0 24 24"><use href="#i-sun"/></svg><div class="num"><span class="count">7.1</span><small>kW</small></div><p>average size of a new system</p></div>
-      <div class="statbox" data-step="1" style="transition-delay:.2s"><svg class="icon" viewBox="0 0 24 24"><use href="#i-db"/></svg><div class="num"><span class="count">48</span></div><p>readings per meter per day</p></div>
-      <div class="statbox" data-step="2"><svg class="icon" viewBox="0 0 24 24"><use href="#i-people"/></svg><div class="num"><span class="count">120</span><small>k</small></div><p>smart meters in the sample</p></div>
-      <div class="statbox" data-step="2" style="transition-delay:.1s"><svg class="icon" viewBox="0 0 24 24"><use href="#i-ramp"/></svg><div class="num hl"><span class="count">0.9</span><small>kW</small></div><p>evening ramp per home</p></div>
-      <div class="statbox" data-step="2" style="transition-delay:.2s"><svg class="icon" viewBox="0 0 24 24"><use href="#i-bolt"/></svg><div class="num"><span class="count">6</span><small>pm</small></div><p>new time of the daily peak</p></div>
+    <div class="exhibit-head"><p class="exhibit-no">Exhibit 1</p><p class="exhibit-title">Error reduction by input added, percentage points</p><span class="sticker">Preliminary</span></div>
+    <svg style="position:absolute; left:0; top:70px" width="1192" height="380" viewBox="0 0 1192 380">
+      <line x1="170" y1="14" x2="170" y2="366" stroke="#7C858F" stroke-width="1"/>
+      <g data-step="1">
+        <text x="150" y="66" text-anchor="end" font-size="18" font-weight="bold" fill="#223041">Weather</text><rect class="barh" x="170" y="34" width="450" height="52" fill="#F39A24" style="--d:0s"/><text x="634" y="67" font-size="20" font-weight="bold" fill="#223041">18</text>
+        <text x="150" y="158" text-anchor="end" font-size="18" font-weight="bold" fill="#223041">+ Calendar</text><rect class="barh" x="170" y="126" width="225" height="52" fill="#7C858F" style="--d:.12s"/><text x="409" y="159" font-size="20" font-weight="bold" fill="#223041">9</text>
+        <text x="150" y="250" text-anchor="end" font-size="18" font-weight="bold" fill="#223041">+ Holidays</text><rect class="barh" x="170" y="218" width="100" height="52" fill="#7C858F" style="--d:.24s"/><text x="284" y="251" font-size="20" font-weight="bold" fill="#223041">4</text>
+        <text x="150" y="342" text-anchor="end" font-size="18" font-weight="bold" fill="#223041">+ Lags</text><rect class="barh" x="170" y="310" width="75" height="52" fill="#7C858F" style="--d:.36s"/><text x="259" y="343" font-size="20" font-weight="bold" fill="#223041">3</text>
+      </g>
+      <g data-step="2">
+        <circle cx="672" cy="60" r="4" fill="#223041"/>
+        <path class="draw" pathLength="1" d="M672 60H884" fill="none" stroke="#223041" stroke-width="1.5"/>
+      </g>
+    </svg>
+    <div class="callout" style="top:70px" data-step="2">
+      <div class="huge hl"><span class="count">18</span><small>pts</small></div>
+      <p class="lead">of the 34-point gain comes from weather alone</p>
+      <div class="callout-note" data-step="3"><p class="label">So what</p>
+        <p>Get weather inputs right first; the rest add little.</p></div>
     </div>
     <p class="source">Source: illustrative numbers for the template.</p>
   </div>
 </section>
 
-<!-- ============ PROGRESS RINGS on a grey page ============ -->
-<section class="slide grey" data-section="Numbers" data-label="Progress rings">
+<!-- ============ LINE CHART with a highlighted band and a side callout ============ -->
+<section class="slide" data-section="Charts" data-label="Line chart">
+  <h2 class="headline">The evening ramp is now twice as steep</h2>
+  <div class="content">
+    <div class="legend"><span><i style="background:#7C858F"></i>2020</span><span><i style="background:#223041"></i>2025</span></div>
+    <svg width="840" height="440" viewBox="0 0 840 440" style="position:absolute; left:0; top:24px">
+      <g data-step="3"><rect x="560" y="60" width="120" height="300" fill="#F6E5D0"/><text x="620" y="52" text-anchor="middle" font-size="14" font-weight="bold" fill="#F39A24">Evening ramp</text></g>
+      <g stroke="#E3E1E1" stroke-width="1"><path d="M80 260H800M80 160H800M80 60H800"/></g>
+      <line x1="80" y1="360" x2="800" y2="360" stroke="#223041" stroke-width="1.3"/>
+      <g font-size="13" fill="#7C858F" text-anchor="end"><text x="70" y="364">0</text><text x="70" y="264">0.4</text><text x="70" y="164">0.8</text><text x="70" y="64">1.2</text></g>
+      <g font-size="13" fill="#7C858F" text-anchor="middle"><text x="80" y="382">00:00</text><text x="260" y="382">06:00</text><text x="440" y="382">12:00</text><text x="620" y="382">18:00</text><text x="800" y="382">24:00</text></g>
+      <text transform="translate(22 210) rotate(-90)" text-anchor="middle" font-size="13" fill="#7C858F">Net load (kW per home)</text>
+      <text x="440" y="412" text-anchor="middle" font-size="13" fill="#7C858F">Time of day</text>
+      <path data-step="1" class="draw" pathLength="1" fill="none" stroke="#7C858F" stroke-width="3" d="M80 222C100 227 165 255 200 248C235 240 260 187 290 180C320 173 350 198 380 205C410 212 440 227 470 222C500 218 530 199 560 180C590 161 620 112 650 110C680 108 715 152 740 170C765 188 790 208 800 215"/>
+      <g data-step="2"><path class="draw" pathLength="1" fill="none" stroke="#223041" stroke-width="3.5" d="M80 222C100 227 165 252 200 248C235 243 260 190 290 195C320 200 350 261 380 280C410 299 440 316 470 310C500 304 530 282 560 245C590 208 620 99 650 85C680 71 715 138 740 160C765 182 790 206 800 215"/></g>
+      <g data-step="3"><circle cx="470" cy="310" r="5" fill="#223041"/><text x="470" y="340" text-anchor="middle" font-size="13" fill="#566272">Midday low</text><circle class="pulse" cx="650" cy="85" r="6" fill="#F39A24"/></g>
+    </svg>
+    <div class="chart-side" data-step="4">
+      <div class="huge hl"><span class="count">0.9</span><small>kW</small></div>
+      <p class="lead">rise per home from 16:00 to 19:00, up from 0.4 kW</p>
+      <div class="callout-note"><p class="label">So what</p><p>Forecast error at 18:00 now matters more than at noon.</p></div>
+    </div>
+    <p class="source">Source: illustrative curves for the template.</p>
+  </div>
+</section>
+
+<!-- ============ 2x2 MATRIX with sized bubbles ============ -->
+<section class="slide" data-section="Frameworks" data-label="2x2 matrix">
+  <h2 class="headline">Two quick wins stand out from six ideas</h2>
+  <div class="content">
+    <svg width="780" height="470" viewBox="0 0 780 470" style="position:absolute; left:0; top:0">
+      <g data-step="1">
+        <rect x="90" y="20" width="330" height="195" fill="#F6E5D0"/>
+        <rect x="90" y="20" width="660" height="390" fill="none" stroke="#E3E1E1"/>
+        <path class="draw" pathLength="1" d="M420 20V410M90 215H750" stroke="#7C858F" stroke-width="1.3" fill="none"/>
+        <g font-size="12" font-weight="bold" letter-spacing="1" fill="#7C858F"><text x="106" y="44" fill="#F39A24">QUICK WINS</text><text x="734" y="44" text-anchor="end">BIG BETS</text><text x="106" y="398">FILL-INS</text><text x="734" y="398" text-anchor="end">MONEY PITS</text></g>
+        <g font-size="13" fill="#7C858F"><text x="90" y="430">Low</text><text x="750" y="430" text-anchor="end">High</text><text x="420" y="458" text-anchor="middle">Effort to deliver</text>
+          <text x="80" y="410" text-anchor="end">Low</text><text x="80" y="30" text-anchor="end">High</text><text transform="translate(40 215) rotate(-90)" text-anchor="middle">Expected impact</text></g>
+      </g>
+      <g data-step="2" data-anim="zoom" style="transition-delay:0s"><circle cx="230" cy="92" r="30" fill="#F39A24"/><text x="230" y="142" text-anchor="middle" font-size="14" font-weight="bold" fill="#223041">Net-load model</text></g>
+      <g data-step="2" data-anim="zoom" style="transition-delay:.08s"><circle cx="335" cy="160" r="20" fill="#F39A24"/><text x="335" y="196" text-anchor="middle" font-size="14" font-weight="bold" fill="#223041">Weather feed</text></g>
+      <g data-step="2" data-anim="zoom" style="transition-delay:.16s"><circle cx="570" cy="90" r="34" fill="#223041"/></g>
+      <g data-step="2" data-anim="zoom" style="transition-delay:.24s"><circle cx="650" cy="175" r="18" fill="#223041"/></g>
+      <g data-step="2" data-anim="zoom" style="transition-delay:.32s"><circle cx="200" cy="320" r="16" fill="#7C858F"/></g>
+      <g data-step="2" data-anim="zoom" style="transition-delay:.4s"><circle cx="600" cy="330" r="24" fill="#7C858F"/></g>
+    </svg>
+    <div class="matrix-side" data-step="3">
+      <p class="label">Bubble size = cost</p>
+      <p class="emph">Start with the net-load model and the weather feed.</p>
+      <p>Both sit in the top-left: high impact for little effort. The big bets wait for the pilot result.</p>
+    </div>
+    <p class="source">Source: illustrative scoring for the template.</p>
+  </div>
+</section>
+
+<!-- ============ PYRAMID: governing thought, key line, support ============ -->
+<section class="slide" data-section="Frameworks" data-label="Pyramid">
+  <h2 class="headline">Lead with the answer, then the reasons</h2>
+  <div class="content">
+    <svg width="810" height="480" viewBox="0 0 810 480" style="position:absolute; left:0; top:0">
+      <path d="M540 10L280 470H800Z" fill="#FFFFFF"/>
+      <g stroke="#E3E1E1" stroke-width="1"><path d="M0 215H250M0 345H250"/></g>
+      <g data-step="1">
+        <text x="0" y="145" font-size="20" font-weight="bold" fill="#223041">Governing thought</text><text x="0" y="170" font-size="14" fill="#7C858F">The answer, in one line</text>
+        <rect class="bar" x="490" y="110" width="100" height="80" fill="#223041"/>
+      </g>
+      <g data-step="2">
+        <text x="0" y="275" font-size="20" font-weight="bold" fill="#223041">Key line</text><text x="0" y="300" font-size="14" fill="#7C858F">Why the answer is true</text>
+        <rect class="bar" x="420" y="240" width="70" height="80" fill="#566272" style="--d:0s"/><rect class="bar" x="505" y="240" width="70" height="80" fill="#566272" style="--d:.1s"/><rect class="bar" x="590" y="240" width="70" height="80" fill="#566272" style="--d:.2s"/>
+      </g>
+      <g data-step="3" fill="#F39A24">
+        <text x="0" y="395" font-size="20" font-weight="bold" fill="#223041">Support</text><text x="0" y="420" font-size="14" fill="#7C858F">Data and facts</text>
+        <rect class="bar" x="414" y="360" width="22" height="80" style="--d:0s"/><rect class="bar" x="444" y="360" width="22" height="80" style="--d:.05s"/><rect class="bar" x="474" y="360" width="22" height="80" style="--d:.1s"/>
+        <rect class="bar" x="499" y="360" width="22" height="80" style="--d:.15s"/><rect class="bar" x="529" y="360" width="22" height="80" style="--d:.2s"/><rect class="bar" x="559" y="360" width="22" height="80" style="--d:.25s"/>
+        <rect class="bar" x="584" y="360" width="22" height="80" style="--d:.3s"/><rect class="bar" x="614" y="360" width="22" height="80" style="--d:.35s"/><rect class="bar" x="644" y="360" width="22" height="80" style="--d:.4s"/>
+      </g>
+    </svg>
+    <div class="card pyr-card" data-step="4">
+      <p class="label">A good pyramid has</p>
+      <ul><li>One answer at the top</li><li>One idea per box</li><li>Boxes on a level that do not overlap</li><li>Reasons in a logical order</li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAYOUT B, STORYLINE: tracker + issue tree + Harvey balls + takeaway bar ============ -->
+<section class="slide" data-section="Frameworks" data-label="Storyline">
+  <h2 class="headline">Weather-only is the safest next test</h2>
+  <div class="content">
+    <div class="tracker"><span>Question</span><span class="on">Options</span><span>Evidence</span><span>Next steps</span><em class="sticker">Preliminary</em></div>
+    <svg class="tracker-body" width="1192" height="350" viewBox="0 0 1192 350">
+      <text x="1060" y="14" text-anchor="middle" font-size="13" font-weight="bold" fill="#7C858F" letter-spacing="1">CONFIDENCE</text>
+      <g data-step="1">
+        <rect x="0" y="130" width="250" height="110" rx="4" fill="#223041"/>
+        <text x="125" y="178" text-anchor="middle" font-size="18" font-weight="bold" fill="#EEECEC">Which inputs should</text>
+        <text x="125" y="202" text-anchor="middle" font-size="18" font-weight="bold" fill="#EEECEC">the next test add?</text>
+        <path d="M250 185H290" stroke="#223041" stroke-width="1.5"/>
+      </g>
+      <g data-step="2">
+        <path class="draw" pathLength="1" d="M290 185V70H330" fill="none" stroke="#223041" stroke-width="1.5"/>
+        <rect x="330" y="30" width="600" height="80" rx="4" fill="#FFFFFF"/>
+        <circle cx="368" cy="70" r="16" fill="none" stroke="#F39A24" stroke-width="2"/>
+        <text x="368" y="76" text-anchor="middle" font-size="17" font-weight="bold" fill="#F39A24">1</text>
+        <text x="404" y="64" font-size="18" font-weight="bold" fill="#223041">Weather only</text>
+        <text x="404" y="88" font-size="15" fill="#566272">Smallest change and quick to run</text>
+        <circle cx="1060" cy="70" r="16" fill="#223041"/>
+        <text x="1088" y="76" font-size="16" fill="#566272">High</text>
+      </g>
+      <g data-step="3">
+        <path class="draw" pathLength="1" d="M290 185H330" fill="none" stroke="#223041" stroke-width="1.5"/>
+        <rect x="330" y="145" width="600" height="80" rx="4" fill="#FFFFFF"/>
+        <circle cx="368" cy="185" r="16" fill="none" stroke="#F39A24" stroke-width="2"/>
+        <text x="368" y="191" text-anchor="middle" font-size="17" font-weight="bold" fill="#F39A24">2</text>
+        <text x="404" y="179" font-size="18" font-weight="bold" fill="#223041">Weather and calendar</text>
+        <text x="404" y="203" font-size="15" fill="#566272">Moderate change; needs a holiday list</text>
+        <circle cx="1060" cy="185" r="16" fill="#FFFFFF" stroke="#223041" stroke-width="1.5"/>
+        <path d="M1060 185V169A16 16 0 0 1 1060 201Z" fill="#223041"/>
+        <text x="1088" y="191" font-size="16" fill="#566272">Medium</text>
+      </g>
+      <g data-step="4">
+        <path class="draw" pathLength="1" d="M290 185V300H330" fill="none" stroke="#223041" stroke-width="1.5"/>
+        <rect x="330" y="260" width="600" height="80" rx="4" fill="#FFFFFF"/>
+        <circle cx="368" cy="300" r="16" fill="none" stroke="#F39A24" stroke-width="2"/>
+        <text x="368" y="306" text-anchor="middle" font-size="17" font-weight="bold" fill="#F39A24">3</text>
+        <text x="404" y="294" font-size="18" font-weight="bold" fill="#223041">All candidate inputs</text>
+        <text x="404" y="318" font-size="15" fill="#566272">Largest change and hardest to explain</text>
+        <circle cx="1060" cy="300" r="16" fill="#FFFFFF" stroke="#223041" stroke-width="1.5"/>
+        <path d="M1060 300V284A16 16 0 0 1 1076 300Z" fill="#223041"/>
+        <text x="1088" y="306" font-size="16" fill="#566272">Low</text>
+      </g>
+    </svg>
+    <div class="takeaway" data-step="5"><span>Takeaway</span><p>Test weather first; add calendar inputs only if error stays high.</p></div>
+    <p class="source">Source: illustrative options for the template.</p>
+  </div>
+</section>
+
+<!-- ============ LAYOUT E, OPTIONS on a white page: three cards with Harvey balls ============ -->
+<section class="slide white" data-section="Frameworks" data-label="Options">
+  <h2 class="headline">Option B gives the best return for effort</h2>
+  <div class="content">
+    <div class="opts">
+      <div class="opt card" data-step="1"><p class="label">Option A</p><p class="title">Tune today's model</p><p>Add solar uptake as a feature.</p>
+        <div class="opt-row"><span>Accuracy gain</span><svg class="harvey" viewBox="0 0 20 20"><use href="#h2"/></svg></div>
+        <div class="opt-row"><span>Effort</span><svg class="harvey" viewBox="0 0 20 20"><use href="#h2"/></svg></div>
+        <div class="opt-row"><span>Time to value</span><svg class="harvey" viewBox="0 0 20 20"><use href="#h8"/></svg></div></div>
+      <div class="opt card hl" data-step="2"><span class="sticker">Recommended</span><p class="label">Option B</p><p class="title">Net-load model</p><p>Model load and solar separately.</p>
+        <div class="opt-row"><span>Accuracy gain</span><svg class="harvey" viewBox="0 0 20 20"><use href="#h6"/></svg></div>
+        <div class="opt-row"><span>Effort</span><svg class="harvey" viewBox="0 0 20 20"><use href="#h4"/></svg></div>
+        <div class="opt-row"><span>Time to value</span><svg class="harvey" viewBox="0 0 20 20"><use href="#h6"/></svg></div></div>
+      <div class="opt card" data-step="3"><p class="label">Option C</p><p class="title">Full rebuild</p><p>New pipeline and new features.</p>
+        <div class="opt-row"><span>Accuracy gain</span><svg class="harvey" viewBox="0 0 20 20"><use href="#h8"/></svg></div>
+        <div class="opt-row"><span>Effort</span><svg class="harvey" viewBox="0 0 20 20"><use href="#h8"/></svg></div>
+        <div class="opt-row"><span>Time to value</span><svg class="harvey" viewBox="0 0 20 20"><use href="#h2"/></svg></div></div>
+    </div>
+    <div class="takeaway" data-step="4"><span>Takeaway</span><p>B gets most of the gain for half the effort of C.</p></div>
+  </div>
+</section>
+
+<!-- ============ LAYOUT A, TWO-PART: list (or one chart) + navy so-what sidebar ============ -->
+<section class="slide" data-section="Frameworks" data-label="Two-part and so what">
+  <h2 class="headline">Cloud cover drives most of the error</h2>
+  <div class="content">
+    <div class="part-main">
+      <div class="part-head"><p>Where the remaining forecast error comes from</p><span class="sticker">Preliminary</span></div>
+      <div class="point" data-step="1"><span class="point-n">1</span><svg class="icon" viewBox="0 0 24 24"><use href="#i-alert"/></svg><div><p class="title">Cloudy days carry most error</p><p>Variable cloud is the hardest case to predict.</p></div></div>
+      <div class="point" data-step="2"><span class="point-n">2</span><svg class="icon" viewBox="0 0 24 24"><use href="#i-ok"/></svg><div><p class="title">Calendar effects are handled</p><p>Weekday and holiday terms leave little bias.</p></div></div>
+      <div class="point" data-step="3"><span class="point-n">3</span><svg class="icon" viewBox="0 0 24 24"><use href="#i-flag"/></svg><div><p class="title">Test a cloud input next</p><p>One new feature, one controlled comparison.</p></div></div>
+    </div>
+    <aside class="sowhat" data-step="4">
+      <p class="sowhat-tag">So what</p>
+      <p class="sowhat-msg">Better cloud inputs are the biggest lever.</p>
+      <p class="sowhat-sub">Calendar terms can stay.</p>
+    </aside>
+    <p class="source">Source: illustrative text for the template.</p>
+  </div>
+</section>
+
+<!-- ============ TWO COLUMNS: question on a tinted column, answer on the right ============ -->
+<section class="slide" data-section="Frameworks" data-label="Two columns">
+  <h2 class="headline">What the pilot does, and what it gives us</h2>
+  <div class="content">
+    <div class="twocol">
+      <div class="tc-row head"><p>What we do</p><p>What it gives us</p></div>
+      <div class="tc-row" data-step="1"><p class="title">Forecast net load each day</p><p>An early warning for steep evenings.</p></div>
+      <div class="tc-row" data-step="2"><p class="title">Back-test on hard days</p><p>Proof the model holds when it matters.</p></div>
+      <div class="tc-row" data-step="3"><p class="title">Review with operations weekly</p><p>Forecasts people trust and use.</p></div>
+      <div class="tc-row" data-step="4"><p class="title">Report in April</p><p>A clear go or no-go with evidence.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STAT GRID (max 3 numbers): asymmetric 1 hero + 2 supporting cards ============ -->
+<section class="slide" data-section="Numbers" data-label="Stat grid">
+  <h2 class="headline">Three numbers frame the evening peak challenge</h2>
+  <div class="content">
+    <div class="stat-asym">
+      <div class="stat-hero" data-step="1">
+        <div class="stat-hero-top"><span class="label" style="color:var(--orange)">Key driver</span><span class="stat-delta">4&ndash;7 pm window</span></div>
+        <div>
+          <div class="stat-num"><span class="count">0.9</span><small> kW</small></div>
+          <p class="title">Evening ramp per home</p>
+        </div>
+        <svg width="594" height="90" viewBox="0 0 594 90">
+          <path fill="rgba(243,154,36,.18)" d="M0 76 C140 72 260 66 360 52 C440 38 510 14 594 10 L594 86 L0 86 Z"/>
+          <path class="draw" pathLength="1" fill="none" stroke="#F39A24" stroke-width="3.5" d="M0 76 C140 72 260 66 360 52 C440 38 510 14 594 10"/>
+          <circle class="pulse" cx="586" cy="11" r="6" fill="#F39A24"/>
+        </svg>
+      </div>
+      <div class="stat-stack">
+        <div class="stat-mini" data-step="2">
+          <div class="stat-num"><span class="count">34</span><small>%</small></div>
+          <div><p class="title">Homes with rooftop solar</p><p>120k meters in sample</p></div>
+        </div>
+        <div class="stat-mini" data-step="3">
+          <div class="stat-num"><span class="count">6</span><small> pm</small></div>
+          <div><p class="title">New daily peak hour</p><p>Shifted 4 hours later</p></div>
+        </div>
+      </div>
+    </div>
+    <p class="source">Source: illustrative numbers for the template.</p>
+  </div>
+</section>
+
+<!-- ============ PROGRESS RINGS on the default grey page ============ -->
+<section class="slide" data-section="Numbers" data-label="Progress rings">
   <h2 class="headline">Two of three targets are within reach</h2>
   <div class="content">
     <svg width="1192" height="270" viewBox="0 0 1192 270">
@@ -517,21 +734,69 @@ body.checking [data-step] { opacity: 1; transform: none; transition: none; }
       <div data-step="2"><p class="title">Model accuracy</p><p>Share of days within 5% error</p></div>
       <div data-step="3"><p class="title">Peak-day accuracy</p><p>Share of peak days within 5%</p></div>
     </div>
-    <div class="takeaway" data-step="4" data-anim="fade"><span>Takeaway</span><p>Peak days are the gap: that is where the next test goes.</p></div>
+    <div class="takeaway" data-step="4"><span>Takeaway</span><p>Peak days are the gap: that is where the next test goes.</p></div>
   </div>
 </section>
 
-<!-- ============ CHEVRON BANNER: a process left to right ============ -->
-<section class="slide" data-section="Process" data-label="Chevron process">
-  <h2 class="headline">Four steps turn data into an answer</h2>
+<!-- ============ ORANGE SECTION DIVIDER: the same divider on an orange page, navy number and text ============ -->
+<section class="slide orange divider" data-section="Process" data-label="Orange divider">
+  <svg class="divider-lines" width="560" height="720" viewBox="0 0 560 720" aria-hidden="true">
+    <path class="draw" pathLength="1" fill="none" stroke="#223041" stroke-width="3" d="M560 120C420 180 380 300 300 360S120 470 0 560"/>
+    <path class="flow" fill="none" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="2" d="M560 40C410 110 360 240 280 300S100 400 0 500"/>
+    <circle class="bob" cx="300" cy="360" r="9" fill="#223041"/>
+  </svg>
+  <p class="divider-no">03</p>
+  <h2 class="headline">How the forecast loop runs</h2>
   <div class="content">
-    <div class="chevrons">
-      <div data-step="1" data-anim="left"><div class="chev-head">Pick the questions to test</div><div class="chev-body"><p>Use the <b>branches</b> of the issue tree.</p><p>Write a <b>hypothesis</b> for each.</p></div></div>
-      <div data-step="2" data-anim="left"><div class="chev-head">Plan the data</div><div class="chev-body"><p>Find the <b>sources</b>.</p><p>Agree <b>access</b> and owners.</p></div></div>
-      <div data-step="3" data-anim="left"><div class="chev-head hl">Gather and model</div><div class="chev-body"><p>Reuse <b>existing</b> data first.</p><p>Fit the <b>simplest</b> model that could work.</p></div></div>
-      <div data-step="4" data-anim="left"><div class="chev-head">Test and refine</div><div class="chev-body"><p>Keep or <b>drop</b> each hypothesis.</p><p>Name the <b>gaps</b> left.</p></div></div>
+    <p style="font-size:22px; max-width:640px">An orange divider gives a second colour beat. Use navy text on it, never white.</p>
+  </div>
+</section>
+
+<!-- ============ PROCESS TRACK: connected milestone nodes + scannable deliverable cards ============ -->
+<section class="slide" data-section="Process" data-label="Process track">
+  <h2 class="headline">Four steps turn raw data into a tested answer</h2>
+  <div class="content">
+    <div class="track-wrap">
+      <svg width="1192" height="136" viewBox="0 0 1192 136">
+        <line x1="140" y1="68" x2="1052" y2="68" stroke="#E3E1E1" stroke-width="5"/>
+        <path class="flow" fill="none" stroke="#F39A24" stroke-width="3" d="M140 68 H1052"/>
+        <g data-step="1" transform="translate(140,68)">
+          <circle r="38" fill="#223041"/>
+          <text y="8" text-anchor="middle" font-size="22" font-weight="bold" fill="#FFFFFF">01</text>
+        </g>
+        <g data-step="2" transform="translate(444,68)">
+          <circle r="38" fill="#223041"/>
+          <text y="8" text-anchor="middle" font-size="22" font-weight="bold" fill="#FFFFFF">02</text>
+        </g>
+        <g data-step="3" transform="translate(748,68)">
+          <circle class="pulse" r="46" fill="rgba(243,154,36,.22)"/>
+          <circle r="38" fill="#F39A24"/>
+          <text y="8" text-anchor="middle" font-size="22" font-weight="bold" fill="#223041">03</text>
+        </g>
+        <g data-step="4" transform="translate(1052,68)">
+          <circle r="38" fill="#223041"/>
+          <text y="8" text-anchor="middle" font-size="22" font-weight="bold" fill="#FFFFFF">04</text>
+        </g>
+      </svg>
+      <div class="track-cards">
+        <div class="track-card" data-step="1">
+          <div><p class="title">Frame questions</p><div class="track-chips"><span class="track-chip">Issue tree branches</span><span class="track-chip">Testable hypotheses</span></div></div>
+          <div class="track-out"><span>&rarr;</span>Test list</div>
+        </div>
+        <div class="track-card" data-step="2">
+          <div><p class="title">Plan data</p><div class="track-chips"><span class="track-chip">Map sources</span><span class="track-chip">Confirm owners</span></div></div>
+          <div class="track-out"><span>&rarr;</span>Data map</div>
+        </div>
+        <div class="track-card hl" data-step="3">
+          <div><p class="title">Gather &amp; model</p><div class="track-chips"><span class="track-chip">Reuse existing data</span><span class="track-chip">Simplest baseline</span></div></div>
+          <div class="track-out"><span>&rarr;</span>Working model</div>
+        </div>
+        <div class="track-card" data-step="4">
+          <div><p class="title">Test &amp; refine</p><div class="track-chips"><span class="track-chip">Keep or drop</span><span class="track-chip">Name open gaps</span></div></div>
+          <div class="track-out"><span>&rarr;</span>Go / no-go</div>
+        </div>
+      </div>
     </div>
-    <p class="bottomline" data-step="5" data-anim="fade">Repeat as needed, but narrow the focus each time</p>
   </div>
 </section>
 
@@ -541,7 +806,7 @@ body.checking [data-step] { opacity: 1; transform: none; transition: none; }
   <div class="content">
     <svg width="560" height="490" viewBox="0 0 560 490" style="position:absolute; left:0; top:0">
       <defs><marker id="cyc-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7C858F"/></marker></defs>
-      <g data-step="1" data-anim="fade" fill="none" stroke="#7C858F" stroke-width="2" marker-end="url(#cyc-arrow)">
+      <g data-step="1" fill="none" stroke="#7C858F" stroke-width="2" marker-end="url(#cyc-arrow)">
         <path class="draw" pathLength="1" style="--d:0s" d="M302 83A170 170 0 0 1 398 139"/>
         <path class="draw" pathLength="1" style="--d:.15s" d="M431 195A170 170 0 0 1 431 305"/>
         <path class="draw" pathLength="1" style="--d:.3s" d="M398 362A170 170 0 0 1 302 417"/>
@@ -549,7 +814,7 @@ body.checking [data-step] { opacity: 1; transform: none; transition: none; }
         <path class="draw" pathLength="1" style="--d:.6s" d="M109 305A170 170 0 0 1 109 195"/>
         <path class="draw" pathLength="1" style="--d:.75s" d="M142 139A170 170 0 0 1 238 83"/>
       </g>
-      <g data-step="1" data-anim="fade" font-size="15" font-weight="bold" fill="#223041">
+      <g data-step="1" font-size="15" font-weight="bold" fill="#223041">
         <circle cx="270" cy="250" r="72" fill="#223041"/>
         <text x="270" y="246" text-anchor="middle" fill="#FFFFFF" font-size="17">Forecast</text>
         <text x="270" y="268" text-anchor="middle" fill="#FFFFFF" font-size="17">loop</text>
@@ -566,14 +831,14 @@ body.checking [data-step] { opacity: 1; transform: none; transition: none; }
         <text x="82" y="362" text-anchor="end" font-weight="normal" fill="#566272">Deploy</text>
         <text x="82" y="150" text-anchor="end" font-weight="normal" fill="#566272">Review</text>
       </g>
-      <g data-step="3" data-anim="fade">
+      <g data-step="3">
         <circle class="pulse" cx="417" cy="335" r="34" fill="#F39A24" opacity=".35"/>
         <circle cx="417" cy="335" r="26" fill="#F39A24"/><text x="417" y="341" text-anchor="middle" font-size="15" font-weight="bold" fill="#FFFFFF">3</text>
       </g>
     </svg>
     <div class="phases">
       <div class="phase dim" data-step="2"><p class="title">Prepare (steps 1 and 2)</p><p>Collect meter and weather data; clean gaps.</p></div>
-      <div class="phase" data-step="2" style="transition-delay:.1s"><span class="phase-hl" data-step="3" data-anim="left"></span><p class="title">Analyse (steps 3 and 4)</p><p>Fit the model and back-test the hard days.</p></div>
+      <div class="phase" data-step="2" style="transition-delay:.1s"><span class="phase-hl" data-step="3"></span><p class="title">Analyse (steps 3 and 4)</p><p>Fit the model and back-test the hard days.</p></div>
       <div class="phase dim" data-step="2" style="transition-delay:.2s"><p class="title">Run (steps 5 and 6)</p><p>Deploy, watch the errors, feed them back.</p></div>
     </div>
   </div>
@@ -598,226 +863,51 @@ body.checking [data-step] { opacity: 1; transform: none; transition: none; }
         <div class="tl-col" data-step="3"><p class="tl-date">Apr</p><div class="tl-gap"></div><p class="title">Report</p><p>Go or no-go.</p></div>
       </div>
     </div>
-    <div class="takeaway" data-step="4" data-anim="fade"><span>Next</span><p>Back-test results go to the steering group in two weeks.</p></div>
+    <div class="takeaway" data-step="4"><span>Next</span><p>Back-test results go to the steering group in two weeks.</p></div>
   </div>
 </section>
 
-<!-- ============ LINE CHART with a highlighted band and a side callout ============ -->
-<section class="slide" data-section="Charts" data-label="Line chart">
-  <h2 class="headline">The evening ramp is now twice as steep</h2>
+<!-- ============ SECTION DIVIDER on a navy page (mandatory before each section; "orange divider" also works) ============ -->
+<section class="slide dark divider" data-section="Closers" data-label="Section divider">
+  <svg class="divider-lines" width="560" height="720" viewBox="0 0 560 720" aria-hidden="true">
+    <path class="draw" pathLength="1" fill="none" stroke="#F39A24" stroke-width="3" d="M560 120C420 180 380 300 300 360S120 470 0 560"/>
+    <path class="draw" pathLength="1" style="--d:.3s" fill="none" stroke="#EEECEC" stroke-opacity=".5" stroke-width="2" d="M560 200C440 250 400 360 320 420S140 520 0 610"/>
+    <path class="flow" fill="none" stroke="#7C858F" stroke-width="2" d="M560 40C410 110 360 240 280 300S100 400 0 500"/>
+  </svg>
+  <p class="divider-no">02</p>
+  <h2 class="headline">What the new model changes</h2>
   <div class="content">
-    <div class="legend"><span><i style="background:#7C858F"></i>2020</span><span><i style="background:#223041"></i>2025</span></div>
-    <svg width="840" height="440" viewBox="0 0 840 440" style="position:absolute; left:0; top:24px">
-      <g data-step="3" data-anim="fade"><rect x="560" y="60" width="120" height="300" fill="#F6E5D0"/><text x="620" y="52" text-anchor="middle" font-size="14" font-weight="bold" fill="#F39A24">Evening ramp</text></g>
-      <g stroke="#E3E1E1" stroke-width="1"><path d="M80 260H800M80 160H800M80 60H800"/></g>
-      <line x1="80" y1="360" x2="800" y2="360" stroke="#223041" stroke-width="1.3"/>
-      <g font-size="13" fill="#7C858F" text-anchor="end"><text x="70" y="364">0</text><text x="70" y="264">0.4</text><text x="70" y="164">0.8</text><text x="70" y="64">1.2</text></g>
-      <g font-size="13" fill="#7C858F" text-anchor="middle"><text x="80" y="382">00:00</text><text x="260" y="382">06:00</text><text x="440" y="382">12:00</text><text x="620" y="382">18:00</text><text x="800" y="382">24:00</text></g>
-      <text transform="translate(22 210) rotate(-90)" text-anchor="middle" font-size="13" fill="#7C858F">Net load (kW per home)</text>
-      <text x="440" y="412" text-anchor="middle" font-size="13" fill="#7C858F">Time of day</text>
-      <path data-step="1" data-anim="fade" class="draw" pathLength="1" fill="none" stroke="#7C858F" stroke-width="3" d="M80 222C100 227 165 255 200 248C235 240 260 187 290 180C320 173 350 198 380 205C410 212 440 227 470 222C500 218 530 199 560 180C590 161 620 112 650 110C680 108 715 152 740 170C765 188 790 208 800 215"/>
-      <g data-step="2" data-anim="fade"><path class="draw" pathLength="1" fill="none" stroke="#223041" stroke-width="3.5" d="M80 222C100 227 165 252 200 248C235 243 260 190 290 195C320 200 350 261 380 280C410 299 440 316 470 310C500 304 530 282 560 245C590 208 620 99 650 85C680 71 715 138 740 160C765 182 790 206 800 215"/></g>
-      <g data-step="3" data-anim="fade"><circle cx="470" cy="310" r="5" fill="#223041"/><text x="470" y="340" text-anchor="middle" font-size="13" fill="#566272">Midday low</text><circle class="pulse" cx="650" cy="85" r="6" fill="#F39A24"/></g>
-    </svg>
-    <div class="chart-side" data-step="4">
-      <div class="huge hl"><span class="count">0.9</span><small>kW</small></div>
-      <p class="lead">rise per home from 16:00 to 19:00, up from 0.4 kW</p>
-      <div class="callout-note"><p class="label">So what</p><p>Forecast error at 18:00 now matters more than at noon.</p></div>
-    </div>
-    <p class="source">Source: illustrative curves for the template.</p>
+    <p style="font-size:22px; max-width:640px">A navy page marks a new part of the deck. Keep it to a number, a title and one line.</p>
   </div>
 </section>
 
-<!-- ============ LAYOUT C, EXHIBIT: one exhibit + big callout number ============ -->
-<section class="slide" data-section="Charts" data-label="Exhibit and callout">
-  <h2 class="headline">Weather inputs deliver most of the gain</h2>
+<!-- ============ KEY MESSAGE on an orange page: billboard hero + 3 icon pills. Navy text only on orange ============ -->
+<section class="slide orange" data-section="Closers" data-label="Key message">
+  <h2 class="headline">The shift that sets our forecast priorities</h2>
   <div class="content">
-    <div class="exhibit-head"><p class="exhibit-no">Exhibit 1</p><p class="exhibit-title">Error reduction by input added, percentage points</p><span class="sticker">Preliminary</span></div>
-    <svg style="position:absolute; left:0; top:70px" width="1192" height="380" viewBox="0 0 1192 380">
-      <line x1="170" y1="14" x2="170" y2="366" stroke="#7C858F" stroke-width="1"/>
-      <g data-step="1" data-anim="fade">
-        <text x="150" y="66" text-anchor="end" font-size="18" font-weight="bold" fill="#223041">Weather</text><rect class="barh" x="170" y="34" width="450" height="52" fill="#F39A24" style="--d:0s"/><text x="634" y="67" font-size="20" font-weight="bold" fill="#223041">18</text>
-        <text x="150" y="158" text-anchor="end" font-size="18" font-weight="bold" fill="#223041">+ Calendar</text><rect class="barh" x="170" y="126" width="225" height="52" fill="#7C858F" style="--d:.12s"/><text x="409" y="159" font-size="20" font-weight="bold" fill="#223041">9</text>
-        <text x="150" y="250" text-anchor="end" font-size="18" font-weight="bold" fill="#223041">+ Holidays</text><rect class="barh" x="170" y="218" width="100" height="52" fill="#7C858F" style="--d:.24s"/><text x="284" y="251" font-size="20" font-weight="bold" fill="#223041">4</text>
-        <text x="150" y="342" text-anchor="end" font-size="18" font-weight="bold" fill="#223041">+ Lags</text><rect class="barh" x="170" y="310" width="75" height="52" fill="#7C858F" style="--d:.36s"/><text x="259" y="343" font-size="20" font-weight="bold" fill="#223041">3</text>
-      </g>
-      <g data-step="2" data-anim="fade">
-        <circle cx="672" cy="60" r="4" fill="#223041"/>
-        <path class="draw" pathLength="1" d="M672 60H884" fill="none" stroke="#223041" stroke-width="1.5"/>
-      </g>
-    </svg>
-    <div class="callout" style="top:70px" data-step="2" data-anim="fade">
-      <div class="huge hl"><span class="count">18</span><small>pts</small></div>
-      <p class="lead">of the 34-point gain comes from weather alone</p>
-      <div class="callout-note" data-step="3" data-anim="fade"><p class="label">So what</p>
-        <p>Get weather inputs right first; the rest add little.</p></div>
-    </div>
-    <p class="source">Source: illustrative numbers for the template.</p>
-  </div>
-</section>
-
-<!-- ============ LAYOUT B, STORYLINE: tracker + issue tree + Harvey balls + takeaway bar ============ -->
-<section class="slide" data-section="Frameworks" data-label="Storyline">
-  <h2 class="headline">Weather-only is the safest next test</h2>
-  <div class="content">
-    <div class="tracker"><span>Question</span><span class="on">Options</span><span>Evidence</span><span>Next steps</span><em class="sticker">Preliminary</em></div>
-    <svg class="tracker-body" width="1192" height="350" viewBox="0 0 1192 350">
-      <text x="1060" y="14" text-anchor="middle" font-size="13" font-weight="bold" fill="#7C858F" letter-spacing="1">CONFIDENCE</text>
-      <g data-step="1" data-anim="fade">
-        <rect x="0" y="130" width="250" height="110" rx="4" fill="#223041"/>
-        <text x="125" y="178" text-anchor="middle" font-size="18" font-weight="bold" fill="#EEECEC">Which inputs should</text>
-        <text x="125" y="202" text-anchor="middle" font-size="18" font-weight="bold" fill="#EEECEC">the next test add?</text>
-        <path d="M250 185H290" stroke="#223041" stroke-width="1.5"/>
-      </g>
-      <g data-step="2" data-anim="fade">
-        <path class="draw" pathLength="1" d="M290 185V70H330" fill="none" stroke="#223041" stroke-width="1.5"/>
-        <rect x="330" y="30" width="600" height="80" rx="4" fill="#F4F5F6"/>
-        <circle cx="368" cy="70" r="16" fill="none" stroke="#F39A24" stroke-width="2"/>
-        <text x="368" y="76" text-anchor="middle" font-size="17" font-weight="bold" fill="#F39A24">1</text>
-        <text x="404" y="64" font-size="18" font-weight="bold" fill="#223041">Weather only</text>
-        <text x="404" y="88" font-size="15" fill="#566272">Smallest change and quick to run</text>
-        <circle cx="1060" cy="70" r="16" fill="#223041"/>
-        <text x="1088" y="76" font-size="16" fill="#566272">High</text>
-      </g>
-      <g data-step="3" data-anim="fade">
-        <path class="draw" pathLength="1" d="M290 185H330" fill="none" stroke="#223041" stroke-width="1.5"/>
-        <rect x="330" y="145" width="600" height="80" rx="4" fill="#F4F5F6"/>
-        <circle cx="368" cy="185" r="16" fill="none" stroke="#F39A24" stroke-width="2"/>
-        <text x="368" y="191" text-anchor="middle" font-size="17" font-weight="bold" fill="#F39A24">2</text>
-        <text x="404" y="179" font-size="18" font-weight="bold" fill="#223041">Weather and calendar</text>
-        <text x="404" y="203" font-size="15" fill="#566272">Moderate change; needs a holiday list</text>
-        <circle cx="1060" cy="185" r="16" fill="#F4F5F6" stroke="#223041" stroke-width="1.5"/>
-        <path d="M1060 185V169A16 16 0 0 1 1060 201Z" fill="#223041"/>
-        <text x="1088" y="191" font-size="16" fill="#566272">Medium</text>
-      </g>
-      <g data-step="4" data-anim="fade">
-        <path class="draw" pathLength="1" d="M290 185V300H330" fill="none" stroke="#223041" stroke-width="1.5"/>
-        <rect x="330" y="260" width="600" height="80" rx="4" fill="#F4F5F6"/>
-        <circle cx="368" cy="300" r="16" fill="none" stroke="#F39A24" stroke-width="2"/>
-        <text x="368" y="306" text-anchor="middle" font-size="17" font-weight="bold" fill="#F39A24">3</text>
-        <text x="404" y="294" font-size="18" font-weight="bold" fill="#223041">All candidate inputs</text>
-        <text x="404" y="318" font-size="15" fill="#566272">Largest change and hardest to explain</text>
-        <circle cx="1060" cy="300" r="16" fill="#F4F5F6" stroke="#223041" stroke-width="1.5"/>
-        <path d="M1060 300V284A16 16 0 0 1 1076 300Z" fill="#223041"/>
-        <text x="1088" y="306" font-size="16" fill="#566272">Low</text>
-      </g>
-    </svg>
-    <div class="takeaway" data-step="5" data-anim="fade"><span>Takeaway</span><p>Test weather first; add calendar inputs only if error stays high.</p></div>
-    <p class="source">Source: illustrative options for the template.</p>
-  </div>
-</section>
-
-<!-- ============ PYRAMID: governing thought, key line, support ============ -->
-<section class="slide" data-section="Frameworks" data-label="Pyramid">
-  <h2 class="headline">Lead with the answer, then the reasons</h2>
-  <div class="content">
-    <svg width="810" height="480" viewBox="0 0 810 480" style="position:absolute; left:0; top:0">
-      <path d="M540 10L280 470H800Z" fill="#F4F5F6"/>
-      <g stroke="#E3E1E1" stroke-width="1"><path d="M0 215H250M0 345H250"/></g>
-      <g data-step="1" data-anim="fade">
-        <text x="0" y="145" font-size="20" font-weight="bold" fill="#223041">Governing thought</text><text x="0" y="170" font-size="14" fill="#7C858F">The answer, in one line</text>
-        <rect class="bar" x="490" y="110" width="100" height="80" fill="#223041"/>
-      </g>
-      <g data-step="2" data-anim="fade">
-        <text x="0" y="275" font-size="20" font-weight="bold" fill="#223041">Key line</text><text x="0" y="300" font-size="14" fill="#7C858F">Why the answer is true</text>
-        <rect class="bar" x="420" y="240" width="70" height="80" fill="#566272" style="--d:0s"/><rect class="bar" x="505" y="240" width="70" height="80" fill="#566272" style="--d:.1s"/><rect class="bar" x="590" y="240" width="70" height="80" fill="#566272" style="--d:.2s"/>
-      </g>
-      <g data-step="3" data-anim="fade" fill="#F39A24">
-        <text x="0" y="395" font-size="20" font-weight="bold" fill="#223041">Support</text><text x="0" y="420" font-size="14" fill="#7C858F">Data and facts</text>
-        <rect class="bar" x="414" y="360" width="22" height="80" style="--d:0s"/><rect class="bar" x="444" y="360" width="22" height="80" style="--d:.05s"/><rect class="bar" x="474" y="360" width="22" height="80" style="--d:.1s"/>
-        <rect class="bar" x="499" y="360" width="22" height="80" style="--d:.15s"/><rect class="bar" x="529" y="360" width="22" height="80" style="--d:.2s"/><rect class="bar" x="559" y="360" width="22" height="80" style="--d:.25s"/>
-        <rect class="bar" x="584" y="360" width="22" height="80" style="--d:.3s"/><rect class="bar" x="614" y="360" width="22" height="80" style="--d:.35s"/><rect class="bar" x="644" y="360" width="22" height="80" style="--d:.4s"/>
-      </g>
-    </svg>
-    <div class="card pyr-card" data-step="4">
-      <p class="label">A good pyramid has</p>
-      <ul><li>One answer at the top</li><li>One idea per box</li><li>Boxes on a level that do not overlap</li><li>Reasons in a logical order</li></ul>
+    <div class="km-hero">
+      <div class="km-hero-rule" data-step="1"></div>
+      <p class="km-hero-text" data-step="1">Solar moved the hardest hour from noon to 6 pm.</p>
+      <div class="km-hero-pills" data-step="2">
+        <span class="km-hero-pill"><svg class="icon" viewBox="0 0 24 24"><use href="#i-sun"/></svg>Midday is covered</span>
+        <span class="km-hero-pill"><svg class="icon" viewBox="0 0 24 24"><use href="#i-ramp"/></svg>Evenings climb fast</span>
+        <span class="km-hero-pill"><svg class="icon" viewBox="0 0 24 24"><use href="#i-target"/></svg>Peak sets network limits</span>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ============ 2x2 MATRIX with sized bubbles ============ -->
-<section class="slide" data-section="Frameworks" data-label="2x2 matrix">
-  <h2 class="headline">Two quick wins stand out from six ideas</h2>
-  <div class="content">
-    <svg width="780" height="470" viewBox="0 0 780 470" style="position:absolute; left:0; top:0">
-      <g data-step="1" data-anim="fade">
-        <rect x="90" y="20" width="330" height="195" fill="#F6E5D0"/>
-        <rect x="90" y="20" width="660" height="390" fill="none" stroke="#E3E1E1"/>
-        <path class="draw" pathLength="1" d="M420 20V410M90 215H750" stroke="#7C858F" stroke-width="1.3" fill="none"/>
-        <g font-size="12" font-weight="bold" letter-spacing="1" fill="#7C858F"><text x="106" y="44" fill="#F39A24">QUICK WINS</text><text x="734" y="44" text-anchor="end">BIG BETS</text><text x="106" y="398">FILL-INS</text><text x="734" y="398" text-anchor="end">MONEY PITS</text></g>
-        <g font-size="13" fill="#7C858F"><text x="90" y="430">Low</text><text x="750" y="430" text-anchor="end">High</text><text x="420" y="458" text-anchor="middle">Effort to deliver</text>
-          <text x="80" y="410" text-anchor="end">Low</text><text x="80" y="30" text-anchor="end">High</text><text transform="translate(40 215) rotate(-90)" text-anchor="middle">Expected impact</text></g>
-      </g>
-      <g data-step="2" data-anim="zoom" style="transition-delay:0s"><circle cx="230" cy="92" r="30" fill="#F39A24"/><text x="230" y="142" text-anchor="middle" font-size="14" font-weight="bold" fill="#223041">Net-load model</text></g>
-      <g data-step="2" data-anim="zoom" style="transition-delay:.08s"><circle cx="335" cy="160" r="20" fill="#F39A24"/><text x="335" y="196" text-anchor="middle" font-size="14" font-weight="bold" fill="#223041">Weather feed</text></g>
-      <g data-step="2" data-anim="zoom" style="transition-delay:.16s"><circle cx="570" cy="90" r="34" fill="#223041"/></g>
-      <g data-step="2" data-anim="zoom" style="transition-delay:.24s"><circle cx="650" cy="175" r="18" fill="#223041"/></g>
-      <g data-step="2" data-anim="zoom" style="transition-delay:.32s"><circle cx="200" cy="320" r="16" fill="#7C858F"/></g>
-      <g data-step="2" data-anim="zoom" style="transition-delay:.4s"><circle cx="600" cy="330" r="24" fill="#7C858F"/></g>
-    </svg>
-    <div class="matrix-side" data-step="3">
-      <p class="label">Bubble size = cost</p>
-      <p class="emph">Start with the net-load model and the weather feed.</p>
-      <p>Both sit in the top-left: high impact for little effort. The big bets wait for the pilot result.</p>
+<!-- ============ PHOTO + POINTS (layout D): "photo framed" adds the orange block ============ -->
+<section class="slide" data-section="Closers" data-label="Photo and points">
+  <h2 class="headline">Rooftop solar now shapes the evening peak</h2>
+  <div class="content"><div class="ctx">
+    <figure class="photo framed" data-step="1"><img src="photos/panels.jpg" alt="Rows of solar panels"></figure>
+    <div>
+      <div class="point" data-step="2"><span class="point-n">1</span><svg class="icon" viewBox="0 0 24 24"><use href="#i-sun"/></svg><div><p class="title">Midday demand keeps falling</p><p>Rooftop solar meets more of the daytime load.</p></div></div>
+      <div class="point" data-step="3"><span class="point-n">2</span><svg class="icon" viewBox="0 0 24 24"><use href="#i-ramp"/></svg><div><p class="title">Evening ramps are steeper</p><p>Load climbs fast as solar drops away.</p></div></div>
+      <div class="point" data-step="4"><span class="point-n">3</span><svg class="icon" viewBox="0 0 24 24"><use href="#i-flag"/></svg><div><p class="title">Forecasts have to follow</p><p>Net-load models need weather and solar uptake.</p></div></div>
     </div>
-    <p class="source">Source: illustrative scoring for the template.</p>
-  </div>
-</section>
-
-<!-- ============ TWO COLUMNS: question on a tinted column, answer on the right ============ -->
-<section class="slide" data-section="Frameworks" data-label="Two columns">
-  <h2 class="headline">What the pilot does, and what it gives us</h2>
-  <div class="content">
-    <div class="twocol">
-      <div class="tc-row head"><p>What we do</p><p>What it gives us</p></div>
-      <div class="tc-row" data-step="1"><p class="title">Forecast net load each day</p><p>An early warning for steep evenings.</p></div>
-      <div class="tc-row" data-step="2"><p class="title">Back-test on hard days</p><p>Proof the model holds when it matters.</p></div>
-      <div class="tc-row" data-step="3"><p class="title">Review with operations weekly</p><p>Forecasts people trust and use.</p></div>
-      <div class="tc-row" data-step="4"><p class="title">Report in April</p><p>A clear go or no-go with evidence.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ LAYOUT A, TWO-PART: list (or one chart) + navy so-what sidebar ============ -->
-<section class="slide" data-section="Frameworks" data-label="Two-part and so what">
-  <h2 class="headline">Cloud cover drives most of the error</h2>
-  <div class="content">
-    <div class="part-main">
-      <div class="part-head"><p>Where the remaining forecast error comes from</p><span class="sticker">Preliminary</span></div>
-      <div class="point" data-step="1" data-anim="left"><span class="point-n">1</span><svg class="icon" viewBox="0 0 24 24"><use href="#i-alert"/></svg><div><p class="title">Cloudy days carry most error</p><p>Variable cloud is the hardest case to predict.</p></div></div>
-      <div class="point" data-step="2" data-anim="left"><span class="point-n">2</span><svg class="icon" viewBox="0 0 24 24"><use href="#i-ok"/></svg><div><p class="title">Calendar effects are handled</p><p>Weekday and holiday terms leave little bias.</p></div></div>
-      <div class="point" data-step="3" data-anim="left"><span class="point-n">3</span><svg class="icon" viewBox="0 0 24 24"><use href="#i-flag"/></svg><div><p class="title">Test a cloud input next</p><p>One new feature, one controlled comparison.</p></div></div>
-    </div>
-    <aside class="sowhat" data-step="4" data-anim="fade">
-      <p class="sowhat-tag">So what</p>
-      <p class="sowhat-msg">Better cloud inputs are the biggest lever.</p>
-      <p class="sowhat-sub">Calendar terms can stay.</p>
-    </aside>
-    <p class="source">Source: illustrative text for the template.</p>
-  </div>
-</section>
-
-<!-- ============ LAYOUT E, OPTIONS on a grey page: three cards with Harvey balls ============ -->
-<section class="slide grey" data-section="Frameworks" data-label="Options">
-  <h2 class="headline">Option B gives the best return for effort</h2>
-  <div class="content">
-    <div class="opts">
-      <div class="opt card" data-step="1"><p class="label">Option A</p><p class="title">Tune today's model</p><p>Add solar uptake as a feature.</p>
-        <div class="opt-row"><span>Accuracy gain</span><svg class="harvey" viewBox="0 0 20 20"><use href="#h2"/></svg></div>
-        <div class="opt-row"><span>Effort</span><svg class="harvey" viewBox="0 0 20 20"><use href="#h2"/></svg></div>
-        <div class="opt-row"><span>Time to value</span><svg class="harvey" viewBox="0 0 20 20"><use href="#h8"/></svg></div></div>
-      <div class="opt card hl" data-step="2"><span class="sticker">Recommended</span><p class="label">Option B</p><p class="title">Net-load model</p><p>Model load and solar separately.</p>
-        <div class="opt-row"><span>Accuracy gain</span><svg class="harvey" viewBox="0 0 20 20"><use href="#h6"/></svg></div>
-        <div class="opt-row"><span>Effort</span><svg class="harvey" viewBox="0 0 20 20"><use href="#h4"/></svg></div>
-        <div class="opt-row"><span>Time to value</span><svg class="harvey" viewBox="0 0 20 20"><use href="#h6"/></svg></div></div>
-      <div class="opt card" data-step="3"><p class="label">Option C</p><p class="title">Full rebuild</p><p>New pipeline and new features.</p>
-        <div class="opt-row"><span>Accuracy gain</span><svg class="harvey" viewBox="0 0 20 20"><use href="#h8"/></svg></div>
-        <div class="opt-row"><span>Effort</span><svg class="harvey" viewBox="0 0 20 20"><use href="#h8"/></svg></div>
-        <div class="opt-row"><span>Time to value</span><svg class="harvey" viewBox="0 0 20 20"><use href="#h2"/></svg></div></div>
-    </div>
-    <div class="takeaway" data-step="4" data-anim="fade"><span>Takeaway</span><p>B gets most of the gain for half the effort of C.</p></div>
-  </div>
+  </div></div>
 </section>
 
 <!-- ============ FULL-PHOTO PAGE: a pause or a big claim over a photo ============ -->
@@ -827,7 +917,6 @@ body.checking [data-step] { opacity: 1; transform: none; transition: none; }
   <div class="content">
     <p class="statement" data-step="1" style="max-width:720px; margin-top:60px">Every new rooftop system moves the peak a little later.</p>
     <p data-step="2" style="max-width:640px; margin:40px 0 0 70px; font-size:20px">A photo page gives the audience a pause before the decisions.</p>
-    <p class="source" style="color:#C4CBD3 !important">Photo: rachelalienergy, CC0</p>
   </div>
 </section>
 
@@ -844,20 +933,6 @@ body.checking [data-step] { opacity: 1; transform: none; transition: none; }
   </div>
 </section>
 
-<!-- ============ APPENDIX: photo credits (every deck with photos ends with one) ============ -->
-<section class="slide" data-section="Appendix" data-label="Photo credits">
-  <h2 class="headline">Photo credits and licences</h2>
-  <div class="content">
-    <table class="credits">
-      <tr><th>Photo</th><th>Author</th><th>Licence</th><th>Source</th></tr>
-      <tr><td>Anchor pylon of a 750 kV power line</td><td>Novoklimov</td><td>CC0</td><td>Wikimedia Commons</td></tr>
-      <tr><td>Discovery Solar Energy Center panels</td><td>NASA / Frank Michaux</td><td>Public domain</td><td>Wikimedia Commons</td></tr>
-      <tr><td>Mount Majura Solar Farm, August 2024</td><td>MrMosely</td><td>CC0</td><td>Wikimedia Commons</td></tr>
-      <tr><td>Whitelee Wind Farm turbines</td><td>rachelalienergy</td><td>CC0</td><td>Wikimedia Commons</td></tr>
-    </table>
-  </div>
-</section>
-
 <!-- ============ COVER VARIANT: full photo (delete from a real deck; one cover per deck) ============ -->
 <section class="slide cover full" data-section="Appendix" data-label="Cover: full photo">
   <div class="cover-photo"><img class="kb" src="photos/solar-farm.jpg" alt=""></div>
@@ -868,7 +943,7 @@ body.checking [data-step] { opacity: 1; transform: none; transition: none; }
   </svg>
   <div class="cover-text">
     <p class="cover-kicker">Cover variant</p>
-    <h1 class="cover-title">Full photo: a bold opening for a talk</h1>
+    <h1 class="cover-title">A full photo makes a bold opening</h1>
     <p class="cover-project">class="slide cover full"</p>
     <p class="cover-date">Sydney, 4 December 2026</p>
   </div>
@@ -885,7 +960,7 @@ body.checking [data-step] { opacity: 1; transform: none; transition: none; }
   <div class="cover-photo"><img class="kb" src="photos/wind-farm.jpg" alt=""></div>
   <div class="cover-text">
     <p class="cover-kicker">Cover variant</p>
-    <h1 class="cover-title">Framed photo: calm and formal</h1>
+    <h1 class="cover-title">A framed photo feels calm and formal</h1>
     <p class="cover-project">class="slide cover framed"</p>
     <p class="cover-date">Sydney, 4 December 2026</p>
   </div>
@@ -910,6 +985,13 @@ body.checking [data-step] { opacity: 1; transform: none; transition: none; }
   const viewport = document.getElementById('viewport');
   const toc = document.getElementById('toc');
   const slides = Array.from(document.querySelectorAll('.slide'));
+  // An empty deck has nothing to wire up: report it and stop, rather than throw on slides[0].
+  if (slides.length === 0) {
+    document.documentElement.dataset.issues = JSON.stringify(['no slides']);
+    if (/[?&]check\b/.test(location.search))
+      document.body.insertAdjacentHTML('beforeend', '<div id="issues">Deck check: no slides</div>');
+    return;
+  }
   const sections = [];
   slides.forEach(s => { const n = s.dataset.section; if (n && !sections.includes(n)) sections.push(n); });
 
@@ -917,7 +999,7 @@ body.checking [data-step] { opacity: 1; transform: none; transition: none; }
   slides.forEach((s, i) => {
     if (s.classList.contains('cover')) return;
     const add = (html) => s.insertAdjacentHTML('beforeend', html);
-    s.insertAdjacentHTML('afterbegin', '<p class="section-label">' + (s.dataset.label || s.dataset.section) + '</p>');
+    s.insertAdjacentHTML('afterbegin', '<p class="section-label">' + (s.dataset.label || s.dataset.section || '') + '</p>');
     add('<div class="header-rule"></div><div class="footer-rule"></div>');
     add('<nav class="footer-nav">' + sections.map(n =>
       '<a data-go="' + n + '"' + (n === s.dataset.section ? ' class="active"' : '') + '>' + n + '</a>').join('') + '</nav>');
@@ -973,11 +1055,12 @@ body.checking [data-step] { opacity: 1; transform: none; transition: none; }
       el._live = live;
     });
     tocItems.forEach((li, i) => li.classList.toggle('on', i === s));
-    tocItems[s].scrollIntoView({ block: 'nearest' });
+    if (tocItems[s]) tocItems[s].scrollIntoView({ block: 'nearest' });
     const n = stepsOf(slides[s]);
     document.getElementById('where').textContent = (s + 1) + ' / ' + slides.length;
     document.getElementById('dots').innerHTML = Array.from({ length: n }, (_, i) => '<i' + (i < k ? ' class="on"' : '') + '></i>').join('');
-    history.replaceState(null, '', location.search + '#' + (s + 1) + '.' + k);
+    // Some browsers refuse replaceState on file:// pages; losing the URL position is fine, throwing is not.
+    try { history.replaceState(null, '', location.search + '#' + (s + 1) + '.' + k); } catch (e) {}
   }
   function next() { if (k < stepsOf(slides[s])) k++; else if (s < slides.length - 1) { s++; k = 0; } show(); }
   function prev() { if (k > 0) k--; else if (s > 0) { s--; k = stepsOf(slides[s]); } show(); }
