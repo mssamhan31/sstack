@@ -439,14 +439,14 @@ body.checking [data-step] { visibility: visible; opacity: 1; transform: none; tr
 
 <!-- ===================================================================================
      EXAMPLE SLIDES: a layout catalogue, sorted by visual priority (most visual, least text first):
-     Charts -> Frameworks -> Numbers -> Process. Not a storyline or a slide order to copy.
+     Charts -> Frameworks -> Numbers -> Process -> Closers. Not a storyline or a slide order to copy.
      For every slide in your deck, prefer charts and geometric diagrams over text-heavy layouts,
      and never use the same layout on two content slides in a row.
      Every deck keeps: cover, agenda right after it, a divider before each section, and grey, navy and orange pages.
      =================================================================================== -->
 
 <!-- ============ AGENDA (mandatory, right after the cover): 3 to 5 points, the current one lit, all visible on arrival ============ -->
-<section class="slide split" data-section="Openers" data-label="Agenda">
+<section class="slide split" data-label="Agenda">
   <h2 class="headline">Today's discussion</h2>
   <div class="panel-art"><img src="photos/solar-farm.jpg" alt="Solar farm"></div>
   <div class="content">
@@ -456,49 +456,6 @@ body.checking [data-step] { visibility: visible; opacity: 1; transform: none; tr
       <li><span class="no">3</span><span>Options and decisions for today</span></li>
     </ol>
   </div>
-</section>
-
-<!-- ============ SECTION DIVIDER on a navy page (mandatory before each section; "orange divider" also works) ============ -->
-<section class="slide dark divider" data-section="Openers" data-label="Section divider">
-  <svg class="divider-lines" width="560" height="720" viewBox="0 0 560 720" aria-hidden="true">
-    <path class="draw" pathLength="1" fill="none" stroke="#F39A24" stroke-width="3" d="M560 120C420 180 380 300 300 360S120 470 0 560"/>
-    <path class="draw" pathLength="1" style="--d:.3s" fill="none" stroke="#EEECEC" stroke-opacity=".5" stroke-width="2" d="M560 200C440 250 400 360 320 420S140 520 0 610"/>
-    <path class="flow" fill="none" stroke="#7C858F" stroke-width="2" d="M560 40C410 110 360 240 280 300S100 400 0 500"/>
-  </svg>
-  <p class="divider-no">02</p>
-  <h2 class="headline">What the new model changes</h2>
-  <div class="content">
-    <p style="font-size:22px; max-width:640px">A navy page marks a new part of the deck. Keep it to a number, a title and one line.</p>
-  </div>
-</section>
-
-<!-- ============ KEY MESSAGE on an orange page: billboard hero + 3 icon pills. Navy text only on orange ============ -->
-<section class="slide orange" data-section="Openers" data-label="Key message">
-  <h2 class="headline">The shift that sets our forecast priorities</h2>
-  <div class="content">
-    <div class="km-hero">
-      <div class="km-hero-rule" data-step="1"></div>
-      <p class="km-hero-text" data-step="1">Solar moved the hardest hour from noon to 6 pm.</p>
-      <div class="km-hero-pills" data-step="2">
-        <span class="km-hero-pill"><svg class="icon" viewBox="0 0 24 24"><use href="#i-sun"/></svg>Midday is covered</span>
-        <span class="km-hero-pill"><svg class="icon" viewBox="0 0 24 24"><use href="#i-ramp"/></svg>Evenings climb fast</span>
-        <span class="km-hero-pill"><svg class="icon" viewBox="0 0 24 24"><use href="#i-target"/></svg>Peak sets network limits</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ PHOTO + POINTS (layout D): "photo framed" adds the orange block ============ -->
-<section class="slide" data-section="Openers" data-label="Photo and points">
-  <h2 class="headline">Rooftop solar now shapes the evening peak</h2>
-  <div class="content"><div class="ctx">
-    <figure class="photo framed" data-step="1"><img src="photos/panels.jpg" alt="Rows of solar panels"></figure>
-    <div>
-      <div class="point" data-step="2"><span class="point-n">1</span><svg class="icon" viewBox="0 0 24 24"><use href="#i-sun"/></svg><div><p class="title">Midday demand keeps falling</p><p>Rooftop solar meets more of the daytime load.</p></div></div>
-      <div class="point" data-step="3"><span class="point-n">2</span><svg class="icon" viewBox="0 0 24 24"><use href="#i-ramp"/></svg><div><p class="title">Evening ramps are steeper</p><p>Load climbs fast as solar drops away.</p></div></div>
-      <div class="point" data-step="4"><span class="point-n">3</span><svg class="icon" viewBox="0 0 24 24"><use href="#i-flag"/></svg><div><p class="title">Forecasts have to follow</p><p>Net-load models need weather and solar uptake.</p></div></div>
-    </div>
-  </div></div>
 </section>
 
 <!-- ============ LAYOUT C, EXHIBIT: one exhibit + big callout number ============ -->
@@ -908,6 +865,49 @@ body.checking [data-step] { visibility: visible; opacity: 1; transform: none; tr
     </div>
     <div class="takeaway" data-step="4"><span>Next</span><p>Back-test results go to the steering group in two weeks.</p></div>
   </div>
+</section>
+
+<!-- ============ SECTION DIVIDER on a navy page (mandatory before each section; "orange divider" also works) ============ -->
+<section class="slide dark divider" data-section="Closers" data-label="Section divider">
+  <svg class="divider-lines" width="560" height="720" viewBox="0 0 560 720" aria-hidden="true">
+    <path class="draw" pathLength="1" fill="none" stroke="#F39A24" stroke-width="3" d="M560 120C420 180 380 300 300 360S120 470 0 560"/>
+    <path class="draw" pathLength="1" style="--d:.3s" fill="none" stroke="#EEECEC" stroke-opacity=".5" stroke-width="2" d="M560 200C440 250 400 360 320 420S140 520 0 610"/>
+    <path class="flow" fill="none" stroke="#7C858F" stroke-width="2" d="M560 40C410 110 360 240 280 300S100 400 0 500"/>
+  </svg>
+  <p class="divider-no">02</p>
+  <h2 class="headline">What the new model changes</h2>
+  <div class="content">
+    <p style="font-size:22px; max-width:640px">A navy page marks a new part of the deck. Keep it to a number, a title and one line.</p>
+  </div>
+</section>
+
+<!-- ============ KEY MESSAGE on an orange page: billboard hero + 3 icon pills. Navy text only on orange ============ -->
+<section class="slide orange" data-section="Closers" data-label="Key message">
+  <h2 class="headline">The shift that sets our forecast priorities</h2>
+  <div class="content">
+    <div class="km-hero">
+      <div class="km-hero-rule" data-step="1"></div>
+      <p class="km-hero-text" data-step="1">Solar moved the hardest hour from noon to 6 pm.</p>
+      <div class="km-hero-pills" data-step="2">
+        <span class="km-hero-pill"><svg class="icon" viewBox="0 0 24 24"><use href="#i-sun"/></svg>Midday is covered</span>
+        <span class="km-hero-pill"><svg class="icon" viewBox="0 0 24 24"><use href="#i-ramp"/></svg>Evenings climb fast</span>
+        <span class="km-hero-pill"><svg class="icon" viewBox="0 0 24 24"><use href="#i-target"/></svg>Peak sets network limits</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PHOTO + POINTS (layout D): "photo framed" adds the orange block ============ -->
+<section class="slide" data-section="Closers" data-label="Photo and points">
+  <h2 class="headline">Rooftop solar now shapes the evening peak</h2>
+  <div class="content"><div class="ctx">
+    <figure class="photo framed" data-step="1"><img src="photos/panels.jpg" alt="Rows of solar panels"></figure>
+    <div>
+      <div class="point" data-step="2"><span class="point-n">1</span><svg class="icon" viewBox="0 0 24 24"><use href="#i-sun"/></svg><div><p class="title">Midday demand keeps falling</p><p>Rooftop solar meets more of the daytime load.</p></div></div>
+      <div class="point" data-step="3"><span class="point-n">2</span><svg class="icon" viewBox="0 0 24 24"><use href="#i-ramp"/></svg><div><p class="title">Evening ramps are steeper</p><p>Load climbs fast as solar drops away.</p></div></div>
+      <div class="point" data-step="4"><span class="point-n">3</span><svg class="icon" viewBox="0 0 24 24"><use href="#i-flag"/></svg><div><p class="title">Forecasts have to follow</p><p>Net-load models need weather and solar uptake.</p></div></div>
+    </div>
+  </div></div>
 </section>
 
 <!-- ============ FULL-PHOTO PAGE: a pause or a big claim over a photo ============ -->
