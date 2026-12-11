@@ -177,13 +177,13 @@ use[href^="#i-"] { color: var(--orange); } /* icons placed straight into a diagr
 .ctx .point:first-child { padding-top: 6px; }
 
 /* Layout E, options: three option cards with Harvey balls; "hl" marks the recommended one */
-.opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
-.opt { position: relative; height: 330px; padding: 26px 28px 20px; }
+.opts { display: flex; gap: 26px; align-items: stretch; }
+.opt { position: relative; flex: 1; height: 330px; padding: 26px 28px 20px; }
 .opt .sticker { position: absolute; right: 18px; top: 18px; }
 .opt-row { display: flex; justify-content: space-between; align-items: center; padding: 11px 0; border-top: 1px solid var(--rule); font-size: 15px; }
 .opt-row:first-of-type { margin-top: 18px; }
 .harvey { width: 20px; height: 20px; color: var(--navy); }
-.opt.hl { background: var(--navy); }
+.opt.hl { flex: 1.28; background: var(--navy); box-shadow: 0 6px 20px rgba(34,48,65,.18); }
 .opt.hl p, .opt.hl span { color: var(--white) !important; }
 .opt.hl .label { color: var(--orange) !important; }
 .opt.hl .opt-row { border-color: #3A4B60; }
@@ -248,31 +248,43 @@ use[href^="#i-"] { color: var(--orange); } /* icons placed straight into a diagr
 .agenda-hl, .phase-hl { position: absolute; inset: 0; background: var(--tint); border-left: 6px solid var(--orange); }
 .agenda li > :not(.agenda-hl), .phase > :not(.phase-hl) { position: relative; }
 
-/* Key message: one big statement, then three short facts */
+/* Key message: billboard hero statement + icon pills (plus .statement/.facts for full-photo pages) */
 .statement { position: relative; padding-left: 70px; font: bold 38px/1.25 Arial, sans-serif !important; color: var(--navy) !important; max-width: 1000px; }
 .statement::before { content: "\201C"; position: absolute; left: 0; top: -18px; font: bold 110px/1 Georgia, serif; color: var(--orange); }
 .slide.dark .statement { color: var(--white) !important; }
 .facts { position: absolute; left: 70px; bottom: 30px; width: 1060px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
 .fact { border-top: 3px solid var(--orange); padding-top: 16px; display: grid; grid-template-columns: 50px 1fr; }
+.km-hero { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; height: 430px; }
+.km-hero-rule { width: 84px; height: 5px; background: var(--navy); margin: 0 auto 28px; }
+.km-hero-text { font: bold 52px/1.18 Arial, sans-serif !important; color: var(--navy) !important; max-width: 960px; margin: 0 0 42px !important; }
+.km-hero-pills { display: flex; gap: 18px; justify-content: center; }
+.km-hero-pill { display: inline-flex; align-items: center; gap: 10px; background: var(--white); color: var(--navy) !important; font: bold 16px/1 Arial, sans-serif; padding: 14px 22px; border-radius: 6px; box-shadow: 0 2px 8px rgba(34,48,65,.12); }
+.km-hero-pill .icon { width: 20px; height: 20px; color: var(--navy) !important; }
 
-/* Stat grid: icon, a number that counts up, one line */
-.statgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px 48px; }
-.statbox .icon { margin-bottom: 10px; }
-.statbox .num { font: bold 62px/1 Arial, sans-serif; color: var(--navy); letter-spacing: -.02em; }
-.statbox .num small { font-size: 32px; }
-.statbox .num.hl { color: var(--orange); }
-.statbox p { margin-top: 8px !important; }
+/* Stat grid (max 3 numbers): asymmetric 1 hero + 2 supporting cards */
+.stat-asym { display: grid; grid-template-columns: 670px 1fr; gap: 28px; height: 390px; }
+.stat-hero { background: var(--navy); border-radius: 6px; padding: 34px 38px; border-top: 6px solid var(--orange); display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 6px 20px rgba(34,48,65,.14); }
+.stat-hero-top { display: flex; justify-content: space-between; align-items: center; }
+.stat-delta { font: bold 13px/1 Arial, sans-serif; padding: 6px 10px; border-radius: 4px; background: rgba(243,154,36,.18); color: var(--orange); }
+.stat-num { font: bold 56px/1 Arial, sans-serif; color: var(--navy); letter-spacing: -.03em; }
+.stat-num small { font-size: 30px; }
+.stat-hero .stat-num { font-size: 96px; color: var(--orange); margin: 0; }
+.stat-hero .stat-num small { font-size: 42px; }
+.stat-hero .title { font-size: 24px; color: var(--white) !important; margin: 8px 0 0 !important; }
+.stat-stack { display: grid; grid-template-rows: 1fr 1fr; gap: 24px; }
+.stat-mini { background: var(--white); border-radius: 6px; padding: 24px 28px; border-left: 5px solid var(--navy); display: flex; align-items: center; gap: 24px; box-shadow: 0 2px 8px rgba(34,48,65,.06); }
+.stat-mini .stat-num { min-width: 150px; }
 
-/* Chevron banner: a process told left to right */
-.chevrons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-.chev-head { height: 92px; box-sizing: border-box; display: flex; align-items: center; padding: 0 44px 0 40px; background: var(--navy); color: var(--white); font: bold 19px/1.25 Arial, sans-serif;
-  clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 50%, calc(100% - 26px) 100%, 0 100%, 26px 50%); }
-.chevrons > div:first-child .chev-head { padding-left: 24px; clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 50%, calc(100% - 26px) 100%, 0 100%); }
-.chev-head.hl { background: var(--orange); color: var(--navy); }
-.chev-body { padding: 22px 26px 0 28px; }
-.chev-body p { margin-bottom: 12px !important; }
-.chev-body b { color: var(--navy); }
-.bottomline { position: absolute; left: 0; bottom: 34px; width: 1192px; border-top: 1.5px solid var(--navy); padding-top: 16px; text-align: center; font: bold 20px/1.2 Arial, sans-serif !important; color: var(--navy) !important; }
+/* Process track: connected milestone nodes + scannable deliverable cards */
+.track-wrap { position: relative; height: 420px; }
+.track-cards { position: absolute; left: 0; top: 150px; width: 1192px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.track-card { background: var(--white); border-radius: 6px; padding: 22px 22px 18px; border-top: 4px solid var(--navy); display: flex; flex-direction: column; justify-content: space-between; height: 250px; box-sizing: border-box; box-shadow: 0 2px 8px rgba(34,48,65,.06); }
+.track-card.hl { border-top-color: var(--orange); box-shadow: 0 4px 14px rgba(243,154,36,.18); }
+.track-card .title { font-size: 19px; margin: 0 0 14px !important; }
+.track-chips { display: flex; flex-direction: column; gap: 8px; }
+.track-chip { font: 15px/1.25 Arial, sans-serif; color: var(--slate); background: var(--panel); padding: 8px 12px; border-radius: 4px; }
+.track-out { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--rule); font: bold 13px/1 Arial, sans-serif; color: var(--navy); letter-spacing: .03em; }
+.track-out span { color: var(--orange); margin-right: 6px; }
 
 /* Cycle: steps round a ring, with a phase list beside it */
 .phases { position: absolute; left: 640px; top: 20px; width: 552px; }
@@ -456,19 +468,22 @@ body.checking [data-step] { visibility: visible; opacity: 1; transform: none; tr
   <p class="divider-no">02</p>
   <h2 class="headline">What the new model changes</h2>
   <div class="content">
-    <p data-step="1" style="font-size:22px; max-width:640px">A navy page marks a new part of the deck. Keep it to a number, a title and one line.</p>
+    <p style="font-size:22px; max-width:640px">A navy page marks a new part of the deck. Keep it to a number, a title and one line.</p>
   </div>
 </section>
 
-<!-- ============ KEY MESSAGE on an orange page: one statement, then three facts. Navy text only on orange ============ -->
+<!-- ============ KEY MESSAGE on an orange page: billboard hero + 3 icon pills. Navy text only on orange ============ -->
 <section class="slide orange" data-section="Openers" data-label="Key message">
-  <h2 class="headline">One message the audience should remember</h2>
+  <h2 class="headline">The shift that sets our forecast priorities</h2>
   <div class="content">
-    <p class="statement" data-step="1">Solar has moved the hardest hour of the day from noon to the evening, and our forecasts have to move with it.</p>
-    <div class="facts">
-      <div class="fact" data-step="2" style="transition-delay:0s"><svg class="icon" viewBox="0 0 24 24"><use href="#i-sun"/></svg><div><p class="title">Midday is easy</p><p>Solar covers most daytime load.</p></div></div>
-      <div class="fact" data-step="2" style="transition-delay:.1s"><svg class="icon" viewBox="0 0 24 24"><use href="#i-ramp"/></svg><div><p class="title">Evenings are steep</p><p>Load climbs as solar fades.</p></div></div>
-      <div class="fact" data-step="2" style="transition-delay:.2s"><svg class="icon" viewBox="0 0 24 24"><use href="#i-target"/></svg><div><p class="title">Errors cost most then</p><p>The peak sets network limits.</p></div></div>
+    <div class="km-hero">
+      <div class="km-hero-rule" data-step="1"></div>
+      <p class="km-hero-text" data-step="1">Solar moved the hardest hour from noon to 6 pm.</p>
+      <div class="km-hero-pills" data-step="2">
+        <span class="km-hero-pill"><svg class="icon" viewBox="0 0 24 24"><use href="#i-sun"/></svg>Midday is covered</span>
+        <span class="km-hero-pill"><svg class="icon" viewBox="0 0 24 24"><use href="#i-ramp"/></svg>Evenings climb fast</span>
+        <span class="km-hero-pill"><svg class="icon" viewBox="0 0 24 24"><use href="#i-target"/></svg>Peak sets network limits</span>
+      </div>
     </div>
   </div>
 </section>
@@ -486,17 +501,33 @@ body.checking [data-step] { visibility: visible; opacity: 1; transform: none; tr
   </div></div>
 </section>
 
-<!-- ============ STAT GRID: six numbers that count up ============ -->
+<!-- ============ STAT GRID (max 3 numbers): asymmetric 1 hero + 2 supporting cards ============ -->
 <section class="slide" data-section="Numbers" data-label="Stat grid">
-  <h2 class="headline">Six numbers that frame the problem</h2>
+  <h2 class="headline">Three numbers frame the evening peak challenge</h2>
   <div class="content">
-    <div class="statgrid">
-      <div class="statbox" data-step="1"><svg class="icon" viewBox="0 0 24 24"><use href="#i-home"/></svg><div class="num"><span class="count">34</span><small>%</small></div><p>of homes have rooftop solar</p></div>
-      <div class="statbox" data-step="1" style="transition-delay:.1s"><svg class="icon" viewBox="0 0 24 24"><use href="#i-sun"/></svg><div class="num"><span class="count">7.1</span><small>kW</small></div><p>average size of a new system</p></div>
-      <div class="statbox" data-step="1" style="transition-delay:.2s"><svg class="icon" viewBox="0 0 24 24"><use href="#i-db"/></svg><div class="num"><span class="count">48</span></div><p>readings per meter per day</p></div>
-      <div class="statbox" data-step="2"><svg class="icon" viewBox="0 0 24 24"><use href="#i-people"/></svg><div class="num"><span class="count">120</span><small>k</small></div><p>smart meters in the sample</p></div>
-      <div class="statbox" data-step="2" style="transition-delay:.1s"><svg class="icon" viewBox="0 0 24 24"><use href="#i-ramp"/></svg><div class="num hl"><span class="count">0.9</span><small>kW</small></div><p>evening ramp per home</p></div>
-      <div class="statbox" data-step="2" style="transition-delay:.2s"><svg class="icon" viewBox="0 0 24 24"><use href="#i-bolt"/></svg><div class="num"><span class="count">6</span><small>pm</small></div><p>new time of the daily peak</p></div>
+    <div class="stat-asym">
+      <div class="stat-hero" data-step="1">
+        <div class="stat-hero-top"><span class="label" style="color:var(--orange)">Key driver</span><span class="stat-delta">4&ndash;7 pm window</span></div>
+        <div>
+          <div class="stat-num"><span class="count">0.9</span><small> kW</small></div>
+          <p class="title">Evening ramp per home</p>
+        </div>
+        <svg width="594" height="90" viewBox="0 0 594 90">
+          <path fill="rgba(243,154,36,.18)" d="M0 76 C140 72 260 66 360 52 C440 38 510 14 594 10 L594 86 L0 86 Z"/>
+          <path class="draw" pathLength="1" fill="none" stroke="#F39A24" stroke-width="3.5" d="M0 76 C140 72 260 66 360 52 C440 38 510 14 594 10"/>
+          <circle class="pulse" cx="586" cy="11" r="6" fill="#F39A24"/>
+        </svg>
+      </div>
+      <div class="stat-stack">
+        <div class="stat-mini" data-step="2">
+          <div class="stat-num"><span class="count">34</span><small>%</small></div>
+          <div><p class="title">Homes with rooftop solar</p><p>120k meters in sample</p></div>
+        </div>
+        <div class="stat-mini" data-step="3">
+          <div class="stat-num"><span class="count">6</span><small> pm</small></div>
+          <div><p class="title">New daily peak hour</p><p>Shifted 4 hours later</p></div>
+        </div>
+      </div>
     </div>
     <p class="source">Source: illustrative numbers for the template.</p>
   </div>
@@ -542,21 +573,55 @@ body.checking [data-step] { visibility: visible; opacity: 1; transform: none; tr
   <p class="divider-no">03</p>
   <h2 class="headline">How the forecast loop runs</h2>
   <div class="content">
-    <p data-step="1" style="font-size:22px; max-width:640px">An orange divider gives a second colour beat. Use navy text on it, never white.</p>
+    <p style="font-size:22px; max-width:640px">An orange divider gives a second colour beat. Use navy text on it, never white.</p>
   </div>
 </section>
 
-<!-- ============ CHEVRON BANNER: a process left to right ============ -->
-<section class="slide" data-section="Process" data-label="Chevron process">
-  <h2 class="headline">Four steps turn data into an answer</h2>
+<!-- ============ PROCESS TRACK: connected milestone nodes + scannable deliverable cards ============ -->
+<section class="slide" data-section="Process" data-label="Process track">
+  <h2 class="headline">Four steps turn raw data into a tested answer</h2>
   <div class="content">
-    <div class="chevrons">
-      <div data-step="1"><div class="chev-head">Pick the questions to test</div><div class="chev-body"><p>Use the <b>branches</b> of the issue tree.</p><p>Write a <b>hypothesis</b> for each.</p></div></div>
-      <div data-step="2"><div class="chev-head">Plan the data</div><div class="chev-body"><p>Find the <b>sources</b>.</p><p>Agree <b>access</b> and owners.</p></div></div>
-      <div data-step="3"><div class="chev-head hl">Gather and model</div><div class="chev-body"><p>Reuse <b>existing</b> data first.</p><p>Fit the <b>simplest</b> model that could work.</p></div></div>
-      <div data-step="4"><div class="chev-head">Test and refine</div><div class="chev-body"><p>Keep or <b>drop</b> each hypothesis.</p><p>Name the <b>gaps</b> left.</p></div></div>
+    <div class="track-wrap">
+      <svg width="1192" height="136" viewBox="0 0 1192 136">
+        <line x1="140" y1="68" x2="1052" y2="68" stroke="#E3E1E1" stroke-width="5"/>
+        <path class="flow" fill="none" stroke="#F39A24" stroke-width="3" d="M140 68 H1052"/>
+        <g data-step="1" transform="translate(140,68)">
+          <circle r="38" fill="#223041"/>
+          <text y="8" text-anchor="middle" font-size="22" font-weight="bold" fill="#FFFFFF">01</text>
+        </g>
+        <g data-step="2" transform="translate(444,68)">
+          <circle r="38" fill="#223041"/>
+          <text y="8" text-anchor="middle" font-size="22" font-weight="bold" fill="#FFFFFF">02</text>
+        </g>
+        <g data-step="3" transform="translate(748,68)">
+          <circle class="pulse" r="46" fill="rgba(243,154,36,.22)"/>
+          <circle r="38" fill="#F39A24"/>
+          <text y="8" text-anchor="middle" font-size="22" font-weight="bold" fill="#223041">03</text>
+        </g>
+        <g data-step="4" transform="translate(1052,68)">
+          <circle r="38" fill="#223041"/>
+          <text y="8" text-anchor="middle" font-size="22" font-weight="bold" fill="#FFFFFF">04</text>
+        </g>
+      </svg>
+      <div class="track-cards">
+        <div class="track-card" data-step="1">
+          <div><p class="title">Frame questions</p><div class="track-chips"><span class="track-chip">Issue tree branches</span><span class="track-chip">Testable hypotheses</span></div></div>
+          <div class="track-out"><span>&rarr;</span>Test list</div>
+        </div>
+        <div class="track-card" data-step="2">
+          <div><p class="title">Plan data</p><div class="track-chips"><span class="track-chip">Map sources</span><span class="track-chip">Confirm owners</span></div></div>
+          <div class="track-out"><span>&rarr;</span>Data map</div>
+        </div>
+        <div class="track-card hl" data-step="3">
+          <div><p class="title">Gather &amp; model</p><div class="track-chips"><span class="track-chip">Reuse existing data</span><span class="track-chip">Simplest baseline</span></div></div>
+          <div class="track-out"><span>&rarr;</span>Working model</div>
+        </div>
+        <div class="track-card" data-step="4">
+          <div><p class="title">Test &amp; refine</p><div class="track-chips"><span class="track-chip">Keep or drop</span><span class="track-chip">Name open gaps</span></div></div>
+          <div class="track-out"><span>&rarr;</span>Go / no-go</div>
+        </div>
+      </div>
     </div>
-    <p class="bottomline" data-step="5">Repeat as needed, but narrow the focus each time</p>
   </div>
 </section>
 
