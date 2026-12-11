@@ -1,0 +1,1 @@
+Bridge from baseline to final annual electricity bill for a typical household (synthetic data). Rooftop solar is the largest single saving; a higher network fee offsets part of the gain.

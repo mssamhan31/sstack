@@ -10,6 +10,7 @@ Level 1 calls level 2, which I can also call by name. See the [AI Coding Workflo
 - [build](./build/SKILL.md): build an approved plan in autopilot, to a PR and built report
 - [handoff](./handoff/SKILL.md): hand work to a fresh agent
 - [html-deck](./html-deck/SKILL.md): one-file animated HTML deck for every HTML output
+- [paper-figure](./paper-figure/SKILL.md): publication-grade matplotlib figure with a caption file
 - [tutor](./tutor/SKILL.md): teach a topic in small chunks
 
 ## Level 2: called by level 1

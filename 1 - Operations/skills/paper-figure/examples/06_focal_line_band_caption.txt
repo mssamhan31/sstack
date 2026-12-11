@@ -1,0 +1,1 @@
+Mean summer net load for 200 households (synthetic data). Battery control flattens the evening peak; the shaded band shows the 10th to 90th percentile.

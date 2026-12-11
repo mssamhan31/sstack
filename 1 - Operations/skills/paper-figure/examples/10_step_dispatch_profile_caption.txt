@@ -1,0 +1,1 @@
+Home battery power at 15-minute resolution over one day (synthetic data). The battery charges from midday solar and discharges through the 4 pm to 9 pm peak.

@@ -1,0 +1,1 @@
+Solar self-consumption by household type under baseline and proposed battery control (synthetic data). Working families gain the most, at 21 percentage points.

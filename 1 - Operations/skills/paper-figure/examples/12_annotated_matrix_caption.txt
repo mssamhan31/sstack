@@ -1,0 +1,1 @@
+Pearson correlation between half-hourly household variables (synthetic data). Battery state of charge tracks solar output most closely (r = 0.90).

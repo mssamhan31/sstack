@@ -1,0 +1,1 @@
+Architecture of a home energy management system from data to decisions (illustrative). The dispatch optimiser, highlighted, is the contribution of this work.

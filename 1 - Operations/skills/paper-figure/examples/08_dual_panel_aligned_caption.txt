@@ -1,0 +1,1 @@
+Feeder load (top) and wholesale price (bottom) at half-hourly resolution over one day (synthetic data). The price spike coincides with the evening load peak.

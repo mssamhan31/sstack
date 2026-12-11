@@ -1,0 +1,1 @@
+Rooftop solar size against self-consumption for 120 homes (synthetic data). Self-consumption falls as systems grow; three labelled homes in the shaded quadrant pair large systems with high self-consumption.

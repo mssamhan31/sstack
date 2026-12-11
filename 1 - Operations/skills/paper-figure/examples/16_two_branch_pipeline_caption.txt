@@ -1,0 +1,1 @@
+Workflow comparing the baseline and proposed battery scheduling methods (illustrative). Both branches share inputs and evaluation; only the forecast and dispatch steps differ.

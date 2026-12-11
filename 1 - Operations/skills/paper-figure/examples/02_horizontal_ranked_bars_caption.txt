@@ -1,0 +1,1 @@
+Mean annual bill saving by tariff option for a household with solar and a battery (synthetic data). The time-of-use tariff delivers the largest saving.

@@ -1,0 +1,1 @@
+Daily mean wholesale electricity price over one summer (synthetic data). A five-day heatwave lifts prices nearly fourfold before they return to trend.

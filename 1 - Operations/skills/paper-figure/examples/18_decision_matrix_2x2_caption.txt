@@ -1,0 +1,1 @@
+Peak reduction against cost per household for five demand-response options (synthetic data). Smart hot water sits in the low-cost, high-impact quadrant.
