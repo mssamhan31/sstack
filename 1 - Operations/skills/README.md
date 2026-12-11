@@ -7,10 +7,10 @@ Level 1 calls level 2, which I can also call by name. See the [AI Coding Workflo
 - [samhan-mode](./samhan-mode/SKILL.md): start a sized iteration
 - [design](./design/SKILL.md): run the Design phase to one approval
 - [grilling](./grilling/SKILL.md): interview me until no decision is assumed
-- [build](./build/SKILL.md): build an approved plan in autopilot, to a PR and built report
+- [build](./build/SKILL.md): build an approved plan in autopilot to a PR
 - [handoff](./handoff/SKILL.md): hand work to a fresh agent
-- [html-deck](./html-deck/SKILL.md): one-file animated HTML deck for every HTML output
-- [paper-figure](./paper-figure/SKILL.md): publication-grade matplotlib figure with a caption file
+- [html-deck](./html-deck/SKILL.md): one-file animated HTML deck
+- [paper-figure](./paper-figure/SKILL.md): paper figure plus caption file
 - [tutor](./tutor/SKILL.md): teach a topic in small chunks
 
 ## Level 2: called by level 1
