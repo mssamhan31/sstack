@@ -1,6 +1,6 @@
 # Photo credits
 
-Openly licensed photos for decks, cropped and compressed for the web. Put the credit line on the deck's appendix credits slide and under the photo.
+CC0 and public-domain photos for decks, cropped and compressed for the web. This file is the repository's licence record; decks carry no photo captions or credits slide, so add only photos that need no on-slide attribution.
 
 | File | What | Author | Licence | Source |
 |---|---|---|---|---|

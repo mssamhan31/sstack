@@ -69,7 +69,8 @@ def test_no_slide_photo_credits(template):
         "credits" in classes(attrs) for attrs in re.findall(r"<table\b([^>]*)>", template, re.I)
     ), "Remove the credits table"
     assert not any(re.search(r"\bphoto\s+credits\b", slide[0], re.I) for slide in slides(template))
-    assert not re.search(r"\bphoto\s*:", template, re.I), "Remove Photo: credit lines"
+    # Skip CSS selectors such as .cover-photo::after; only credit text like "Photo: Name" counts.
+    assert not re.search(r"(?<![-.\w])photo\s*:(?!:)", template, re.I), "Remove Photo: credit lines"
 
 
 def test_agenda_after_cover_is_visible_on_arrival(template):
